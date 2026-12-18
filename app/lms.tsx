@@ -1,7 +1,10 @@
-import { useSearchParams } from 'next/navigation';
+import { ExamSource, LabExtension, practiceDay } from './foundation-practice';
+import { Upload, PenTool, NotebookPen, Bookmark } from 'lucide-react';
+import { ActivityCoach } from './activity-coach';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { insights, lessonPath } from './insights';
 import { StudyCat } from './study-cat';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Markdown from 'react-markdown';
 import Link from 'next/link';
 import { day, paths, type Profile } from './model';
@@ -17,6 +20,10 @@ import {
   type Entry,
 } from './catalog';
 import { Player, Result, type RequestAction } from './player';
+type BoardFrame = HTMLIFrameElement & {
+  cloudRequest?: RequestAction;
+  flushBoard?: () => Promise<boolean>;
+};
 const labels: Item = {
   questions: 'Question bank',
   work: 'My projects',
@@ -68,6 +75,7 @@ export function LMS({
   const [preview, show] = useState(false);
   const [filter, setFilter] = useState('');
   const params = useSearchParams();
+  const router = useRouter();
   const [query, search] = useState(params.get('find') || '');
   const [bankQuery, setBankQuery] = useState('');
   const [offset, paginate] = useState(0);
@@ -77,12 +85,19 @@ export function LMS({
   const [date, setDate] = useState(day());
   const [view, setView] = useState('Month');
   const tabs: Record<string, string[]> = {
-    notes: ['notes', 'bookmarks'],
+    notes: ['whiteboard', 'notes', 'bookmarks'],
     revision: ['cards'],
     calendar: ['events'],
     projects: ['work', 'projects'],
   };
-  const kind = managing ? section || '' : tab || tabs[page]?.[0] || page;
+  const frame = useRef<BoardFrame | null>(null);
+  const requestedTab = params.get('tab') || 'whiteboard';
+  const kind =
+    page === 'notes' && tabs.notes.includes(requestedTab)
+      ? requestedTab
+      : managing
+        ? section || ''
+        : tab || tabs[page]?.[0] || page;
   const published = (k: string) =>
     entries.filter((e) => e.kind === k && e.status === 'published');
   const find = (k: string, key: string) =>
@@ -276,9 +291,7 @@ export function LMS({
             }
           >
             <option value="">Select…</option>
-            {choices[key]?.map((v) => (
-              <option key={v}>{v}</option>
-            ))}
+            {choices[key]?.map((v) => <option key={v}>{v}</option>)}
             {key === 'path' &&
               paths.map((p) => (
                 <option value={p.id} key={p.id}>
@@ -333,34 +346,82 @@ export function LMS({
     );
   }
   const header = managing ? (
-    <nav className="actions admin-tabs" aria-label="Administration">
-      <Link className={section ? 'secondary' : 'primary'} href="/admin">
-        Overview
-      </Link>
-      {[...content, 'users', 'grading'].map((k) => (
-        <Link
-          key={k}
-          className={section === k ? 'primary' : 'secondary'}
-          href={'/admin/' + k}
-        >
-          {cardName(k)}
-        </Link>
-      ))}
+    <nav className="admin-picker" aria-label="Administration">
+      <Link href="/admin">Admin overview</Link>
+      <select
+        aria-label="Manage section"
+        value={section || ''}
+        onChange={(e) =>
+          router.push(e.target.value ? '/admin/' + e.target.value : '/admin')
+        }
+      >
+        <option value="">Choose a section</option>
+        {Object.entries({
+          Curriculum: [
+            'career',
+            'certifications',
+            'domains',
+            'objectives',
+            'modules',
+            'roadmaps',
+            'lessons',
+          ],
+          Practice: [
+            'labs',
+            'projects',
+            'questions',
+            'assessments',
+            'mock-exams',
+            'grading',
+          ],
+          Library: ['hub', 'resources', 'community'],
+          Operations: ['users', 'settings'],
+        }).map(([group, items]) => (
+          <optgroup key={group} label={group}>
+            {items.map((k) => (
+              <option key={k} value={k}>
+                {cardName(k)}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
     </nav>
   ) : tabs[page]?.length > 1 ? (
-    <div className="actions">
+    <div className={page === 'notes' ? 'notebook-tabs' : 'actions'}>
       {tabs[page].map((k) => (
         <button
           className={kind === k ? 'primary' : 'secondary'}
           key={k}
-          onClick={() => {
-            setTab(k);
+          aria-pressed={kind === k}
+          onClick={async () => {
+            if (page === 'notes' && kind === k) return;
+            if (
+              frame.current?.flushBoard &&
+              !(await frame.current.flushBoard())
+            )
+              return;
+            if (page === 'notes')
+              window.history.replaceState(
+                null,
+                '',
+                k === 'whiteboard' ? '/notes' : '/notes?tab=' + k,
+              );
+            else setTab(k);
             paginate(0);
             search('');
             setFilter('');
             setEdit(null);
           }}
         >
+          {page === 'notes' &&
+            (k === 'whiteboard' ? (
+              <PenTool size={16} />
+            ) : k === 'notes' ? (
+              <NotebookPen size={16} />
+            ) : (
+              <Bookmark size={16} />
+            ))}
           {cardName(k)}
         </button>
       ))}
@@ -374,6 +435,25 @@ export function LMS({
       </button>
     </div>
   );
+  if (page === 'notes' && kind === 'whiteboard')
+    return (
+      <div className="stack notebook-board">
+        {header}
+        <iframe
+          key={user}
+          ref={(el: BoardFrame | null) => {
+            frame.current = el;
+            if (el)
+              el.cloudRequest = (payload) =>
+                request({ ...payload, op: 'board' });
+          }}
+          data-owner={user}
+          title="Notebook whiteboard"
+          src="/whiteboard/index.html"
+          allowFullScreen
+        />
+      </div>
+    );
   if (managing && !admin) return <p>Administrator access required.</p>;
   if (edit)
     return (
@@ -546,7 +626,7 @@ export function LMS({
           </button>
         )}
         {current.finished ? (
-          <Result a={current} />
+          <Result key={current.id} a={current} request={request} />
         ) : (
           <Player
             key={current.id}
@@ -666,6 +746,10 @@ export function LMS({
     const lab = kind === 'labs';
     const progress = lab ? find('progress', e.id) : e;
     const data = progress?.data || { title: e.data.title, ref: e.id };
+    const practice =
+      lab && e.data.path?.endsWith(':clf:path')
+        ? practiceDay(e.data.day)
+        : undefined;
     const tasks = lines(lab ? e.data.steps : e.data.milestones);
     const update = (patch: Item) =>
       saveItem(lab ? 'progress' : 'work', { ...data, ...patch }, progress?.id);
@@ -680,6 +764,7 @@ export function LMS({
               : 'Ready'}{' '}
           · {done}/{tasks.length}
         </strong>
+        {practice && <ExamSource day={e.data.day} />}
         {(lab ? ['Steps'] : ['To do', 'In progress', 'Done']).map((state) => (
           <div key={state}>
             <h3>{state}</h3>
@@ -714,8 +799,28 @@ export function LMS({
             })}
           </div>
         ))}
+        {practice && <LabExtension day={e.data.day} />}
         {lab && (
           <>
+            <ActivityCoach
+              key={e.id + done}
+              request={request}
+              activity="Lab"
+              day={e.data.day}
+              context={[
+                e.data.title,
+                e.data.prerequisites,
+                e.data.steps,
+                practice?.lab,
+                'Next step: ' +
+                  (tasks.find((t) => data['task:' + t] !== 'Done') ||
+                    'Verify the result'),
+              ].join('\n')}
+              tip={
+                tasks.find((t) => data['task:' + t] !== 'Done') ||
+                e.data.expected
+              }
+            />
             {e.data.expected && (
               <details className="lab-result">
                 <summary>Check your result</summary>
@@ -727,32 +832,43 @@ export function LMS({
                 Return to day {e.data.day}
               </Link>
             )}
-            <label>
-              Evidence · PDF, JPEG or PNG up to 2 MB
-              <input
-                type="file"
-                accept="image/png,image/jpeg,application/pdf"
-                onChange={(ev) => {
-                  const file = ev.target.files?.[0];
-                  if (!file) return;
-                  if (
-                    file.size > 2000000 ||
-                    !['application/pdf', 'image/png', 'image/jpeg'].includes(
-                      file.type,
-                    )
-                  ) {
-                    notify('Choose a PDF, JPEG or PNG under 2 MB.');
-                    return;
-                  }
-                  const reader = new FileReader();
-                  reader.onload = () =>
-                    update({
-                      file: String(reader.result),
-                      filename: file.name,
-                    });
-                  reader.readAsDataURL(file);
-                }}
-              />
+            <label className="lab-evidence">
+              <span>Evidence</span>
+              <span className="evidence-row">
+                <span className="secondary">
+                  <Upload size={16} />
+                  {data.filename ? 'Replace file' : 'Choose file'}
+                </span>
+                <span>{data.filename || 'PDF, JPEG or PNG · Up to 2 MB'}</span>
+                <input
+                  type="file"
+                  disabled={busy}
+                  accept="image/png,image/jpeg,application/pdf"
+                  onChange={(ev) => {
+                    const file = ev.target.files?.[0];
+                    ev.target.value = '';
+                    if (!file) return;
+                    if (
+                      file.size > 2000000 ||
+                      !['application/pdf', 'image/png', 'image/jpeg'].includes(
+                        file.type,
+                      )
+                    ) {
+                      notify('Choose a PDF, JPEG or PNG under 2 MB.');
+                      return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = () =>
+                      update({
+                        file: String(reader.result),
+                        filename: file.name,
+                      });
+                    reader.onerror = () =>
+                      notify('Could not read this file. Please try again.');
+                    reader.readAsDataURL(file);
+                  }}
+                />
+              </span>
             </label>
             {data.file &&
               /^data:(application\/pdf|image\/(png|jpeg));base64,/.test(
@@ -763,7 +879,7 @@ export function LMS({
                   download={data.filename}
                   href={data.file}
                 >
-                  Download {data.filename}
+                  Download evidence
                 </a>
               )}
           </>
@@ -791,119 +907,180 @@ export function LMS({
       else next.setUTCDate(next.getUTCDate() + count * n);
       setDate(next.toISOString().slice(0, 10));
     }
+    const iso = date;
+    const booked = new Set([
+      ...profile.goals.filter((g) => !g.done).map((g) => g.date),
+      ...entries
+        .filter(
+          (e) =>
+            ['cards', 'events', 'work'].includes(e.kind) && !e.data.mastered,
+        )
+        .map((e) => e.data.date),
+      profile.plan?.targets['1'],
+      ...(!profile.plan?.paused
+        ? Object.values(profile.plan?.dates || {})
+        : []),
+      ...Object.values(profile.plan?.reviews || {})
+        .filter((r) => r.level < 5 && r.date > day())
+        .map((r) => r.date),
+      ...(guidedDue || revisions.length ? [day()] : []),
+    ]);
+    const format = (d: Date, options: Intl.DateTimeFormatOptions) =>
+      d.toLocaleDateString('en', { ...options, timeZone: 'UTC' });
     return (
       <section className="card stack">
         <div className="actions">
+          <h2>{format(anchor, { month: 'long', year: 'numeric' })}</h2>
           {['Day', 'Week', 'Month'].map((v) => (
             <button
-              className={v === view ? 'primary' : 'secondary'}
               key={v}
+              aria-pressed={view === v}
+              className={view === v ? 'primary' : 'secondary'}
               onClick={() => setView(v)}
             >
               {v}
             </button>
           ))}
-          <button className="secondary" onClick={() => move(-1)}>
-            Previous
+        </div>
+        <div className="actions calendar-controls">
+          <button
+            className="secondary"
+            aria-label={'Previous ' + view}
+            onClick={() => move(-1)}
+          >
+            ‹
           </button>
           <input
-            aria-label="Calendar date"
             type="date"
+            aria-label="Calendar date"
             value={date}
-            onChange={(e) => {
-              if (e.target.value) setDate(e.target.value);
-            }}
+            onChange={(e) => e.target.value && setDate(e.target.value)}
           />
-          <button className="secondary" onClick={() => move(1)}>
-            Next
+          <button
+            className="secondary"
+            aria-label={'Next ' + view}
+            onClick={() => move(1)}
+          >
+            ›
+          </button>
+          <button className="secondary" onClick={() => setDate(day())}>
+            Today
           </button>
         </div>
-        <div className="schedule">
-          {Array.from({ length: count }, (_, i) => {
-            const d = new Date(+start + i * 86400000),
-              iso = d.toISOString().slice(0, 10);
-            return (
-              <div key={iso}>
+        {view !== 'Day' && (
+          <div className="date-grid">
+            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((label) => (
+              <strong key={label}>{label}</strong>
+            ))}
+            {Array.from({ length: count }, (_, i) => {
+              const d = new Date(+start + i * 86400000);
+              const key = d.toISOString().slice(0, 10);
+              return (
                 <button
-                  className={iso === day() ? 'primary' : 'secondary'}
-                  onClick={() => open('events', { date: iso })}
+                  key={key}
+                  style={
+                    i === 0
+                      ? { gridColumnStart: start.getUTCDay() + 1 }
+                      : undefined
+                  }
+                  aria-label={
+                    format(d, { dateStyle: 'full' }) +
+                    (booked.has(key) ? ', scheduled items' : '')
+                  }
+                  aria-current={key === day() ? 'date' : undefined}
+                  aria-pressed={key === iso}
+                  onClick={() => setDate(key)}
                 >
-                  {d.toLocaleDateString('en', {
-                    weekday: 'short',
-                    day: 'numeric',
-                    timeZone: 'UTC',
-                  })}{' '}
-                  +
+                  {d.getUTCDate()}
+                  {booked.has(key) && <i />}
                 </button>
-                {profile.plan?.targets['1'] === iso && (
-                  <Link href="/career-path">CLF-C02 exam</Link>
-                )}
-                {profile.plan &&
-                  !profile.plan.paused &&
-                  Object.entries(profile.plan.dates)
-                    .filter(([, date]) => date === iso)
-                    .map(([n]) => (
-                      <Link key={n} href={'/learning/clf-c02/day/' + n}>
-                        CLF · Day {n}
-                      </Link>
-                    ))}
-                {profile.plan &&
-                  iso > day() &&
-                  Object.values(profile.plan.reviews).some(
-                    (r) => r.date === iso && r.level < 5,
-                  ) && <Link href="/revision">Scheduled recall</Link>}
-                {entries
-                  .filter(
-                    (e) =>
-                      ['cards', 'work', 'events'].includes(e.kind) &&
-                      e.data.date === iso &&
-                      !e.data.mastered,
-                  )
-                  .map((e) => (
-                    <button
-                      className="secondary"
-                      key={e.id}
-                      onClick={() => open(e.kind, {}, e)}
-                    >
-                      {e.data.time} {e.data.event || cardName(e.kind)} ·{' '}
-                      {e.data.title}
-                    </button>
-                  ))}
-                {iso === day() && guidedDue > 0 && (
-                  <Link href="/revision">{guidedDue} CLF reviews due</Link>
-                )}
-                {iso === day() &&
-                  revisions.map((q) => (
-                    <Link key={q.ref} href="/revision">
-                      Review · {q.title}
-                    </Link>
-                  ))}
-                {profile.goals
-                  .filter((g) => g.date === iso && !g.done)
-                  .map((g) => (
-                    <label key={g.id}>
-                      {g.title}
-                      <input
-                        type="date"
-                        value={g.date}
-                        onChange={(ev) => {
-                          const value = ev.target.value;
-                          if (value)
-                            void save({
-                              ...profile,
-                              goals: profile.goals.map((goal) =>
-                                goal.id === g.id
-                                  ? { ...goal, date: value }
-                                  : goal,
-                              ),
-                            });
-                        }}
-                      />
-                    </label>
-                  ))}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+        )}
+        <div className="schedule">
+          <div>
+            <div className="actions">
+              <h3>
+                {format(anchor, {
+                  weekday: 'long',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </h3>
+              <button
+                className="secondary"
+                onClick={() => open('events', { date: iso })}
+              >
+                + Add event
+              </button>
+            </div>
+            {!booked.has(iso) && <p>Nothing scheduled for this day.</p>}
+            {profile.plan?.targets['1'] === iso && (
+              <Link href="/career-path">CLF-C02 exam</Link>
+            )}
+            {profile.plan &&
+              !profile.plan.paused &&
+              Object.entries(profile.plan.dates)
+                .filter(([, date]) => date === iso)
+                .map(([n]) => (
+                  <Link key={n} href={'/learning/clf-c02/day/' + n}>
+                    CLF · Day {n}
+                  </Link>
+                ))}
+            {profile.plan &&
+              iso > day() &&
+              Object.values(profile.plan.reviews).some(
+                (r) => r.date === iso && r.level < 5,
+              ) && <Link href="/revision">Scheduled recall</Link>}
+            {entries
+              .filter(
+                (e) =>
+                  ['cards', 'work', 'events'].includes(e.kind) &&
+                  e.data.date === iso &&
+                  !e.data.mastered,
+              )
+              .map((e) => (
+                <button
+                  className="secondary"
+                  key={e.id}
+                  onClick={() => open(e.kind, {}, e)}
+                >
+                  {e.data.time} {e.data.event || cardName(e.kind)} ·{' '}
+                  {e.data.title}
+                </button>
+              ))}
+            {iso === day() && guidedDue > 0 && (
+              <Link href="/revision">{guidedDue} CLF reviews due</Link>
+            )}
+            {iso === day() &&
+              revisions.map((q) => (
+                <Link key={q.ref} href="/revision">
+                  Review · {q.title}
+                </Link>
+              ))}
+            {profile.goals
+              .filter((g) => g.date === iso && !g.done)
+              .map((g) => (
+                <label key={g.id}>
+                  {g.title}
+                  <input
+                    type="date"
+                    value={g.date}
+                    onChange={(ev) => {
+                      const value = ev.target.value;
+                      if (value)
+                        void save({
+                          ...profile,
+                          goals: profile.goals.map((goal) =>
+                            goal.id === g.id ? { ...goal, date: value } : goal,
+                          ),
+                        });
+                    }}
+                  />
+                </label>
+              ))}
+          </div>
         </div>
       </section>
     );
@@ -995,11 +1172,19 @@ export function LMS({
         </section>
       )}
       {page === 'calendar' && calendar()}
-      <div className="actions">
-        <h2>{cardName(kind)}</h2>
+      <div className={page === 'notes' ? 'notebook-tools' : 'actions'}>
+        {practice ? (
+          <strong className="practice-scope">
+            {clf && scope === clf.id ? 'CLF-C02 · ' : ''}
+            {filtered.length} {cardName(kind).toLowerCase()}
+          </strong>
+        ) : (
+          <h2>{cardName(kind)}</h2>
+        )}
         <input
           type="search"
-          placeholder="Search…"
+          aria-label={'Search ' + cardName(kind)}
+          placeholder={'Search ' + cardName(kind).toLowerCase()}
           value={query}
           onChange={(e) => {
             search(e.target.value);
@@ -1024,7 +1209,11 @@ export function LMS({
         {((managing && kind !== 'users') ||
           (!managing && !content.includes(kind))) && (
           <button className="primary" onClick={() => open(kind)}>
-            + Create
+            {page === 'notes'
+              ? kind === 'notes'
+                ? '+ New note'
+                : '+ New bookmark'
+              : '+ Create'}
           </button>
         )}
         {kind === 'questions' && (
@@ -1037,6 +1226,21 @@ export function LMS({
         <div className="card cat-empty">
           <StudyCat />
           <h3>{filter || query ? 'No matches found' : 'No entries yet'}</h3>
+          {!managing && !filter && !query && kind === 'resources' && (
+            <Link className="secondary" href="/learning-hub">
+              Browse AWS training
+            </Link>
+          )}
+          {!managing && !filter && !query && kind === 'work' && (
+            <p>
+              Create a project to track milestones and link your repository.
+            </p>
+          )}
+          {!managing && !filter && !query && kind === 'notes' && (
+            <p>
+              Create a note to keep lesson summaries and questions together.
+            </p>
+          )}
           {(filter || query) && (
             <button
               className="secondary"
@@ -1055,9 +1259,18 @@ export function LMS({
         const d = e.data;
         const active = mine.find((a) => a.exam.id === e.id && !a.finished);
         const fav = favorites(e);
+        const isLab = !managing && kind === 'labs';
+        const Container = isLab ? 'details' : 'section';
+        const Heading = isLab ? 'summary' : 'div';
+        const tasks = isLab ? lines(d.steps) : [];
+        const progress = isLab ? find('progress', e.id)?.data : undefined;
         return (
-          <section className="card stack" key={e.id}>
-            <div className="actions">
+          <Container
+            className={isLab ? 'card lab-entry' : 'card stack'}
+            key={e.id}
+            open={isLab && filtered.length === 1 ? true : undefined}
+          >
+            <Heading className="actions">
               <h2>
                 {d.pinned ? '★ ' : ''}
                 {d.title}
@@ -1080,7 +1293,16 @@ export function LMS({
                       .filter(Boolean)
                       .join(' · ')}
               </small>
-            </div>
+              {isLab && (
+                <strong>
+                  {
+                    tasks.filter((t) => progress?.['task:' + t] === 'Done')
+                      .length
+                  }
+                  /{tasks.length} steps
+                </strong>
+              )}
+            </Heading>
             {kind === 'users' ? (
               e.id !== 'user:' + user && (
                 <select
@@ -1099,97 +1321,99 @@ export function LMS({
               <>
                 {!managing && (
                   <>
-                    {d.prerequisites && (
-                      <p>Prerequisites · {d.prerequisites}</p>
-                    )}
-                    {(d.body || d.documentation) && (
-                      <Markdown>{d.body || d.documentation}</Markdown>
-                    )}
-                    {(d.url || d.github) && (
-                      <a
-                        className="secondary"
-                        href={d.url || d.github}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Open link ↗
-                      </a>
-                    )}
-                    {kind === 'resources' && (
-                      <button
-                        className="secondary"
-                        onClick={() =>
-                          fav
-                            ? run({ op: 'remove', id: fav.id })
-                            : saveItem('favorites', {
-                                title: d.title,
-                                ref: e.id,
-                              })
-                        }
-                      >
-                        {fav ? '★ Remove favorite' : '☆ Favorite'}
-                      </button>
-                    )}
-                    {kind === 'projects' && (
-                      <button
-                        className="primary"
-                        onClick={() =>
-                          open('work', {
-                            title: d.title,
-                            milestones: d.milestones || '',
-                            documentation: d.documentation || '',
-                          })
-                        }
-                      >
-                        Use template
-                      </button>
-                    )}
-                    {['labs', 'work'].includes(kind) && practical(e)}
-                    {kind === 'cards' && (
-                      <>
-                        <details>
-                          <summary>Reveal answer</summary>
-                          {d.back}
-                        </details>
+                    <div className="stack">
+                      {d.prerequisites && (
+                        <p>Prerequisites · {d.prerequisites}</p>
+                      )}
+                      {(d.body || d.documentation) && (
+                        <Markdown>{d.body || d.documentation}</Markdown>
+                      )}
+                      {(d.url || d.github) && (
+                        <a
+                          className="secondary"
+                          href={d.url || d.github}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open link ↗
+                        </a>
+                      )}
+                      {kind === 'resources' && (
                         <button
                           className="secondary"
                           onClick={() =>
-                            saveItem(
-                              kind,
-                              { ...d, mastered: d.mastered ? '' : 'yes' },
-                              e.id,
-                            )
+                            fav
+                              ? run({ op: 'remove', id: fav.id })
+                              : saveItem('favorites', {
+                                  title: d.title,
+                                  ref: e.id,
+                                })
                           }
                         >
-                          {d.mastered ? 'Mastered · Reopen' : 'Mark mastered'}
+                          {fav ? '★ Remove favorite' : '☆ Favorite'}
                         </button>
-                      </>
-                    )}
-                    {exam && (
-                      <>
-                        <p>{d.instructions}</p>
-                        <strong>
-                          {lines(d.questions).length} questions ·{' '}
-                          {+d.minutes ? d.minutes + ' min' : 'Untimed'} · Pass
-                          at {d.pass}%
-                        </strong>
+                      )}
+                      {kind === 'projects' && (
                         <button
                           className="primary"
-                          disabled={busy}
                           onClick={() =>
-                            active
-                              ? select(active.id)
-                              : run({ op: 'start', kind, id: e.id })
+                            open('work', {
+                              title: d.title,
+                              milestones: d.milestones || '',
+                              documentation: d.documentation || '',
+                            })
                           }
                         >
-                          {active
-                            ? 'Resume'
-                            : history.some((a) => a.exam.id === e.id)
-                              ? 'Retake'
-                              : 'Start'}
+                          Use template
                         </button>
-                      </>
-                    )}
+                      )}
+                      {['labs', 'work'].includes(kind) && practical(e)}
+                      {kind === 'cards' && (
+                        <>
+                          <details>
+                            <summary>Reveal answer</summary>
+                            {d.back}
+                          </details>
+                          <button
+                            className="secondary"
+                            onClick={() =>
+                              saveItem(
+                                kind,
+                                { ...d, mastered: d.mastered ? '' : 'yes' },
+                                e.id,
+                              )
+                            }
+                          >
+                            {d.mastered ? 'Mastered · Reopen' : 'Mark mastered'}
+                          </button>
+                        </>
+                      )}
+                      {exam && (
+                        <>
+                          <p>{d.instructions}</p>
+                          <strong>
+                            {lines(d.questions).length} questions ·{' '}
+                            {+d.minutes ? d.minutes + ' min' : 'Untimed'} · Pass
+                            at {d.pass}%
+                          </strong>
+                          <button
+                            className="primary"
+                            disabled={busy}
+                            onClick={() =>
+                              active
+                                ? select(active.id)
+                                : run({ op: 'start', kind, id: e.id })
+                            }
+                          >
+                            {active
+                              ? 'Resume'
+                              : history.some((a) => a.exam.id === e.id)
+                                ? 'Retake'
+                                : 'Start'}
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </>
                 )}
                 {(managing || e.status === 'private') && (
@@ -1229,10 +1453,16 @@ export function LMS({
                 )}
               </>
             )}
-          </section>
+          </Container>
         );
       })}
       <div className="actions">
+        {filtered.length > 8 && (
+          <span>
+            {offset + 1}–{Math.min(offset + 8, filtered.length)} of{' '}
+            {filtered.length}
+          </span>
+        )}
         {offset > 0 && (
           <button className="secondary" onClick={() => paginate(offset - 8)}>
             Previous

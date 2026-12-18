@@ -1,0 +1,953 @@
+{
+  "checked": "2026-12-18",
+  "courses": {
+    "compute": {
+      "title": "Amazon EC2 Basics",
+      "url": "https://skillbuilder.aws/learn/V59J92TZE2/amazon-ec2-basics/N1KVF1P1AV",
+      "format": "Digital course",
+      "duration": "50m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "net": {
+      "title": "AWS Networking Basics",
+      "url": "https://skillbuilder.aws/learn/S1VYRYHD8V/aws-networking-basics/SKP7248UVF",
+      "format": "Digital course",
+      "duration": "2h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "cloud": {
+      "title": "AWS Cloud Practitioner Essentials",
+      "url": "https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7",
+      "format": "Digital course",
+      "duration": "13h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "basics": {
+      "title": "Getting Started with AWS Cloud Essentials",
+      "url": "https://skillbuilder.aws/learn/Y738EQQD49/getting-started-with-aws-cloud-essentials/YEWD5RAWZJ",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "dns": {
+      "title": "Amazon Route 53 - Basics",
+      "url": "https://skillbuilder.aws/learn/XQA7PTD4D6/amazon-route-53--basics/Y4ERFCYTP1",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "vpc": {
+      "title": "Amazon VPC Networking Basics",
+      "url": "https://skillbuilder.aws/learn/2WJYE4J8YD/amazon-vpc-networking-basics/4AQPP2SNPG",
+      "format": "AWS Builder Lab",
+      "duration": "2h",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "connect": {
+      "title": "AWS Network Connectivity Options",
+      "url": "https://skillbuilder.aws/learn/WQJNBEZYDW/aws-network-connectivity-options/PZDF9Z7DN5",
+      "format": "Digital course",
+      "duration": "2h 30m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "pillars": {
+      "title": "AWS Well-Architected Foundations",
+      "url": "https://skillbuilder.aws/learn/U89MJTNSM8/aws-wellarchitected-foundations/RCY5NFM8R9",
+      "format": "Digital course",
+      "duration": "3h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "security": {
+      "title": "AWS Security Fundamentals",
+      "url": "https://skillbuilder.aws/learn/S2N5PM41ZK/aws-security-fundamentals/E71QQGTCRZ",
+      "format": "Digital course",
+      "duration": "2h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "center": {
+      "title": "AWS Identity and Access Management - Identity Center Getting Started",
+      "url": "https://skillbuilder.aws/learn/FNSWD5KQ6D/aws-identity-and-access-management--identity-center-getting-started/UJPMQR327J",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "iam": {
+      "title": "Introduction to AWS Identity and Access Management (IAM)",
+      "url": "https://skillbuilder.aws/learn/M1QWQ1MURQ/introduction-to-aws-identity-and-access-management-iam/W4W2NQF2AR",
+      "format": "Digital course",
+      "duration": "10m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "kms": {
+      "title": "AWS Key Management Service Getting Started",
+      "url": "https://skillbuilder.aws/learn/DK3DA5PWKE/aws-key-management-service-getting-started/YP2EWQY7D7",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "waf": {
+      "title": "AWS WAF Getting Started",
+      "url": "https://skillbuilder.aws/learn/MQ6PTVMC8A/aws-waf-getting-started/G5CVY4NFDC",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "guard": {
+      "title": "Amazon GuardDuty Getting Started",
+      "url": "https://skillbuilder.aws/learn/BAUSUK26QC/amazon-guardduty-getting-started/5E7QRSDQT1",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "org": {
+      "title": "AWS Organizations Getting Started",
+      "url": "https://skillbuilder.aws/learn/ET355SHS6T/aws-organizations-getting-started/5PDXWNRTGT",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "trail": {
+      "title": "AWS CloudTrail Getting Started",
+      "url": "https://skillbuilder.aws/learn/6E2F4RVDA2/aws-cloudtrail-getting-started/N24M82M8YF",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "cli": {
+      "title": "AWS Command Line Interface (AWS CLI) Getting Started",
+      "url": "https://skillbuilder.aws/learn/HNQT94X934/aws-command-line-interface-aws-cli-getting-started/QHT6C7ZHDA",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "elb": {
+      "title": "Elastic Load Balancing (ELB) Getting Started",
+      "url": "https://skillbuilder.aws/learn/2Q7X7W6V7G/elastic-load-balancing-elb-getting-started/XHYHBUHUTA",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "lambda": {
+      "title": "AWS Lambda Foundations",
+      "url": "https://skillbuilder.aws/learn/XHRS91KKK6/aws-lambda-foundations/R85JRN3APC",
+      "format": "Digital course",
+      "duration": "2h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "cdn": {
+      "title": "Amazon CloudFront Getting Started",
+      "url": "https://skillbuilder.aws/learn/5ER4A2FQNV/amazon-cloudfront-getting-started/ZA4XJ48BP1",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "containers": {
+      "title": "Introduction to Containers",
+      "url": "https://skillbuilder.aws/learn/CUCA1DK47V/introduction-to-containers/XJ58VC1FF5",
+      "format": "Digital course",
+      "duration": "15m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "s3": {
+      "title": "Amazon S3 Getting Started",
+      "url": "https://skillbuilder.aws/learn/H99Y6PR2F7/amazon-s3-getting-started/TCVDGQFEJR",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "ebs": {
+      "title": "Amazon Elastic Block Store (Amazon EBS) Primer",
+      "url": "https://skillbuilder.aws/learn/91PKMNTSBW/amazon-elastic-block-store-amazon-ebs-primer/SD5K6T61E8",
+      "format": "Digital course",
+      "duration": "1h 30m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "rds": {
+      "title": "Building with Amazon RDS Databases",
+      "url": "https://skillbuilder.aws/learn/NE7Q49VGU9/building-with-amazon-rds-databases/5685GJ8T9J",
+      "format": "AWS Builder Lab",
+      "duration": "1h",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "dynamo": {
+      "title": "Amazon DynamoDB Getting Started",
+      "url": "https://skillbuilder.aws/learn/WC3K4Y4S5N/amazon-dynamodb-getting-started/3JZ3DSGBRY",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "dms": {
+      "title": "AWS Database Migration Service (AWS DMS) Getting Started",
+      "url": "https://skillbuilder.aws/learn/ND246G8Y3W/aws-database-migration-service-aws-dms-getting-started/QK5CCBP464",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "data": {
+      "title": "Fundamentals of Analytics on AWS – Part 1",
+      "url": "https://skillbuilder.aws/learn/UBHK3M9YGK/fundamentals-of-analytics-on-aws--part-1/6W9DN7W5JG",
+      "format": "Digital course",
+      "duration": "2h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "ai": {
+      "title": "Fundamentals of Machine Learning and Artificial Intelligence",
+      "url": "https://skillbuilder.aws/learn/16ASDUHF86/fundamentals-of-machine-learning-and-artificial-intelligence/M7JZCTA94N",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "queue": {
+      "title": "AWS Simple Queue Service (SQS) Getting Started",
+      "url": "https://skillbuilder.aws/learn/852GE321E4/aws-simple-queue-service-sqs-getting-started/BHE6AN97CN",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "bill": {
+      "title": "AWS Billing and Cost Management",
+      "url": "https://skillbuilder.aws/learn/J59SS92GUN/aws-billing-and-cost-management/25JXE6WYAY",
+      "format": "Digital course",
+      "duration": "20m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "stack": {
+      "title": "AWS CloudFormation Getting Started",
+      "url": "https://skillbuilder.aws/learn/RH22P2RXU4/aws-cloudformation-getting-started/KEK5BT6HSE",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "optimize": {
+      "title": "Compute Cost Optimization Services",
+      "url": "https://skillbuilder.aws/learn/QX26YW54GN/compute-cost-optimization-services/AEKWF7RN91",
+      "format": "Digital course",
+      "duration": "30m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "budget": {
+      "title": "AWS Budgets Getting Started",
+      "url": "https://skillbuilder.aws/learn/778TKSGH8Z/aws-budgets-getting-started/XAZ7B7K32D",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "support": {
+      "title": "Getting Started with AWS Support",
+      "url": "https://skillbuilder.aws/learn/7624S5GDV2/getting-started-with-aws-support/FXDH9ZKN34",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "exam": {
+      "title": "Official Practice Exam: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/JSJ5VBDBRG/official-practice-exam-aws-certified-cloud-practitioner-clfc02--english/FHCY1FNYXJ",
+      "format": "Certification Exam Preparation",
+      "duration": "1h 30m",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "qs": {
+      "title": "Official Practice Question Set: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/E4W52ZKK6P/official-practice-question-set-aws-certified-cloud-practitioner-clfc02--english/RJSZKD3MG3",
+      "format": "Certification Exam Preparation",
+      "duration": "30m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "overview": {
+      "title": "Exam Prep Overview: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/N7R36JEFT4/exam-prep-overview-aws-certified-cloud-practitioner-clfc02--english/D4Z29YNQVU",
+      "format": "Certification Exam Preparation",
+      "duration": "20m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "summary": {
+      "title": "Exam Prep Summary: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/8VKB8VX8TH/exam-prep-summary-aws-certified-cloud-practitioner-clfc02--english/32SUM5PQR9",
+      "format": "Certification Exam Preparation",
+      "duration": "5m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "caf": {
+      "title": "Introduction to the AWS Cloud Adoption Framework (CAF)",
+      "url": "https://skillbuilder.aws/learn/QBZU3QPADC/introduction-to-the-aws-cloud-adoption-framework-caf/7GFPVKU3F8",
+      "format": "Digital course",
+      "duration": "45m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "explorer": {
+      "title": "AWS Cost Explorer Getting Started",
+      "url": "https://skillbuilder.aws/learn/W3YRDANMY5/aws-cost-explorer-getting-started/FRRV1VKZ7Y",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "linux": {
+      "title": "Introduction to Amazon EC2",
+      "url": "https://skillbuilder.aws/learn/9VNGAHHAUU/introduction-to-amazon-ec2/AJZEJRN2BQ",
+      "format": "AWS Builder Lab",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "nlb": {
+      "title": "Network Load Balancer (NLB) Getting Started",
+      "url": "https://skillbuilder.aws/learn/DWYSUVJ5RQ/network-load-balancer-nlb-getting-started/4VBEW4SP7C",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "s3cost": {
+      "title": "Amazon Simple Storage Service (Amazon S3) Cost Optimization",
+      "url": "https://skillbuilder.aws/learn/VURSUWRSKA/amazon-simple-storage-service-amazon-s3-cost-optimization/6ZZF9NUFTH",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "shared": {
+      "title": "AWS Shared Responsibility Model",
+      "url": "https://skillbuilder.aws/learn/U8JSZPHHZG/aws-shared-responsibility-model/EFSKPGRPDT",
+      "format": "Digital course",
+      "duration": "5m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "watch": {
+      "title": "Amazon CloudWatch Getting Started",
+      "url": "https://skillbuilder.aws/learn/HS1HSVQRHK/amazon-cloudwatch-getting-started/9Y34KP2H1T",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "scale": {
+      "title": "Introduction to Amazon EC2 Auto Scaling",
+      "url": "https://skillbuilder.aws/learn/33R2D4KFUD/introduction-to-amazon-ec2-auto-scaling/4VE367GTW7",
+      "format": "AWS Builder Lab",
+      "duration": "45m",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "sage": {
+      "title": "Amazon SageMaker AI Getting Started",
+      "url": "https://skillbuilder.aws/learn/R9R8GZ9TJ1/amazon-sagemaker-ai-getting-started/HDQAT92WP2",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "tier": {
+      "title": "AWS Free Tier Getting Started",
+      "url": "https://skillbuilder.aws/learn/B8CM9ZWVEC/aws-free-tier-getting--started/SXU8KK2MUE",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "integrate": {
+      "title": "AWS SimuLearn: Integrating Serverless Applications",
+      "url": "https://skillbuilder.aws/learn/AXATJ1Q4C1/aws-simulearn-integrating-serverless-applications/5893XD7RSF",
+      "format": "AWS SimuLearn",
+      "duration": "1h",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "domain3": {
+      "title": "Domain 3 Practice: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/KK7SC1E2SA/domain-3-practice-aws-certified-cloud-practitioner-clfc02--english/A7JW4ZST3G",
+      "format": "Certification Exam Preparation",
+      "duration": "1h",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "domain2": {
+      "title": "Domain 2 Practice: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/FBB2WCCDAA/domain-2-practice-aws-certified-cloud-practitioner-clfc02--english/1K655CMA8X",
+      "format": "Certification Exam Preparation",
+      "duration": "40m",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "domain4": {
+      "title": "Domain 4 Practice: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/753JXFHECD/domain-4-practice-aws-certified-cloud-practitioner-clfc02--english/KNPUKZEF5Y",
+      "format": "Certification Exam Preparation",
+      "duration": "45m",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "domain1": {
+      "title": "Domain 1 Practice: AWS Certified Cloud Practitioner (CLF-C02 - English)",
+      "url": "https://skillbuilder.aws/learn/9UCEYJPBW7/domain-1-practice-aws-certified-cloud-practitioner-clfc02--english/7NT7FS1CJJ",
+      "format": "Certification Exam Preparation",
+      "duration": "40m",
+      "access": "Subscription",
+      "provider": "AWS Skill Builder"
+    },
+    "accel": {
+      "title": "AWS Global Accelerator Getting Started",
+      "url": "https://skillbuilder.aws/learn/BVJBXSCK8P/aws-global-accelerator-getting-started/2MXFK98TBX",
+      "format": "Digital course",
+      "duration": "1h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "trusted": {
+      "title": "Introduction to AWS Trusted Advisor",
+      "url": "https://skillbuilder.aws/learn/1T4NVMTY58/introduction-to-aws-trusted-advisor/1VV6E4X2HE",
+      "format": "Digital course",
+      "duration": "10m",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "quest": {
+      "title": "AWS Cloud Quest: Cloud Practitioner",
+      "url": "https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT",
+      "format": "AWS Cloud Quest",
+      "duration": "12h",
+      "access": "Sign in",
+      "provider": "AWS Skill Builder"
+    },
+    "eduNetwork": {
+      "title": "Getting Started with Networking",
+      "url": "https://www.awseducate.com/signin/SiteLogin",
+      "format": "Course & lab",
+      "duration": "",
+      "access": "Free account",
+      "provider": "AWS Educate"
+    },
+    "eduCompute": {
+      "title": "Getting Started with Compute",
+      "url": "https://www.awseducate.com/signin/SiteLogin",
+      "format": "Course & lab",
+      "duration": "",
+      "access": "Free account",
+      "provider": "AWS Educate"
+    },
+    "eduOperations": {
+      "title": "Getting Started with Cloud Operations",
+      "url": "https://www.awseducate.com/signin/SiteLogin",
+      "format": "Course & lab",
+      "duration": "",
+      "access": "Free account",
+      "provider": "AWS Educate"
+    },
+    "eduDatabase": {
+      "title": "Getting Started with Databases",
+      "url": "https://www.awseducate.com/signin/SiteLogin",
+      "format": "Course & lab",
+      "duration": "",
+      "access": "Free account",
+      "provider": "AWS Educate"
+    },
+    "eduStorage": {
+      "title": "Getting Started with Storage",
+      "url": "https://www.awseducate.com/signin/SiteLogin",
+      "format": "Course & lab",
+      "duration": "",
+      "access": "Free account",
+      "provider": "AWS Educate"
+    },
+    "ssh": {
+      "title": "Connect to your Linux instance using an SSH client",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html",
+      "format": "Guide",
+      "duration": "",
+      "access": "Public",
+      "provider": "AWS Documentation"
+    }
+  },
+  "days": {
+    "1": {
+      "courses": [
+        "compute",
+        "eduCompute"
+      ],
+      "focus": "Identify the virtual server, operating system and physical host in a browser request."
+    },
+    "2": {
+      "courses": [
+        "net",
+        "nlb"
+      ],
+      "focus": "Follow a packet across networks. Compare TCP and UDP before choosing a load balancer."
+    },
+    "3": {
+      "courses": [
+        "net",
+        "eduNetwork",
+        "vpc"
+      ],
+      "focus": "Use a VPC diagram to practise public and private addresses, CIDR ranges and subnet boundaries."
+    },
+    "4": {
+      "courses": [
+        "dns",
+        "net"
+      ],
+      "focus": "Trace a DNS lookup and separate it from the HTTPS connection. Review DHCP and ports in the lesson."
+    },
+    "5": {
+      "courses": [
+        "connect",
+        "elb",
+        "eduNetwork"
+      ],
+      "focus": "Compare a private network connection with distributing requests across servers."
+    },
+    "6": {
+      "courses": [
+        "linux",
+        "ssh",
+        "cli"
+      ],
+      "focus": "Use the EC2 lab for server context and the SSH guide for key permissions. Practise shell commands in the local lab."
+    },
+    "7": {
+      "courses": [
+        "net",
+        "compute",
+        "dns"
+      ],
+      "focus": "Review the path from a browser to a server and locate a possible failure at each step."
+    },
+    "8": {
+      "courses": [
+        "basics",
+        "cloud"
+      ],
+      "focus": "Explain when renting infrastructure makes more sense than buying it."
+    },
+    "9": {
+      "courses": [
+        "basics",
+        "cloud"
+      ],
+      "focus": "Compare service models by listing which tasks the customer still manages."
+    },
+    "10": {
+      "courses": [
+        "elb",
+        "scale",
+        "cloud"
+      ],
+      "focus": "Separate load distribution, scaling and surviving a failure."
+    },
+    "11": {
+      "courses": [
+        "basics",
+        "cloud",
+        "cdn"
+      ],
+      "focus": "Choose a Region and explain why zones and edge locations serve different purposes."
+    },
+    "12": {
+      "courses": [
+        "pillars",
+        "cloud"
+      ],
+      "focus": "Evaluate a workload against the six Well-Architected pillars."
+    },
+    "13": {
+      "courses": [
+        "caf",
+        "optimize",
+        "cloud"
+      ],
+      "focus": "Connect migration planning to business outcomes, costs and rightsizing."
+    },
+    "14": {
+      "courses": [
+        "cloud",
+        "domain1",
+        "basics"
+      ],
+      "focus": "Review the cloud benefits and economics topics before the module check."
+    },
+    "15": {
+      "courses": [
+        "shared",
+        "security"
+      ],
+      "focus": "Sort physical infrastructure, operating system and data protection responsibilities."
+    },
+    "16": {
+      "courses": [
+        "iam",
+        "security"
+      ],
+      "focus": "Trace a permission from a policy to a user, group or role."
+    },
+    "17": {
+      "courses": [
+        "security",
+        "iam",
+        "center"
+      ],
+      "focus": "Review root account protection, MFA, least privilege and federation."
+    },
+    "18": {
+      "courses": [
+        "center",
+        "iam"
+      ],
+      "focus": "Compare signing in through a central identity provider with assuming an AWS role."
+    },
+    "19": {
+      "courses": [
+        "kms",
+        "security"
+      ],
+      "focus": "Separate encryption keys from certificates and application secrets."
+    },
+    "20": {
+      "courses": [
+        "waf",
+        "security"
+      ],
+      "focus": "Distinguish web request filtering from DDoS protection and centralized policy management."
+    },
+    "21": {
+      "courses": [
+        "guard",
+        "security"
+      ],
+      "focus": "Identify a threat finding and compare it with vulnerability and sensitive data findings."
+    },
+    "22": {
+      "courses": [
+        "trail",
+        "watch"
+      ],
+      "focus": "Compare an API audit trail with a metric alarm. Review configuration and compliance evidence."
+    },
+    "23": {
+      "courses": [
+        "org",
+        "security"
+      ],
+      "focus": "Explore account boundaries and the role of service control policies."
+    },
+    "24": {
+      "courses": [
+        "security",
+        "domain2",
+        "shared"
+      ],
+      "focus": "Check your understanding of identity, compliance and shared responsibility."
+    },
+    "25": {
+      "courses": [
+        "cli",
+        "stack"
+      ],
+      "focus": "Compare a command, an API call and a reusable infrastructure template."
+    },
+    "26": {
+      "courses": [
+        "compute",
+        "linux",
+        "eduCompute"
+      ],
+      "focus": "Choose an instance, image and access method. Review how startup scripts run."
+    },
+    "27": {
+      "courses": [
+        "elb",
+        "scale"
+      ],
+      "focus": "Sketch how healthy targets receive requests as capacity changes."
+    },
+    "28": {
+      "courses": [
+        "lambda",
+        "integrate"
+      ],
+      "focus": "Identify the event that starts a function and contrast it with a container task."
+    },
+    "29": {
+      "courses": [
+        "containers",
+        "lambda"
+      ],
+      "focus": "Compare container images, registries and orchestration. Distinguish containers from functions."
+    },
+    "30": {
+      "courses": [
+        "net",
+        "eduNetwork",
+        "vpc"
+      ],
+      "focus": "Plan subnets and address ranges for a two-zone VPC."
+    },
+    "31": {
+      "courses": [
+        "net",
+        "vpc",
+        "eduNetwork"
+      ],
+      "focus": "Trace how a private subnet reaches the internet through NAT and a route table."
+    },
+    "32": {
+      "courses": [
+        "net",
+        "security",
+        "vpc"
+      ],
+      "focus": "Trace return traffic through security groups and network ACLs."
+    },
+    "33": {
+      "courses": [
+        "dns",
+        "cdn",
+        "accel"
+      ],
+      "focus": "Separate name resolution, edge caching and network acceleration from API management."
+    },
+    "34": {
+      "courses": [
+        "connect",
+        "net"
+      ],
+      "focus": "Compare Site-to-Site VPN, Direct Connect and private service endpoints."
+    },
+    "35": {
+      "courses": [
+        "s3",
+        "eduStorage"
+      ],
+      "focus": "Review buckets, objects, permissions, encryption and versioning."
+    },
+    "36": {
+      "courses": [
+        "s3cost",
+        "s3"
+      ],
+      "focus": "Choose a storage tier for infrequently accessed data and plan lifecycle transitions."
+    },
+    "37": {
+      "courses": [
+        "ebs",
+        "cloud"
+      ],
+      "focus": "Compare attached block storage with shared file systems, object storage and backup."
+    },
+    "38": {
+      "courses": [
+        "eduDatabase",
+        "rds",
+        "cloud"
+      ],
+      "focus": "Follow a relational database connection. Compare high availability with read scaling."
+    },
+    "39": {
+      "courses": [
+        "dynamo",
+        "cloud"
+      ],
+      "focus": "Select a key-value access pattern and compare it with graph, document and cache use cases."
+    },
+    "40": {
+      "courses": [
+        "dms",
+        "caf"
+      ],
+      "focus": "Plan data replication, schema conversion and validation before cutover."
+    },
+    "41": {
+      "courses": [
+        "data",
+        "cloud"
+      ],
+      "focus": "Identify where data is ingested, transformed, queried and visualized."
+    },
+    "42": {
+      "courses": [
+        "ai",
+        "sage",
+        "cloud"
+      ],
+      "focus": "Decide when to use prebuilt AI services and when to train a model."
+    },
+    "43": {
+      "courses": [
+        "queue",
+        "integrate"
+      ],
+      "focus": "Compare queue buffering with fan-out, event routing and workflow orchestration."
+    },
+    "44": {
+      "courses": [
+        "stack",
+        "cli"
+      ],
+      "focus": "Trace an infrastructure change from a template to resources and operations."
+    },
+    "45": {
+      "courses": [
+        "cloud",
+        "domain3",
+        "quest"
+      ],
+      "focus": "Review compute, networking, storage and database choices for one application."
+    },
+    "46": {
+      "courses": [
+        "optimize",
+        "compute"
+      ],
+      "focus": "Compare purchasing options for steady, variable and interruptible workloads."
+    },
+    "47": {
+      "courses": [
+        "tier",
+        "s3cost",
+        "bill"
+      ],
+      "focus": "Check eligibility and chargeable usage before estimating storage and transfer costs."
+    },
+    "48": {
+      "courses": [
+        "explorer",
+        "eduOperations",
+        "bill"
+      ],
+      "focus": "Compare forecasting a new workload with analyzing actual tagged costs."
+    },
+    "49": {
+      "courses": [
+        "budget",
+        "bill",
+        "org"
+      ],
+      "focus": "Plan a budget alert and identify who reviews shared costs across accounts."
+    },
+    "50": {
+      "courses": [
+        "support",
+        "trusted"
+      ],
+      "focus": "Match support needs to a plan. Separate recommendations from operational health events."
+    },
+    "51": {
+      "courses": [
+        "bill",
+        "domain4",
+        "support"
+      ],
+      "focus": "Review billing tools, purchasing options and support routes."
+    },
+    "52": {
+      "courses": [
+        "domain1",
+        "basics",
+        "pillars"
+      ],
+      "focus": "Revisit cloud benefits, economics and architectural trade-offs."
+    },
+    "53": {
+      "courses": [
+        "domain2",
+        "security",
+        "iam"
+      ],
+      "focus": "Review incorrect answers about permissions, encryption and compliance."
+    },
+    "54": {
+      "courses": [
+        "domain3",
+        "compute",
+        "eduDatabase"
+      ],
+      "focus": "Practise matching compute, storage and database services to requirements."
+    },
+    "55": {
+      "courses": [
+        "domain3",
+        "net",
+        "data",
+        "ai"
+      ],
+      "focus": "Revisit the networking, integration, analytics and AI parts of the technology domain."
+    },
+    "56": {
+      "courses": [
+        "domain4",
+        "bill",
+        "support"
+      ],
+      "focus": "Review pricing models, cost controls and support options."
+    },
+    "57": {
+      "courses": [
+        "exam",
+        "qs",
+        "overview"
+      ],
+      "focus": "Use the AWS practice exam if available. Keep its result separate from CloudPath Mock 1."
+    },
+    "58": {
+      "courses": [
+        "qs",
+        "overview"
+      ],
+      "focus": "Classify missed questions by domain and revisit the original lesson for each weak topic."
+    },
+    "59": {
+      "courses": [
+        "exam",
+        "qs"
+      ],
+      "focus": "Revisit the same AWS practice exam if available. Use CloudPath Mock 2 for a different set."
+    },
+    "60": {
+      "courses": [
+        "summary",
+        "overview",
+        "qs"
+      ],
+      "focus": "Review the exam scope and decide which topics still need work before booking."
+    }
+  }
+}

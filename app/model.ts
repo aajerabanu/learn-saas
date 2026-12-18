@@ -24,110 +24,84 @@ import {
   Settings,
 } from 'lucide-react';
 
-export const navigation = [
+// The first destination in each section is its sidebar entry point.
+export const sections = [
+  { group: 'Workspace', label: 'Dashboard', pages: ['dashboard'] },
   {
-    id: 'dashboard',
-    label: 'Dashboard',
-    icon: LayoutDashboard,
-    group: 'WORKSPACE',
+    group: 'Workspace',
+    label: 'Certifications',
+    pages: [
+      'certifications',
+      'career-path',
+      'certifications/clf-c02',
+      'certifications/clf-c02/syllabus',
+    ],
   },
   {
-    id: 'career-path',
-    label: 'Cloud Career Path',
-    icon: Compass,
-    group: 'WORKSPACE',
+    group: 'Workspace',
+    label: 'Study plan',
+    pages: ['roadmap', 'goals', 'calendar'],
+  },
+  { group: 'Workspace', label: 'Daily lesson', pages: ['daily'] },
+  {
+    group: 'Practice',
+    label: 'Exam practice',
+    pages: ['assessments', 'mock-exams', 'revision'],
+  },
+  { group: 'Practice', label: 'Labs & projects', pages: ['labs', 'projects'] },
+  {
+    group: 'Practice',
+    label: 'Progress',
+    pages: ['analytics', 'certifications/clf-c02/readiness'],
+  },
+  {
+    group: 'Study tools',
+    label: 'Library',
+    pages: ['knowledge-base', 'learning-hub', 'resources', 'community'],
+  },
+  { group: 'Study tools', label: 'Notebook', pages: ['notes'] },
+  { group: 'Study tools', label: 'Study assistant', pages: ['ai-assistant'] },
+  { group: 'Manage', label: 'Administration', pages: ['admin'] },
+];
+
+export const navigation = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'certifications', label: 'Certifications', icon: Award },
+  { id: 'career-path', label: 'Career path', icon: Compass },
+  {
+    id: 'certifications/clf-c02',
+    label: 'Cloud Practitioner',
+    icon: GraduationCap,
   },
   {
     id: 'certifications/clf-c02/syllabus',
-    label: 'Official Syllabus',
+    label: 'Official syllabus',
     icon: Library,
-    group: 'WORKSPACE',
   },
-  {
-    id: 'learning-hub',
-    label: 'AWS Learning Hub',
-    icon: GraduationCap,
-    group: 'RESOURCES',
-  },
-  { id: 'community', label: 'Community Hub', icon: Users, group: 'RESOURCES' },
+  { id: 'roadmap', label: 'Roadmap', icon: Route },
+  { id: 'goals', label: 'Goals', icon: Target },
+  { id: 'calendar', label: 'Calendar', icon: CalendarDays },
+  { id: 'daily', label: 'Daily lesson', icon: BookOpen },
+  { id: 'assessments', label: 'Assessments', icon: ClipboardCheck },
+  { id: 'mock-exams', label: 'Mock exams', icon: Timer },
+  { id: 'revision', label: 'Revision', icon: RotateCcw },
+  { id: 'labs', label: 'Hands-on labs', icon: FlaskConical },
+  { id: 'projects', label: 'Projects', icon: FolderKanban },
+  { id: 'analytics', label: 'Analytics', icon: ChartNoAxesCombined },
   {
     id: 'certifications/clf-c02/readiness',
-    label: 'Exam Readiness',
+    label: 'Exam readiness',
     icon: ChartPie,
-    group: 'INTELLIGENCE',
   },
-  {
-    id: 'notifications',
-    label: 'Notifications',
-    icon: Bell,
-    group: 'PRODUCTIVITY',
-  },
-  { id: 'goals', label: 'My Goals', icon: Target, group: 'WORKSPACE' },
-  {
-    id: 'certifications',
-    label: 'Certifications',
-    icon: Award,
-    group: 'WORKSPACE',
-  },
-  { id: 'roadmap', label: 'Learning Roadmap', icon: Route, group: 'WORKSPACE' },
-  { id: 'daily', label: 'Daily Learning', icon: BookOpen, group: 'WORKSPACE' },
-  {
-    id: 'assessments',
-    label: 'Assessments',
-    icon: ClipboardCheck,
-    group: 'PRACTICE',
-  },
-  { id: 'mock-exams', label: 'Mock Exams', icon: Timer, group: 'PRACTICE' },
-  { id: 'labs', label: 'Hands-on Labs', icon: FlaskConical, group: 'PRACTICE' },
-  { id: 'projects', label: 'Projects', icon: FolderKanban, group: 'PRACTICE' },
-  {
-    id: 'revision',
-    label: 'Smart Revision',
-    icon: RotateCcw,
-    group: 'INTELLIGENCE',
-  },
-  {
-    id: 'notes',
-    label: 'Notes & Bookmarks',
-    icon: Bookmark,
-    group: 'PRODUCTIVITY',
-  },
-  {
-    id: 'calendar',
-    label: 'Calendar',
-    icon: CalendarDays,
-    group: 'PRODUCTIVITY',
-  },
-  {
-    id: 'analytics',
-    label: 'Analytics',
-    icon: ChartNoAxesCombined,
-    group: 'INTELLIGENCE',
-  },
-  {
-    id: 'ai-assistant',
-    label: 'AI Learning Assistant',
-    icon: Sparkles,
-    group: 'INTELLIGENCE',
-  },
-  {
-    id: 'resources',
-    label: 'Resource Library',
-    icon: LibraryBig,
-    group: 'RESOURCES',
-  },
-  {
-    id: 'admin',
-    label: 'Admin Portal',
-    icon: Settings,
-    group: 'SYSTEM',
-  },
-  {
-    id: 'settings',
-    label: 'Profile & Settings',
-    icon: Settings,
-    group: 'ACCOUNT',
-  },
+  { id: 'knowledge-base', label: 'AWS knowledge base', icon: Library },
+  { id: 'learning-hub', label: 'AWS training', icon: GraduationCap },
+  { id: 'resources', label: 'Resources', icon: LibraryBig },
+  { id: 'community', label: 'Community', icon: Users },
+  { id: 'notes', label: 'Notebook', icon: Bookmark },
+  { id: 'ai-assistant', label: 'Study assistant', icon: Sparkles },
+  { id: 'notifications', label: 'Notifications', icon: Bell },
+  { id: 'admin', label: 'Administration', icon: Settings },
+  { id: 'settings', label: 'Profile & settings', icon: Settings },
 ];
 
 export const publicPages = [
@@ -199,6 +173,7 @@ export type Session = {
   path: string;
 };
 export type StudyPlan = {
+  assignments?: Record<string, string>;
   targets: Record<string, string>;
   achievements: Record<string, string>;
   checklists: Record<string, string[]>;
@@ -218,6 +193,9 @@ export type Profile = {
   path: string;
   goals: Goal[];
   sessions: Session[];
+  readingDays?: Record<string, string[]>;
+  catmateMuted?: boolean;
+  catmateDismissed?: string;
   finishedSteps?: string[];
   completed: Record<string, number[]>;
   starts: Record<string, string>;
@@ -267,12 +245,6 @@ export function demoProfile(): Profile {
         path: 'aws',
       },
     ],
-    sessions: [25, 40, 20, 55, 35].map((minutes, index) => ({
-      id: 'sample-' + index,
-      date: day(index - 4),
-      minutes,
-      path: 'aws',
-    })),
   };
 }
 
@@ -290,12 +262,4 @@ export function roadmapDates(
     const offset = steps > 1 ? Math.round((index * span) / (steps - 1)) : 0;
     return new Date(startTime + offset * dayLength).toISOString().slice(0, 10);
   });
-}
-
-export function streak(sessions: Session[]) {
-  const dates = new Set(sessions.map((session) => session.date));
-  let offset = dates.has(day()) ? 0 : -1;
-  let count = 0;
-  while (dates.has(day(offset--))) count++;
-  return count;
 }

@@ -1,3 +1,6 @@
+import { PageCat } from './little-cat';
+import { ExamSource } from './foundation-practice';
+import { ActivityCoach } from './activity-coach';
 import { useEffect, useRef, useState } from 'react';
 import { lines, manual, modes, options, type Attempt } from './catalog';
 export type RequestAction = (payload: Record<string, unknown>) => Promise<any>;
@@ -87,8 +90,16 @@ export function Player({
           </button>
         ))}
       </div>
+      {a.exam.path?.endsWith(':clf:path') && (
+        <ExamSource compact day={q.day || a.exam.day} />
+      )}
       <h3>{q.title}</h3>
-      <p>{q.type}</p>
+      <div className="exam-cat-line">
+        <span>
+          Question {index + 1} of {a.questions.length} · {q.type}
+        </span>
+        <PageCat page={a.kind} start={3 + (index % 6)} count={1} />
+      </div>
       {manual(q) ? (
         <textarea
           aria-label="Response"
@@ -160,10 +171,12 @@ export function Player({
   );
 }
 export function Result({
+  request,
   a,
   grade,
 }: {
   a: Attempt;
+  request?: RequestAction;
   grade?: (i: number, correct: boolean) => void;
 }) {
   return (
@@ -182,6 +195,9 @@ export function Result({
       </p>
       {a.questions.map((q, i) => (
         <div className="review" key={i}>
+          {a.exam.path?.endsWith(':clf:path') && (
+            <ExamSource day={q.day || a.exam.day} />
+          )}
           <h3>
             {i + 1}. {q.title}
           </h3>
@@ -195,6 +211,18 @@ export function Result({
           </p>
           <p>Expected: {q.answer || 'Instructor review'}</p>
           <p>{q.explanation}</p>
+          {request && a.grades[i] !== undefined && (
+            <ActivityCoach
+              request={request}
+              activity="Review"
+              day={q.day || a.exam.day}
+              context={[q.title, q.options, q.answer, q.explanation].join('\n')}
+              tip={
+                q.explanation ||
+                'Review the question requirements and rule out one distractor at a time.'
+              }
+            />
+          )}
           {q.unscored && <p>Unscored practice item</p>}
           {q.url && (
             <a

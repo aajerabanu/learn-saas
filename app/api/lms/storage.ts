@@ -1,3 +1,5 @@
+import { boards } from './boards';
+import { mergeTime } from '../../study-time';
 import { MongoClient } from 'mongodb';
 import type { Attempt, Entry } from '../../catalog';
 import type { Profile } from '../../model';
@@ -5,6 +7,7 @@ import { seed } from '../../../curriculum/seed.mjs';
 import { transaction } from './db';
 
 type Storage = {
+  board?: (owner: string, input: Record<string, unknown>) => Promise<unknown>;
   member: () => Promise<string>;
   records: (questions: boolean) => Promise<Entry[]>;
   attempts: (all: boolean) => Promise<Attempt[]>;
@@ -20,6 +23,7 @@ type Storage = {
   profile?: (
     initial?: Profile,
     revision?: number,
+    timeOnly?: boolean,
   ) => Promise<{ profile: Profile | null; revision: number }>;
 };
 
@@ -36,6 +40,9 @@ async function connect() {
     const db = client.db(process.env.MONGODB_DB || 'cloudpath');
     await db.collection('records').createIndex({ owner: 1, updated: -1 });
     await db.collection('attempts').createIndex({ owner: 1, finished: 1 });
+    await db
+      .collection('notebook_boards')
+      .createIndex({ owner: 1, id: 1 }, { unique: true });
     await db.collection('profiles').createIndex({ updated: -1 });
     return client;
   } catch (error) {
@@ -129,6 +136,7 @@ export async function withStorage(
         session.withTransaction(
           async () =>
             callback({
+              board: (owner, input) => boards(db, session, owner, input),
               async member() {
                 const existing = await records.findOne(
                   { _id: account, owner: shared },
@@ -149,7 +157,7 @@ export async function withStorage(
                 );
                 return 'learner';
               },
-              async profile(initial, revision) {
+              async profile(initial, revision, timeOnly) {
                 const current = await profiles.findOne(
                   { _id: user },
                   { session },
@@ -159,8 +167,16 @@ export async function withStorage(
                     return { profile: null, revision: -1 };
                   const next = {
                     _id: user,
-                    profile: initial,
-                    revision: (current?.revision ?? 0) + 1,
+                    // Timer ticks never invalidate an open form. A later form save
+                    // retains any timer updates made since the form loaded.
+                    profile: {
+                      ...initial,
+                      sessions: mergeTime(
+                        initial.sessions,
+                        current?.profile.sessions || [],
+                      ),
+                    },
+                    revision: (current?.revision ?? 0) + (timeOnly ? 0 : 1),
                     updated: new Date(),
                   };
                   await profiles.replaceOne({ _id: user }, next, {

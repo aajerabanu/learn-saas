@@ -1,5 +1,25 @@
 # CloudPath architecture and CLF-C02 review
 
+## Navigation after the redesign
+
+The sidebar presents ten learner destinations. Related routes share a local navigation row, and page search includes the individual destinations. Existing course and lesson links continue to work.
+
+| Area | Main destinations | Related pages and rationale |
+| --- | --- | --- |
+| Workspace | Dashboard, Certifications, Study plan, Daily lesson | The dashboard resumes the next activity. Certification choice includes career order, the CLF-C02 overview and syllabus. The study plan groups milestones, goals and dates. |
+| Practice | Exam practice, Labs & projects, Progress | Short assessments, mock exams and revision form one review cycle. Labs collect task evidence, while projects track personal milestones. Analytics tracks activity and readiness explains the CLF-C02 estimate. |
+| Study tools | Library, Notebook, Study assistant | The library groups AWS training, curated materials and community links. The notebook keeps notes and bookmarks together. The assistant remains directly accessible during study. |
+| Account | Bell, profile and settings | Reminder details open from the bell. Onboarding is reserved for setup. |
+| Administration | Overview and section picker | Curriculum, practice, library and operations editors are grouped by responsibility. Existing access checks remain in place. |
+
+The two built-in four-stage paths are self-directed outlines. Only the seeded Cloud Practitioner course includes a lesson, lab and assessment for every study day. Empty collections remain accessible for published content and learner-created work.
+
+## Regression checks
+
+Run `node scripts/check-curriculum.mjs` from the project root to validate the seeded study days, lab requirements, question references and mock exam composition. This checks the bundled curriculum only. Changes in a live administrator catalog require separate review.
+
+For a UI release, check logged-out redirects, the authenticated dashboard, the 60 lesson URLs and every administrator section at desktop and phone widths. Exercise the syllabus reader, lesson navigation, lab expansion, calendar selection, mobile menu and practice navigation. Use an isolated test profile for write operations.
+
 ## Page decisions
 
 | Routes | Decision and purpose |

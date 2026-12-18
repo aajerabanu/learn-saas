@@ -1,0 +1,40 @@
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui}
+html[data-theme=dark] {color-scheme:dark}
+h1,h2 {margin:0}
+h1 {font-size:22px;letter-spacing:-.5px}
+.classroom--library {max-width:none;padding:clamp(12px,3vw,28px)}
+.classroom--library > header {padding-bottom:14px}
+.classroom .btn,.classroom-menu summary,.classroom-toolbar :is(input,select),.classroom > header input,.classroom > header a {font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;min-height:38px;padding:8px 12px}
+.classroom .btn,.classroom a,.classroom-menu summary {cursor:pointer;font-weight:650;text-decoration:none;color:var(--accent)}
+.classroom .btn:hover,.classroom-menu summary:hover,.classroom a:hover,.classroom .btn--primary {background:var(--soft)}
+.classroom-toolbar {border:0;border-radius:14px}
+.classroom-empty {background:var(--card)}
+.classroom--editor {height:100dvh}
+.classroom--editor .classroom-canvas {min-height:0;flex:1;border-radius:12px;overflow:hidden}
+.classroom--editor>header input {font-weight:650}
+.classroom--library .classroom-menu>div {max-width:calc(100vw - 64px)}
+.classroom--library .classroom-menu[open] {z-index:4}
+.classroom--editor .classroom-status {font-size:12px}
+@media(max-width:540px){
+ .classroom-toolbar select {flex:1 1 104px;padding:7px 4px}
+ .classroom--editor>header a,.classroom--editor>header .btn {padding:6px 8px;font-size:13px}
+ .classroom--editor .classroom-status {order:2;flex-basis:100%;margin:0}
+ .classroom--editor>header {justify-content:space-between}
+ .classroom-toolbar input,.classroom--editor>header input {font-size:16px}
+}
+.classroom-toolbar {display:grid;grid-template-columns:minmax(140px,1fr) auto auto auto;gap:10px}
+.classroom-toolbar :is(input,select,summary),.classroom--library .btn {height:42px}
+.classroom-toolbar summary {text-align:center}
+.classroom--library header .btn--primary {background:var(--accent);color:var(--paper)}
+.classroom-board-detail a {overflow-wrap:anywhere}
+@media(max-width:680px){
+ .classroom-toolbar {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .classroom-toolbar :is(input,.classroom-menu) {grid-column:1/-1}
+ .classroom--library>header div {flex:1 1 130px}
+ .classroom--library>header p {font-size:12px}
+}
+@media(max-width:680px){
+ .classroom-toolbar .classroom-menu {margin-inline-start:0}
+ .classroom-toolbar .classroom-menu summary {width:100%;justify-content:center}
+}

@@ -1,0 +1,59 @@
+.exam-origin {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13px;
+  color: var(--text);
+}
+.exam-origin > strong {
+  background: var(--soft);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 9px;
+}
+.exam-origin details[open] {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.exam-origin summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.exam-origin a,
+.aws-case > strong {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--accent);
+  margin: 5px 0;
+}
+.aws-case {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--canvas);
+}
+.aws-case > button.secondary {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.55;
+}
+.aws-case > button:disabled {
+  opacity: 0.8;
+}
+.aws-case > button[data-state='correct'] {
+  border: 2px solid var(--accent);
+  background: var(--soft);
+  opacity: 1;
+}
+.aws-case > button[data-state='wrong'] {
+  text-decoration: line-through;
+}
+.aws-case [role='status']:empty {
+  display: none;
+}

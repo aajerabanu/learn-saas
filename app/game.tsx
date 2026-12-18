@@ -1,4 +1,5 @@
 'use client';
+import { LittleCat } from './little-cat';
 import { useState, useEffect } from 'react';
 import { PawPrint, RotateCcw } from 'lucide-react';
 import { CatMark } from './study-cat';
@@ -131,12 +132,14 @@ export function DailyGame({ entries }: { entries: Entry[] }) {
         .filter(([term, definition]) => term && definition),
     );
   useEffect(() => {
-    if (today && location.hash === "#daily-game") document.getElementById("daily-game")?.scrollIntoView();
+    if (today && location.hash === '#daily-game')
+      document.getElementById('daily-game')?.scrollIntoView();
   }, [today]);
   if (!today || cards.length < 4) return null;
   const day = today + Number(preview);
   return (
     <section id="daily-game" className="card stack daily-game">
+      <LittleCat spot="game" />
       <div className="actions">
         <PawPrint />
         <h2>Daily game</h2>

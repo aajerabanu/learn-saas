@@ -1,25 +1,44 @@
+import { LessonTraining, TrainingMap } from './aws-training';
+import {
+  ExamSource,
+  LabExtension,
+  ScenarioPractice,
+  practiceDay,
+} from './foundation-practice';
+import { ActivityCoach } from './activity-coach';
+import { assignments } from './assignments';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import Markdown from 'react-markdown';
+import { LessonReader } from './lesson-reader';
+import { PageCat } from './little-cat';
+import {
+  BookOpen,
+  FlaskConical,
+  PenLine,
+  ClipboardCheck,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  Layers,
+  NotebookPen,
+} from 'lucide-react';
+import './lesson-reader.css';
 import { ArrowRight, Check, GraduationCap } from 'lucide-react';
-import { day, streak, type Profile, type StudyPlan } from './model';
+
+import { rewards } from './streaks';
+import { day, type Profile, type StudyPlan } from './model';
 import { type Store, type Item } from './catalog';
 import { base, insights, lessonPath, percent } from './insights';
 import type { RequestAction } from './player';
 import { Tutor } from './tutor';
-const SyllabusReader = dynamic(() => import('./syllabus-reader'), { ssr: false, loading: () => <p>Opening syllabus…</p> });
-const examGuidePdf = '/syllabus/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf';
-const tabs = [
-  ['Overview', base],
-  ['Official syllabus', base + '/syllabus'],
-  ['Study roadmap', base + '/plan'],
-  ['Resources', 'learning-hub'],
-  ['Assessments', 'assessments'],
-  ['Labs', 'labs'],
-  ['Mock exams', 'mock-exams'],
-  ['Readiness', base + '/readiness'],
-];
+const SyllabusReader = dynamic(() => import('./syllabus-reader'), {
+  ssr: false,
+  loading: () => <p>Opening syllabus…</p>,
+});
+const examGuidePdf =
+  '/syllabus/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf';
 function External({ url, label }: { url: string; label: string }) {
   return (
     <a className="secondary" href={url} target="_blank" rel="noreferrer">
@@ -82,8 +101,10 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
   const [filter, search] = useState('');
   const [busy, lock] = useState(false);
   const [answer, reveal] = useState(false);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [selection, setSelection] = useState({ day: '', index: 0 });
   const [note, setNote] = useState('');
-  const [amount, log] = useState(120);
+  const [amount, log] = useState(1);
   const [module, choose] = useState('');
   const [category, setCategory] = useState('');
   const [group, groupBy] = useState('');
@@ -107,6 +128,17 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
     lock(false);
     notify(success ? text : 'Could not save. Please retry.');
     return success;
+  };
+  const trainingTracker = {
+    busy,
+    records: plan.records,
+    saveStatus: (key: string, value: string) => {
+      void update(
+        { records: { ...plan.records, [key]: value } },
+        {},
+        'Training progress saved',
+      );
+    },
   };
   async function record(kind: string, data: Item, id?: string) {
     lock(true);
@@ -412,7 +444,21 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                 url="https://aws.amazon.com/certification/certified-cloud-practitioner/"
                 label="Official certification"
               />
-              <External url={cert!.data.url} label="AWS exam guide" />
+              <Link className="secondary" href={'/' + base + '/syllabus'}>
+                View syllabus
+              </Link>
+              <Link className="secondary" href={'/' + base + '/plan'}>
+                Study plan
+              </Link>
+              <Link className="secondary" href="/labs?path=clf-c02">
+                Practice labs
+              </Link>
+              <Link className="secondary" href="/mock-exams?path=clf-c02">
+                Mock exams
+              </Link>
+              <Link className="secondary" href={'/' + base + '/readiness'}>
+                Check readiness
+              </Link>
               <Link href="/career-path" className="secondary">
                 Set exam date
               </Link>
@@ -578,6 +624,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
           <div className="actions">
             <input
               type="search"
+              aria-label="Find a topic"
               placeholder="Find a topic"
               value={filter}
               onChange={(e) => search(e.target.value)}
@@ -625,24 +672,37 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
       const step = steps.find((e) => e.data.day === n);
       if (!lesson || !step) return <p>Lesson unavailable.</p>;
       const d = lesson.data;
-      const marked = plan.checklists[n] || [];
       const simulation = n === '57' || n === '59';
-      const tasks = simulation
+      const labels = ['Theory', 'Lab', 'Assignment', 'Assessment'];
+      const durations = simulation ? [10, 10, 10, 90] : [55, 30, 20, 15];
+      const saved = plan.assignments?.[n] || '';
+      const response = drafts[n] ?? saved;
+      const previous = plan.checklists[n] || [];
+      const legacy = simulation
         ? [
             'Review exam instructions · 5 min',
             'Set time checkpoints · 5 min',
+            '',
             'Timed mock · 90 min',
-            'Review missed questions · 15 min',
-            'Save a revision plan · 5 min',
           ]
         : [
             'Theory · 40 min',
-            'Official reading · 25 min',
             'Practice · 30 min',
+            '',
             'Knowledge check · 15 min',
-            'Notes · 10 min',
           ];
-      const quiz = checks.find((a) => a.exam.day === n);
+      const marked = labels.filter(
+        (label, i) => previous.includes(label) || previous.includes(legacy[i]),
+      );
+      const quiz = simulation
+        ? attempts.find(
+            (a) =>
+              a.kind === 'mock-exams' &&
+              a.exam.title.endsWith(n === '57' ? 'Mock 1' : 'Mock 2'),
+          )
+        : checks.find((a) => a.exam.day === n);
+      const extra = practiceDay(n);
+      const lab = labs.find((l) => l.data.day === n)?.data;
       const review: Item = {
         '7': 'Module review · Days 1–7',
         '14': 'Module review · Days 8–14',
@@ -672,205 +732,421 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
           },
         );
       };
+
+      const active = selection.day === n ? selection.index : 0;
+      const icons = [BookOpen, FlaskConical, PenLine, ClipboardCheck];
+      const title = d.title.replace(/^Day \d+ · /, '');
+      const changeActivity = (index: number) => {
+        setSelection({ day: n, index });
+        document
+          .getElementById('activity-picker')
+          ?.scrollIntoView({ block: 'nearest' });
+      };
       return (
-        <>
-          <div className="actions">
-            <Link href={'/' + base + '/plan'} className="secondary">
-              All 60 days
-            </Link>
-            {+n > 1 && (
-              <Link className="secondary" href={lessonPath(+n - 1)}>
-                Previous
+        <div className="lesson-room" key={n}>
+          <header className="lesson-banner">
+            <div className="lesson-navigation">
+              <Link href={'/' + base + '/plan'}>
+                <CalendarDays size={16} />
+                Day {n} of 60
               </Link>
-            )}
-            {+n < 60 && (
-              <Link className="secondary" href={lessonPath(+n + 1)}>
-                Next day →
-              </Link>
-            )}
-          </div>
-          <div className="lesson-layout">
-            <article className="card stack">
-              <small>
+              <span>
                 CLF-C02 ·{' '}
                 {d.objective === '0'
                   ? 'Foundations'
-                  : 'Objective ' + d.objective}{' '}
-                · 120 min
-              </small>
-              <h2>{d.title}</h2>
-              <Markdown>{d.body}</Markdown>
-              {n === '1' && (
-                <div className="notice">
-                  Browser → Network → Server VM → Storage
-                </div>
-              )}
-              {labs
-                .filter((l) => l.data.day === n)
-                .map((l) => (
-                  <div className="notice" key={l.id}>
-                    <strong>
-                      {l.data.mode} · {l.data.title.split(' · ').pop()}
-                    </strong>
-                    <Link
-                      className="secondary"
-                      href={
-                        '/labs?find=' + encodeURIComponent('Day ' + n + ' ·')
-                      }
-                    >
-                      Open lab
-                    </Link>
-                  </div>
-                ))}
-              <div className="actions">
-                <External url={d.url} label="Official reading" />
-                {n === '1' && (
-                  <External
-                    url="https://aws.amazon.com/what-is/virtualization/"
-                    label="Virtualization"
-                  />
+                  : 'Objective ' + d.objective}
+              </span>
+              <div>
+                {+n > 1 && (
+                  <Link href={lessonPath(+n - 1)} aria-label="Previous day">
+                    <ChevronLeft size={17} />
+                  </Link>
                 )}
-                <Link
-                  className="secondary"
-                  href={
-                    '/assessments?find=' +
-                    encodeURIComponent('Day ' + n + ' · Knowledge check')
-                  }
-                >
-                  {simulation ? 'Optional knowledge check' : '10 questions'}
-                </Link>
-                {review[n] && (
-                  <Link
-                    className="primary"
-                    href={
-                      '/' +
-                      (review[n].startsWith('Mock')
-                        ? 'mock-exams'
-                        : 'assessments') +
-                      '?find=' +
-                      encodeURIComponent(review[n])
-                    }
-                  >
-                    {review[n]}
+                {+n < 60 && (
+                  <Link href={lessonPath(+n + 1)}>
+                    Next day <ChevronRight size={16} />
                   </Link>
                 )}
               </div>
-              <h3>Flashcards</h3>
-              {deck
-                .filter((c) => c.n === n)
-                .map((c) => (
-                  <details key={c.id}>
-                    <summary>{c.front}</summary>
-                    {c.back}
-                  </details>
-                ))}
-              <label>
-                Revision notes
-                <textarea
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                />
-              </label>
-              <div className="actions">
-                <button
-                  className="secondary"
-                  disabled={busy || !note.trim()}
-                  onClick={() =>
-                    record('notes', {
-                      title: d.title,
-                      lesson: lesson.id,
-                      body: note,
-                    })
-                  }
-                >
-                  Save note
-                </button>
-                <button
-                  className="secondary"
-                  disabled={busy}
-                  onClick={() =>
-                    record('bookmarks', {
-                      title: d.title,
-                      url: location.origin + lessonPath(n),
-                    })
-                  }
-                >
-                  Bookmark
-                </button>
-              </div>
-            </article>
-            <aside className="card stack">
-              <h2>Today’s checklist</h2>
-              <Meter
-                name="Progress"
-                value={done(n) ? 100 : percent(marked.length, 5)}
+            </div>
+            <div className="lesson-cat-title">
+              <h1>{n === '1' ? 'How computers and servers work' : title}</h1>
+              <PageCat page={'lesson' + n} count={2} />
+            </div>
+            <div className="lesson-meta">
+              <Clock3 size={15} />2 hours{' '}
+              <progress
+                max={4}
+                value={marked.length}
+                aria-label="Activities completed"
               />
-              {tasks.map((t) => (
-                <label key={t} className="checkbox">
+              {marked.length} of 4 complete
+            </div>
+          </header>
+          <nav id="activity-picker" aria-label="Daily activities">
+            {labels.map((label, i) => {
+              const Icon = marked.includes(label) ? Check : icons[i];
+              return (
+                <button
+                  key={label}
+                  aria-pressed={active === i}
+                  onClick={() => changeActivity(i)}
+                >
+                  <Icon size={19} />
+                  <strong>{label}</strong>
+                  <small>{durations[i]} min</small>
+                </button>
+              );
+            })}
+          </nav>
+          <div className="lesson-columns">
+            <article className="card reading-panel">
+              <div className="reading-kicker">
+                0{active + 1} / 04 · {labels[active]}
+              </div>
+              <LessonTraining day={n} tracking={trainingTracker} />
+              {active === 0 && (
+                <>
+                  <LessonReader body={d.body} first={n === '1'} />
+                  <div className="actions">
+                    <External url={d.url} label="Official reading" />
+                  </div>
+                </>
+              )}
+              {active === 1 && (
+                <>
+                  <h2>{lab?.title.split(' · ').pop() || 'Lab'}</h2>
+                  <ExamSource day={n} />
+                  {lab ? (
+                    <>
+                      <p>{lab.prerequisites}</p>
+                      <ol>
+                        {lab.steps
+                          .split('\n')
+                          .filter(Boolean)
+                          .map((step, i) => (
+                            <li key={i}>{step}</li>
+                          ))}
+                      </ol>
+                      <LabExtension day={n} />
+                      <div className="actions">
+                        <Link
+                          className="secondary"
+                          href={
+                            '/labs?find=' +
+                            encodeURIComponent('Day ' + n + ' ·')
+                          }
+                        >
+                          Open lab &amp; add evidence
+                        </Link>
+                      </div>
+                    </>
+                  ) : (
+                    <p>Lab unavailable for this day.</p>
+                  )}
+                </>
+              )}
+              {active === 2 && (
+                <>
+                  <h2>Write your response</h2>
+                  <ExamSource day={n} />
+                  <p>{assignments[n]}</p>
+                  {extra && (
+                    <div className="aws-case">
+                      <strong>{extra.topic}</strong>
+                      <p>{extra.task}</p>
+                    </div>
+                  )}
+                  <label>
+                    Your answer
+                    <textarea
+                      rows={5}
+                      maxLength={2000}
+                      value={response}
+                      onChange={(e) =>
+                        setDrafts({ ...drafts, [n]: e.target.value })
+                      }
+                    />
+                  </label>
+                  <div className="actions">
+                    <button
+                      className="secondary"
+                      disabled={busy || !response.trim() || response === saved}
+                      onClick={() =>
+                        update(
+                          {
+                            assignments: { ...plan.assignments, [n]: response },
+                            checklists: {
+                              ...plan.checklists,
+                              [n]: Array.from(
+                                new Set([...marked, 'Assignment']),
+                              ),
+                            },
+                          },
+                          {},
+                          'Assignment saved',
+                        )
+                      }
+                    >
+                      Save assignment
+                    </button>
+                    <small role="status">
+                      {response !== saved
+                        ? 'Unsaved changes'
+                        : saved
+                          ? 'Answer saved'
+                          : 'Up to 2,000 characters'}
+                    </small>
+                  </div>
+                </>
+              )}
+              {active === 3 && (
+                <>
+                  <h2>{simulation ? review[n] : 'Test your understanding'}</h2>
+                  <ScenarioPractice key={n} day={n} />
+                  <p>
+                    {simulation
+                      ? 'Take ' +
+                        review[n] +
+                        ' under timed conditions. Answer 65 questions in 90 minutes.'
+                      : 'Answer 10 questions on today’s topic. Aim for at least 7 correct, then review any mistakes.'}
+                  </p>
+                  <div className="actions">
+                    <Link
+                      className="secondary"
+                      href={
+                        '/assessments?find=' +
+                        encodeURIComponent('Day ' + n + ' · Knowledge check')
+                      }
+                    >
+                      {simulation
+                        ? 'Optional knowledge check'
+                        : 'Start 10 questions'}
+                    </Link>
+                    {review[n] && (
+                      <Link
+                        className="primary"
+                        href={
+                          '/' +
+                          (review[n].startsWith('Mock')
+                            ? 'mock-exams'
+                            : 'assessments') +
+                          '?find=' +
+                          encodeURIComponent(review[n])
+                        }
+                      >
+                        {simulation
+                          ? 'Start ' + review[n]
+                          : 'Extra practice · ' + review[n]}
+                      </Link>
+                    )}
+                  </div>
+                  <p>Latest score · {quiz ? quiz.score + '%' : 'No attempt'}</p>
+                </>
+              )}
+              <footer>
+                <label className="checkbox">
                   <input
                     type="checkbox"
-                    checked={marked.includes(t)}
                     disabled={busy}
+                    checked={marked.includes(labels[active])}
                     onChange={(e) =>
                       update({
                         checklists: {
                           ...plan.checklists,
                           [n]: e.target.checked
-                            ? [...marked, t]
-                            : marked.filter((v) => v !== t),
+                            ? [...marked, labels[active]]
+                            : marked.filter((t) => t !== labels[active]),
                         },
                       })
                     }
                   />
-                  {t}
+                  {labels[active]} complete
                 </label>
-              ))}
-              <p>Latest score · {quiz ? quiz.score + '%' : 'No attempt'}</p>
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={completeLesson}
-              >
-                {done(n) ? 'Reopen lesson' : 'Complete lesson'}
-              </button>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void update(
-                    {},
-                    {
-                      sessions: [
-                        ...profile.sessions,
-                        {
-                          path,
-                          date: day(),
-                          minutes: amount,
-                          id: crypto.randomUUID(),
-                        },
-                      ],
-                    },
-                    'Study time logged',
-                  );
-                }}
-              >
-                <label>
-                  Minutes studied
-                  <input
-                    type="number"
-                    required
-                    min="1"
-                    max="1440"
-                    value={amount}
-                    onChange={(e) => log(+e.target.value)}
+                {active < 3 ? (
+                  <button
+                    className="primary"
+                    onClick={() => {
+                      changeActivity(active + 1);
+                      document
+                        .getElementById('activity-picker')
+                        ?.scrollIntoView({ block: 'start' });
+                    }}
+                  >
+                    Next · {labels[active + 1]} <ArrowRight size={16} />
+                  </button>
+                ) : (
+                  <button
+                    className="primary"
+                    disabled={busy}
+                    onClick={completeLesson}
+                  >
+                    {done(n) ? 'Reopen lesson' : 'Complete lesson'}
+                  </button>
+                )}
+              </footer>
+            </article>
+            <aside className="lesson-aids">
+              <div className="card">
+                <div className="tool-heading">
+                  <h2>Study tools</h2>
+                  <PageCat page={'lesson' + n} start={2} count={1} />
+                </div>
+                {active === 0 && (
+                  <ActivityCoach
+                    key={'theory' + n}
+                    activity="Theory"
+                    day={n}
+                    request={request}
+                    context={d.title}
+                    tip={d.body
+                      .split('## Key concepts')[0]
+                      .replace(/#/g, '')
+                      .trim()}
                   />
-                </label>
-                <button className="secondary" disabled={busy}>
-                  Log time
-                </button>
-              </form>
+                )}
+                {active === 1 && lab && (
+                  <ActivityCoach
+                    key={'lab' + n}
+                    activity="Lab"
+                    day={n}
+                    request={request}
+                    context={[
+                      lab.title,
+                      lab.prerequisites,
+                      lab.steps,
+                      extra?.lab,
+                    ].join('\n')}
+                    tip={lab.steps.split('\n')[0]}
+                  />
+                )}
+                {active === 2 && (
+                  <ActivityCoach
+                    key={'assignment' + n}
+                    activity="Assignment"
+                    day={n}
+                    request={request}
+                    context={[assignments[n], extra?.task].join(' ')}
+                    draft={response}
+                    tip="Identify the decision, give a reason and describe how you would check it."
+                  />
+                )}
+                {active === 3 && (
+                  <ActivityCoach
+                    key={'assessment' + n}
+                    activity="Assessment"
+                    day={n}
+                    request={request}
+                    context={d.title}
+                    tip="Close your notes and explain the main concept aloud. Then try the flashcards in Study tools."
+                  />
+                )}
+                <details>
+                  <summary>
+                    <Layers size={17} />
+                    Flashcards
+                  </summary>
+                  {deck
+                    .filter((c) => c.n === n)
+                    .map((c) => (
+                      <details key={c.id}>
+                        <summary>{c.front}</summary>
+                        {c.back}
+                      </details>
+                    ))}
+                </details>
+                <details>
+                  <summary>
+                    <NotebookPen size={17} />
+                    Notes &amp; bookmark
+                  </summary>
+                  <div className="stack">
+                    <label>
+                      Revision notes
+                      <textarea
+                        value={note}
+                        onChange={(e) => setNote(e.target.value)}
+                      />
+                    </label>
+                    <div className="actions">
+                      <button
+                        className="secondary"
+                        disabled={busy || !note.trim()}
+                        onClick={() =>
+                          record('notes', {
+                            title: d.title,
+                            lesson: lesson.id,
+                            body: note,
+                          })
+                        }
+                      >
+                        Save note
+                      </button>
+                      <button
+                        className="secondary"
+                        disabled={busy}
+                        onClick={() =>
+                          record('bookmarks', {
+                            title: d.title,
+                            url: location.origin + lessonPath(n),
+                          })
+                        }
+                      >
+                        Bookmark
+                      </button>
+                    </div>
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    <Clock3 size={17} />
+                    Add offline time
+                  </summary>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void update(
+                        {},
+                        {
+                          sessions: [
+                            ...profile.sessions,
+                            {
+                              path,
+                              date: day(),
+                              minutes: amount,
+                              id: crypto.randomUUID(),
+                            },
+                          ],
+                        },
+                        'Study time logged',
+                      );
+                    }}
+                  >
+                    <label>
+                      Offline minutes
+                      <input
+                        type="number"
+                        required
+                        min="1"
+                        max="1440"
+                        value={amount}
+                        onChange={(e) => log(+e.target.value)}
+                      />
+                    </label>
+                    <button className="secondary" disabled={busy}>
+                      Log time
+                    </button>
+                  </form>
+                </details>
+              </div>
+              <small className="credit">
+                <Clock3 size={14} />
+                Study time is tracked automatically. Check the timer above for
+                today’s total.
+              </small>
             </aside>
           </div>
-        </>
+        </div>
       );
     }
     if (page === 'community' || page === 'learning-hub') {
@@ -878,10 +1154,25 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
       const entries = info.live(community ? 'community' : 'hub');
       return (
         <>
+          {!community && (
+            <>
+              <TrainingMap
+                lessons={lessons}
+                current={current}
+                tracking={trainingTracker}
+              />
+              <h2>AWS resource directory</h2>
+            </>
+          )}
           <div className="actions">
             <input
               type="search"
-              placeholder="Search resources"
+              aria-label={
+                community ? 'Search community' : 'Search AWS training'
+              }
+              placeholder={
+                community ? 'Search community' : 'Search AWS training'
+              }
               value={filter}
               onChange={(e) => search(e.target.value)}
             />
@@ -1117,7 +1408,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
               {[
                 ['Hours / 120', time('')],
                 ['Days / 60', complete],
-                ['Study streak', streak(sessions)],
+                ['Study streak', rewards(profile, day(), path).current],
                 ['Labs', finishedLabs + '/' + labs.length],
               ].map(([k, v]) => (
                 <div key={k} className="card stat">
@@ -1198,25 +1489,6 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
   }
   return (
     <div className="stack guide">
-      {page.startsWith(base) && (
-        <nav className="actions admin-tabs">
-          {tabs.map(([label, route]) => (
-            <Link
-              key={route}
-              href={
-                '/' +
-                route +
-                (['assessments', 'mock-exams', 'labs'].includes(route)
-                  ? '?path=clf-c02'
-                  : '')
-              }
-              className={page === route ? 'primary' : 'secondary'}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-      )}
       {message && (
         <div className="notice" role="status">
           {message}

@@ -1,0 +1,353 @@
+.shell .content.study-home {
+  max-width: 1440px;
+  padding-top: 26px;
+}
+.studio {
+  --space: clamp(16px, 1.5vw, 24px);
+  --surface: var(--paper);
+  --ink: var(--text);
+}
+.home-title,
+.home-title a,
+.course-line,
+.resume-line,
+.resume-line a,
+.progress-panel header a,
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-title,
+.course-line,
+.history-row {
+  justify-content: space-between;
+}
+.home-title h1 {
+  font-size: clamp(26px, 2.4vw, 36px);
+  letter-spacing: -1.35px;
+  line-height: 1.2;
+  margin-top: 6px;
+  font-weight: 720;
+}
+.home-title a {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rewards-link {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  padding: 10px 16px;
+  font-weight: 650;
+}
+.rewards-link svg:first-child {
+  color: #d05d22;
+  fill: #ffcb8d;
+}
+.rewards-link span {
+  height: 16px;
+  border-left: 1px solid var(--border);
+  margin-inline: 5px;
+}
+.study-home .studio .wisdom {
+  margin-bottom: var(--space);
+  border-radius: 17px;
+}
+.study-home .studio .wisdom article.card {
+  padding: 14px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.study-home .studio .wisdom article[lang='ta'] > blockquote {
+  line-height: 1.65;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.studio .wisdom footer {
+  margin-top: 2px;
+}
+.studio .read-kural {
+  padding: 6px 12px;
+}
+.studio .home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+  gap: var(--space);
+  margin-bottom: var(--space);
+}
+.study-home .studio .home-grid > section {
+  grid-column: auto;
+  grid-row: auto;
+  min-width: 0;
+  border-radius: 20px;
+  padding: var(--space);
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  box-shadow: 0 2px 5px #17133804;
+}
+.study-home .studio .home-grid > .course-summary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  background: linear-gradient(
+    115deg,
+    #16192f 0%,
+    #25294a 65%,
+    oklch(41% 0.105 var(--hue))
+  );
+  color: #fff;
+  padding: clamp(22px, 2.2vw, 34px);
+  border: none;
+}
+.course-summary:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse 60% 125% at 115% 110%,
+    transparent 0 18px,
+    #ffffff16 19px,
+    transparent 20px
+  );
+  mask-image: linear-gradient(90deg, transparent 30%, black);
+}
+.course-line small {
+  color: #e1defe;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.65px;
+  font-size: 11px;
+}
+.studio .course-line h2 {
+  font-size: clamp(24px, 2.1vw, 34px);
+  line-height: 1.14;
+  letter-spacing: -1px;
+  margin-top: 9px;
+  max-width: 23ch;
+  color: #fff;
+  text-wrap: balance;
+}
+.course-ring {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(74px, 7vw, 106px);
+}
+.course-ring > * {
+  grid-area: 1/1;
+}
+.course-ring svg {
+  transform: rotate(-90deg);
+  stroke: #ffffff27;
+  stroke-width: 6;
+  fill: none;
+  width: 100%;
+}
+.course-ring circle + circle {
+  stroke: #9fefd9;
+  stroke-linecap: round;
+}
+.course-ring b {
+  font-size: 20px;
+}
+.course-summary p {
+  color: #e2e4f5;
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.resume-line {
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+}
+.shell .studio .course-summary .hero-button {
+  background: #fff;
+  color: #171933;
+  padding: 12px 17px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.resume-line a:hover,
+.history-row:hover,
+.insight-values a:hover {
+  text-decoration: underline;
+}
+.studio .home-grid .agenda:has(> a:nth-of-type(3)) {
+  display: flex;
+  gap: 0;
+}
+.studio .agenda:has(> a:nth-of-type(3)) > a {
+  border: none;
+  border-radius: 0;
+  padding: 14px 0;
+  align-items: center;
+}
+.studio .agenda:has(> a:nth-of-type(3)) > a + a {
+  border-top: 1px solid var(--edge);
+}
+.studio .home-grid .progress-panel .topic-focus {
+  padding: 16px 0 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 10px;
+}
+.studio .topic-focus h2 {
+  font-size: 16px;
+}
+.studio .topic-focus p {
+  font-size: 14px;
+}
+.insight-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  background: var(--rail);
+  padding: 15px 0;
+  border-radius: 14px;
+}
+.insight-values a {
+  padding-inline: 10px;
+  text-align: center;
+  display: grid;
+  gap: 3px;
+}
+.insight-values a + a {
+  border-left: 1px solid var(--border);
+}
+.insight-values b {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.insight-values span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.progress-panel header a {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+.history-row {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.history-row small {
+  display: block;
+  color: var(--muted);
+}
+.studio [hidden] {
+  display: none;
+}
+.studio .daily-extras {
+  gap: var(--space);
+  padding-top: 27px;
+}
+.studio .daily-extras > section {
+  margin-top: 0;
+}
+.studio .companion {
+  border-radius: 16px;
+}
+@media (max-width: 1120px) {
+  .studio .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .course-ring {
+    width: 68px;
+  }
+  .course-ring b {
+    font-size: 16px;
+  }
+}
+@media (max-width: 980px) {
+  .studio .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-title {
+    flex-wrap: wrap;
+  }
+  .study-home .studio .home-grid > .agenda {
+    grid-row: 2;
+  }
+  .studio .daily-extras {
+    gap: 52px;
+  }
+}
+@media (max-width: 700px) {
+  .home-title h1 {
+    font-size: 25px;
+  }
+  .rewards-link {
+    padding: 5px 0;
+    border: 0;
+    background: none;
+  }
+  .study-home .studio .wisdom article.card {
+    padding: 14px;
+  }
+  .study-home .studio .home-grid > .course-summary {
+    padding: 18px;
+    gap: 14px;
+  }
+  .studio .course-line h2 {
+    font-size: 22px;
+  }
+  .resume-line {
+    gap: 10px;
+  }
+  .insight-values b {
+    font-size: 17px;
+  }
+  .insight-values a {
+    padding-inline: 5px;
+  }
+  .studio .course-summary p {
+    font-size: 14px;
+  }
+}
+
+.home-title {
+  margin-bottom: 24px;
+}
+.studio #library,
+.studio #performance,
+.studio .history {
+  scroll-margin-top: 18px;
+  margin: 20px 0;
+}
+.studio #games {
+  padding-top: 18px;
+}
+.study-home .studio .home-grid > .course-summary {
+  background: linear-gradient(120deg, var(--day-tint), var(--sky-end));
+  color: var(--day-ink);
+}
+.studio .course-line small,
+.studio .course-line h2,
+.studio .course-summary p {
+  color: inherit;
+}
+.studio .course-ring svg {
+  stroke: #ffffff95;
+}
+.studio .course-ring circle + circle {
+  stroke: var(--day-mid);
+}
+.shell .studio .course-summary .hero-button {
+  background: var(--day-ink);
+  color: white;
+}
+.studio .course-summary:before {
+  display: none;
+}
+.study-home .studio .home-grid > .course-summary { grid-column: 1 / -1; }
+.studio .week-change {font-size:.88rem; font-weight:600; margin: 12px 0;}

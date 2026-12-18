@@ -7,21 +7,32 @@ import {
   type FormEvent,
   type ReactNode,
 } from 'react';
+import '@fontsource-variable/dm-sans/index.css';
+import './dashboard.css';
+import { BadgeShelf, Catmate, Celebration, encouragement } from './catmate';
+import { milestones, rewards } from './streaks';
+import { PageCat } from './little-cat';
 import { DailyGame } from './game';
-import { DailyCode, useToday } from './daily';
+import { StudyClock } from './study-clock';
+import { mergeTime } from './study-time';
+import { Home } from './home';
+
+import { AwsChallenge } from './aws-challenge';
+import { useToday } from './daily';
 import { Guide } from './guide';
 import { base } from './insights';
 import { LMS } from './lms';
-import type { Store } from './catalog';
+import { title, type Store } from './catalog';
 import Markdown from 'react-markdown';
 import Login, { Kitten } from './login';
-import { CatMark, StudyCat } from './study-cat';
+import { KnowledgeBase } from './learning-dashboard';
+import { TopicFocus, Week } from './study-view';
+import { CatMark } from './study-cat';
 import Link from 'next/link';
 import { createClient, type User } from '@supabase/supabase-js';
 import {
   ArrowDownRight,
   ArrowRight,
-  ArrowUpRight,
   Award,
   Bell,
   BookOpen,
@@ -30,9 +41,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Clock3,
   Cloud,
-  Flame,
   PawPrint,
   Menu,
   Moon,
@@ -51,10 +60,10 @@ import {
   demoProfile,
   demoName,
   navigation,
+  sections,
   paths as initialPaths,
   publicPages,
   roadmapDates,
-  streak,
   type Profile,
 } from './model';
 
@@ -131,6 +140,9 @@ export default function Workspace({
     setDbError('');
   }
   const currentDay = useToday();
+  const [celebration, celebrate] = useState('');
+  const progress = rewards(profile, day());
+  const muted = profile.catmateMuted || profile.catmateDismissed === day();
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [message, setMessage] = useState('');
@@ -237,6 +249,7 @@ export default function Workspace({
 
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
+      if (document.querySelector('dialog[open]')) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         setPanel('search');
@@ -251,8 +264,46 @@ export default function Workspace({
     if (panel === 'search') search.current?.focus();
   }, [panel]);
 
+  function celebrateStudy(next: Profile) {
+    const after = rewards(next, day());
+    if (!progress.studied && after.studied && !muted) {
+      const badge = milestones.find(
+        ([n]) => after.earned.has(n) && !progress.earned.has(n),
+      );
+      celebrate(
+        badge
+          ? badge[1] + ' unlocked! You studied ' + badge[0] + ' days in a row.'
+          : encouragement(after, currentDay),
+      );
+    }
+  }
+
   async function save(next: Profile) {
     if (busy || !ready) return false;
+    const completedStep =
+      (next.finishedSteps || []).some(
+        (id) => !profile.finishedSteps?.includes(id),
+      ) ||
+      (next.completed[next.path] || []).some(
+        (i) => !profile.completed[next.path]?.includes(i),
+      );
+    if (completedStep) {
+      const date = day();
+      const course =
+        store?.entries.find(
+          (e) =>
+            e.kind === 'roadmaps' &&
+            next.finishedSteps?.includes(e.id) &&
+            !profile.finishedSteps?.includes(e.id),
+        )?.data.path || next.path;
+      next = {
+        ...next,
+        readingDays: {
+          ...next.readingDays,
+          [date]: [...new Set([...(next.readingDays?.[date] || []), course])],
+        },
+      };
+    }
     setBusy(true);
     setMessage('');
     try {
@@ -270,7 +321,11 @@ export default function Workspace({
           .upsert({ user_id: user.id, profile: next });
         if (error) throw error;
       } else localStorage.setItem('cloudpath-demo', JSON.stringify(next));
-      setProfile(next);
+      setProfile((prev) => ({
+        ...next,
+        sessions: mergeTime(next.sessions, prev.sessions),
+      }));
+      celebrateStudy(next);
       return true;
     } catch (error) {
       setMessage(
@@ -360,6 +415,7 @@ export default function Workspace({
         <Brand />
         <Card className="auth">
           <Kitten hide={false} look={0} />
+          <PageCat page={page} />
           {page === 'welcome' ? (
             <>
               <div className="mini-icon purple">
@@ -367,12 +423,12 @@ export default function Workspace({
               </div>
               <h1>Find your path in cloud.</h1>
               <p>
-                Choose a certification, set a realistic study goal, and track
-                your progress from a single workspace.
+                Study AWS Cloud Practitioner with a 60-day plan, guided labs and
+                timed practice exams.
               </p>
               <div className="row">
                 <Link className="primary" href={supabase ? '/register' : '/'}>
-                  {supabase ? 'Get started' : 'Explore the demo'}{' '}
+                  {supabase ? 'Get started' : 'Open workspace'}{' '}
                   <ArrowRight size={17} />
                 </Link>
                 <Link className="secondary" href="/login">
@@ -465,6 +521,7 @@ export default function Workspace({
         <Brand />
         <Card className="auth">
           <Kitten hide={false} look={0} />
+          <PageCat page={page} />
           <h1>Workspace unavailable</h1>
           <p role="alert">{loadError}</p>
           <button className="primary" onClick={() => location.reload()}>
@@ -527,11 +584,7 @@ export default function Workspace({
   const percent = path?.stages.length
     ? Math.round((completed.length / path.stages.length) * 100)
     : 0;
-  const minutes = profile.sessions.reduce(
-    (sum, session) => sum + session.minutes,
-    0,
-  );
-  const currentStreak = streak(profile.sessions);
+  const currentStreak = progress.current;
   const activeGoals = profile.goals.filter((goal) => !goal.done);
   const pathDeadline = activeGoals
     .filter((goal) => goal.path === profile.path && goal.date >= day())
@@ -553,21 +606,31 @@ export default function Workspace({
           path.stages.length,
         )
       : [];
-  const nav =
-    navigation.find((item) => item.id === page) ||
-    (page === base
-      ? { label: 'AWS Cloud Practitioner', icon: Award }
+  const destination = page.startsWith('admin/')
+    ? 'admin'
+    : page.startsWith('learning/')
+      ? 'daily'
       : page === base + '/plan'
-        ? { label: '60-day study plan', icon: Route }
-        : page.startsWith('learning/')
-          ? { label: 'Daily Learning', icon: BookOpen }
-          : undefined);
+        ? 'roadmap'
+        : page;
+  const nav = navigation.find((item) => item.id === destination);
+  const section = sections.find((item) => item.pages.includes(destination));
+  const pageTitle = page.startsWith('admin/')
+    ? title(page.slice(6))
+    : page === base + '/plan'
+      ? 'Cloud Practitioner study plan'
+      : page.startsWith('learning/')
+        ? 'Study day ' + page.split('/').at(-1)
+        : nav?.label || 'Set up your workspace';
   const activities = Array.from({ length: period }, (_, index) => {
     const date = day(index - period + 1);
     return {
       date,
       minutes: profile.sessions
-        .filter((session) => session.date === date)
+        .filter(
+          (session) =>
+            session.date === date && !session.id?.startsWith('sample-'),
+        )
         .reduce((sum, session) => sum + session.minutes, 0),
     };
   });
@@ -586,8 +649,11 @@ export default function Workspace({
       <Card className="activity">
         <div className="card-heading">
           <div>
-            <h2>Study activity · All paths</h2>
-            <p>Time spent learning each day</p>
+            <h2>Study activity</h2>
+            <p>
+              {activities.reduce((total, item) => total + item.minutes, 0)} min
+              across all paths
+            </p>
           </div>
           <select
             aria-label="Study activity period"
@@ -641,50 +707,6 @@ export default function Workspace({
     );
   }
 
-  function nextUp() {
-    return (
-      <Card className="next-up">
-        <div className="card-heading">
-          <div>
-            <h2>Up next</h2>
-            <p>Pick up where you left off</p>
-          </div>
-          <span className="mini-icon purple">
-            <ArrowUpRight size={18} />
-          </span>
-        </div>
-        <div className="next-module">
-          <span className="mini-icon purple">
-            <BookOpen size={19} />
-          </span>
-          <div>
-            <small>
-              {path && nextStage >= 0
-                ? 'ROADMAP STEP ' + (nextStage + 1)
-                : 'LEARNING PATH'}
-            </small>
-            <h3>
-              {path
-                ? path.stages[nextStage] ||
-                  (path.stages.length ? 'Roadmap complete' : 'Awaiting roadmap')
-                : 'Choose a certification'}
-            </h3>
-            <p>
-              <Clock3 size={14} /> {profile.minutes} min study target
-            </p>
-          </div>
-        </div>
-        <Link
-          className="primary full"
-          href={path ? '/daily' : '/certifications'}
-        >
-          {path ? 'Continue learning' : 'Explore certifications'}{' '}
-          <ArrowRight size={17} />
-        </Link>
-      </Card>
-    );
-  }
-
   async function updatePreferences(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -712,20 +734,40 @@ export default function Workspace({
   const visiblePages = navigation.filter(
     (item) => item.id !== 'admin' || store?.admin,
   );
-  const activeNav = page.startsWith('admin/')
-    ? 'admin'
-    : page.startsWith('learning/')
-      ? 'daily'
-      : page === base + '/plan'
-        ? 'roadmap'
-        : page === base
-          ? 'certifications'
-          : page;
+  const menu = sections.filter(
+    (item) => item.group !== 'Manage' || store?.admin,
+  );
+  const matches = (item: (typeof navigation)[number]) =>
+    [
+      item.label,
+      item.id,
+      sections.find((s) => s.pages.includes(item.id))?.label || '',
+    ]
+      .join(' ')
+      .toLowerCase()
+      .includes(query.trim().toLowerCase());
   const guide = store ? (
     <Guide {...{ page, profile, store, request, save, refresh }} />
   ) : dbError ? null : (
     <p>Loading study plan…</p>
   );
+  async function logSession(duration: number) {
+    if (!path) return false;
+    const ok = await save({
+      ...profile,
+      sessions: [
+        ...profile.sessions,
+        {
+          id: crypto.randomUUID(),
+          date: day(),
+          minutes: duration,
+          path: path.id,
+        },
+      ],
+    });
+    if (ok) setMessage('Study session logged.');
+    return ok;
+  }
   function renderPage() {
     if (
       page.startsWith(base) ||
@@ -740,6 +782,8 @@ export default function Workspace({
       (['daily', 'roadmap'].includes(page) && guided)
     )
       return guide;
+    if (page === 'knowledge-base')
+      return store && <KnowledgeBase store={store} profile={profile} />;
     if (page === 'analytics')
       return (
         <div className="stack">
@@ -770,120 +814,112 @@ export default function Workspace({
         <p>Loading learning data…</p>
       );
 
-    if (page === 'dashboard')
+    if (page === 'dashboard') {
+      const lessonDay = schedule[nextStage]?.data.day || String(nextStage + 1);
+      const paused = !!guided && !!profile.plan?.paused;
+      const topic = !path
+        ? 'Choose a course and build a study plan.'
+        : nextStage >= 0
+          ? (guided ? 'Day ' + lessonDay : 'Step ' + (nextStage + 1)) +
+            ' · ' +
+            path.stages[nextStage].replace(/^Day \d+ · /, '')
+          : path.stages.length
+            ? 'Roadmap complete'
+            : 'Awaiting course material';
       return (
-        <>
-          <div className="page-heading dashboard-heading">
-            <div>
-              <h1>
-                Welcome back
-                {profile.name ? ', ' + profile.name.split(' ')[0] : ''}{' '}
-                <PawPrint className="wave" fill="currentColor" />
-              </h1>
-            </div>
-            <div className="date">
-              <CalendarDays size={16} /> {dashboardDate}
-            </div>
-          </div>
-          <section className="hero">
-            <div className="hero-content">
-              <div className="hero-label">
-                <span /> {path ? 'ACTIVE LEARNING PATH' : 'YOUR NEXT STEP'}
-              </div>
-              <h2>{path?.name || 'Start your cloud journey'}</h2>
-              <p>
-                {path
-                  ? path.provider + '  ·  ' + path.level
-                  : 'Choose a certification and build your study roadmap.'}
-              </p>
-              {path && (
-                <div className="hero-progress">
-                  <div>
-                    <span>Roadmap progress</span>
-                    <b>{percent}%</b>
-                  </div>
-                  <progress max={100} value={percent} />
-                </div>
+        <Home
+          profile={profile}
+          store={store}
+          date={dashboardDate}
+          day={currentDay}
+          badges={progress.earned.size}
+          streak={currentStreak}
+          course={path?.name || ''}
+          topic={topic}
+          total={path?.stages.length || 0}
+          count={completed.length}
+          percent={percent}
+          paused={paused}
+          resume={
+            !path
+              ? '/certifications'
+              : paused
+                ? '/roadmap'
+                : nextStage < 0
+                  ? '/analytics'
+                  : '/daily'
+          }
+          action={
+            !path
+              ? 'Choose a certification'
+              : paused
+                ? 'Resume plan'
+                : nextStage < 0
+                  ? 'View progress'
+                  : guided
+                    ? 'Continue lesson'
+                    : 'Continue learning'
+          }
+          week={
+            <Week
+              activities={activities.slice(-7)}
+              previous={profile.sessions
+                .filter(
+                  (s) =>
+                    !s.id?.startsWith('sample-') &&
+                    s.date >= day(-13) &&
+                    s.date < day(-6),
+                )
+                .reduce((sum, s) => sum + s.minutes, 0)}
+              target={Math.max(1, profile.minutes)}
+              busy={busy}
+              log={path ? logSession : undefined}
+            />
+          }
+          focus={<TopicFocus results={results} path={profile.path} />}
+          companion={
+            <>
+              {store && !muted ? (
+                <Catmate
+                  {...{ profile, progress, save, busy }}
+                  seed={currentDay}
+                  entries={store.entries}
+                />
+              ) : (
+                <Link href="/notifications">
+                  View rewards & reminders <ArrowRight size={15} />
+                </Link>
               )}
-              <Link
-                className="hero-button"
-                href={path ? '/roadmap' : '/certifications'}
-              >
-                {path ? 'View roadmap' : 'Browse certifications'}{' '}
-                <ArrowRight size={16} />
-              </Link>
+            </>
+          }
+          updates={
+            <>
+              {live
+                .filter((e) => e.kind === 'settings')
+                .map((e) => (
+                  <div className="notice" key={e.id}>
+                    {e.data.announcement || e.data.title}
+                  </div>
+                ))}
+              {results.length > 0 && (
+                <Link className="notice" href={'/' + results[0].kind}>
+                  Latest score · {results[0].exam.title} · {results[0].score}% ·
+                  Review attempts →
+                </Link>
+              )}
+            </>
+          }
+          games={
+            <div className="daily-extras">
+              {store && <DailyGame entries={store.entries} />}
+              {currentDay > 0 && (
+                <AwsChallenge key={currentDay} day={currentDay} />
+              )}
             </div>
-            <StudyCat />
-          </section>
-          <div className="stats">
-            {[
-              {
-                icon: Flame,
-                style: 'orange',
-                label: 'Study streak',
-                value: currentStreak + (currentStreak === 1 ? ' day' : ' days'),
-                detail: 'Consecutive study days',
-              },
-              {
-                icon: Clock3,
-                style: 'purple',
-                label: 'Study time',
-                value:
-                  minutes >= 60
-                    ? Math.floor(minutes / 60) + 'h ' + (minutes % 60) + 'm'
-                    : minutes + 'm',
-                detail: 'Total time logged',
-              },
-              {
-                icon: Target,
-                style: 'green',
-                label: 'Active goals',
-                value: activeGoals.length,
-                detail: 'Goals in progress',
-              },
-              {
-                icon: Award,
-                style: 'blue',
-                label: 'Roadmap steps',
-                value: completed.length + ' / ' + (path?.stages.length || 0),
-                detail: 'Steps completed',
-              },
-            ].map(({ icon: Icon, style, label, value, detail }) => (
-              <Card className="stat" key={label}>
-                <div className="row">
-                  <span className={'mini-icon ' + style}>
-                    <Icon size={19} />
-                  </span>
-                  <span>{label}</span>
-                </div>
-                <strong>{value}</strong>
-                <small>{detail}</small>
-              </Card>
-            ))}
-          </div>
-          {live
-            .filter((e) => e.kind === 'settings')
-            .map((e) => (
-              <div className="notice" key={e.id}>
-                {e.data.announcement || e.data.title}
-              </div>
-            ))}
-          {results.length > 0 && (
-            <Link className="notice" href={'/' + results[0].kind}>
-              Latest score · {results[0].exam.title} · {results[0].score}% ·
-              Review attempts →
-            </Link>
-          )}
-          {guide}
-          <div className="dashboard-grid">
-            {activity()}
-            {nextUp()}
-          </div>
-          {store && <DailyGame entries={store.entries} />}
-          <DailyCode day={currentDay} />
-        </>
+          }
+        />
       );
-
+    }
     if (page === 'goals')
       return (
         <Card>
@@ -1015,6 +1051,13 @@ export default function Workspace({
                 )}
                 <h2>{item.name}</h2>
                 <p>
+                  {item.id.endsWith(':clf:path')
+                    ? 'Guided course · 60 lessons with labs and practice exams'
+                    : initialPaths.some((p) => p.id === item.id)
+                      ? 'Self-directed outline · 4 milestones'
+                      : item.stages.length + ' milestones'}
+                </p>
+                <p>
                   {item.provider} · {item.level}
                 </p>
                 {item.id.endsWith(':clf:path') ? (
@@ -1141,7 +1184,7 @@ export default function Workspace({
               <h2>{e.data.title}</h2>
               <p>{live.find((m) => m.id === e.data.module)?.data.title}</p>
               <Markdown>{e.data.body}</Markdown>
-              <Link className="secondary" href="/notes">
+              <Link className="secondary" href="/notes?tab=notes">
                 Notes & Bookmarks
               </Link>
             </section>
@@ -1154,7 +1197,10 @@ export default function Workspace({
               <h2>{path.stages[nextStage]}</h2>
               <p>Study target · {profile.minutes} minutes</p>
               {!lessons.length && (
-                <p>Lessons will appear here when published.</p>
+                <p>
+                  Use the roadmap to track this self-directed path. No guided
+                  lessons are available yet.
+                </p>
               )}
               <Link className="secondary" href="/roadmap">
                 View roadmap <ArrowRight size={16} />
@@ -1171,27 +1217,13 @@ export default function Workspace({
             </Card>
           )}
           <Card>
-            <h2>Log a study session</h2>
+            <h2>Add offline study</h2>
             <form
               onSubmit={async (event) => {
                 event.preventDefault();
-                const form = event.currentTarget;
-                const duration = Number(new FormData(form).get('minutes'));
-                if (
-                  await save({
-                    ...profile,
-                    sessions: [
-                      ...profile.sessions,
-                      {
-                        id: crypto.randomUUID(),
-                        date: day(),
-                        minutes: duration,
-                        path: path.id,
-                      },
-                    ],
-                  })
-                )
-                  setMessage('Study session logged.');
+                void logSession(
+                  Number(new FormData(event.currentTarget).get('minutes')),
+                );
               }}
             >
               <label>
@@ -1202,7 +1234,7 @@ export default function Workspace({
                   min="1"
                   max="1440"
                   required
-                  defaultValue={profile.minutes}
+                  placeholder="Offline minutes"
                 />
               </label>
               <button className="primary" disabled={busy}>
@@ -1302,6 +1334,13 @@ export default function Workspace({
 
   return (
     <div className={'shell ' + (collapsed ? 'collapsed' : '')}>
+      {panel === 'mobile' && (
+        <button
+          className="drawer-backdrop"
+          aria-label="Dismiss navigation"
+          onClick={() => setPanel('')}
+        />
+      )}
       <aside className={'sidebar ' + (panel === 'mobile' ? 'mobile-open' : '')}>
         <div className="sidebar-brand">
           <Brand />
@@ -1321,41 +1360,35 @@ export default function Workspace({
           </button>
         </div>
         <nav aria-label="Workspace navigation">
-          {[
-            'WORKSPACE',
-            'PRACTICE',
-            'RESOURCES',
-            'INTELLIGENCE',
-            'PRODUCTIVITY',
-            'SYSTEM',
-          ].map((group) => (
+          {[...new Set(menu.map((item) => item.group))].map((group) => (
             <div className="nav-group" key={group}>
               <p>{group}</p>
-              {navigation
-                .filter(
-                  (item) =>
-                    item.group === group &&
-                    (item.id !== 'admin' || store?.admin) &&
-                    item.id !== 'notifications',
-                )
-                .map(({ id, icon: Icon, label }) => (
-                  <Link
-                    href={href(id)}
-                    key={id}
-                    title={label}
-                    aria-current={activeNav === id ? 'page' : undefined}
-                  >
-                    <Icon size={17} />
-                    <span>{label}</span>
-                    {activeNav === id && (
-                      <PawPrint
-                        className="active-paw"
-                        size={15}
-                        fill="currentColor"
-                      />
-                    )}
-                  </Link>
-                ))}
+              {menu
+                .filter((item) => item.group === group)
+                .map((item) => {
+                  const id = item.pages[0];
+                  const Icon = navigation.find((link) => link.id === id)!.icon;
+                  return (
+                    <Link
+                      key={id}
+                      href={href(id)}
+                      title={item.label}
+                      aria-label={item.label}
+                      aria-current={section === item ? 'location' : undefined}
+                      onClick={() => setPanel('')}
+                    >
+                      <Icon size={18} />
+                      <span>{item.label}</span>
+                      {section === item && (
+                        <PawPrint
+                          className="active-paw"
+                          size={14}
+                          fill="currentColor"
+                        />
+                      )}
+                    </Link>
+                  );
+                })}
             </div>
           ))}
         </nav>
@@ -1397,20 +1430,64 @@ export default function Workspace({
             >
               <Menu size={22} />
             </button>
-            <Link href="/">Workspace</Link>
+            <Link
+              href={
+                section && section.pages.length > 1
+                  ? href(section.pages[0])
+                  : '/'
+              }
+            >
+              {section && section.pages.length > 1
+                ? section.label
+                : 'Workspace'}
+            </Link>
             <ChevronRight size={14} />
-            <span>
-              {nav?.label ||
-                (page === 'onboarding' ? 'Onboarding' : 'Administration')}
-            </span>
+            <span>{pageTitle}</span>
           </div>
           <div className="header-actions">
+            {store && (
+              <StudyClock
+                owner={store.user}
+                page={page}
+                path={
+                  page.startsWith('learning/') ||
+                  page.startsWith('certifications/clf-c02/') ||
+                  page === 'knowledge-base'
+                    ? live.find(
+                        (e) =>
+                          e.kind === 'certifications' &&
+                          e.id.endsWith(':clf:path'),
+                      )?.id || profile.path
+                    : profile.path
+                }
+                sessions={profile.sessions}
+                blocked={!!panel}
+                sync={async (row) => {
+                  if (!mongo)
+                    return save({
+                      ...profile,
+                      sessions: mergeTime(profile.sessions, [row]),
+                    });
+                  const result = await request({ op: 'studyTime', ...row });
+                  if (!result.session) return false;
+                  setProfile((prev) => ({
+                    ...prev,
+                    sessions: mergeTime(prev.sessions, [result.session]),
+                  }));
+                  celebrateStudy({
+                    ...profile,
+                    sessions: mergeTime(profile.sessions, [result.session]),
+                  });
+                  return true;
+                }}
+              />
+            )}
             <button
               className="search-button"
               onClick={() => setPanel('search')}
             >
               <Search size={16} />
-              <span>Search anything...</span>
+              <span>Find a page</span>
               <kbd>⌘ K</kbd>
             </button>
             <button
@@ -1456,17 +1533,33 @@ export default function Workspace({
             </button>
           </div>
         </header>
-        <main className="content">
-          {page !== 'dashboard' && (
-            <div className="page-heading">
-              <Kitten hide={false} look={0} />
-              <h1>
-                {nav?.label ||
-                  (page === 'onboarding'
-                    ? 'Set up your workspace'
-                    : 'Administration')}
-              </h1>
-            </div>
+        <main
+          className={page === 'dashboard' ? 'content study-home' : 'content'}
+        >
+          {page !== 'dashboard' &&
+            !page.startsWith('learning/') &&
+            !(page === 'daily' && guided) && (
+              <div className="page-heading">
+                <PageCat page={page} />
+                <h1>{pageTitle}</h1>
+              </div>
+            )}
+          {section && section.pages.length > 1 && (
+            <nav className="section-links" aria-label={section.label}>
+              {section.pages.map((id) => {
+                const item = navigation.find((link) => link.id === id)!;
+                return (
+                  <Link
+                    key={id}
+                    href={href(id)}
+                    aria-current={destination === id ? 'page' : undefined}
+                  >
+                    <item.icon size={16} />
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
           )}
           {message && (
             <div className="notice" role="status">
@@ -1491,9 +1584,43 @@ export default function Workspace({
               </button>
             </div>
           )}
+          {page === 'notifications' && (
+            <BadgeShelf
+              {...{ profile, progress, save, busy }}
+              seed={currentDay}
+              entries={store?.entries || []}
+            />
+          )}
           {renderPage()}
         </main>
       </div>
+      {celebration && !muted && !panel && (
+        <Celebration message={celebration} close={() => celebrate('')} />
+      )}
+      <nav className="mobile-dock" aria-label="Quick navigation">
+        {['dashboard', 'daily', 'assessments', 'notes'].map((id, i) => {
+          const item = navigation.find((link) => link.id === id)!;
+          return (
+            <Link
+              key={id}
+              href={href(id)}
+              aria-current={section?.pages[0] === id ? 'location' : undefined}
+            >
+              <item.icon size={19} />
+              {['Home', 'Study', 'Practice', 'Notes'][i]}
+            </Link>
+          );
+        })}
+        <button
+          onClick={() => {
+            setCollapsed(false);
+            setPanel('mobile');
+          }}
+        >
+          <Menu size={19} />
+          More
+        </button>
+      </nav>
       {panel === 'search' && (
         <div className="overlay" onClick={() => setPanel('')}>
           <section
@@ -1521,27 +1648,21 @@ export default function Workspace({
               </button>
             </div>
             <div className="search-results">
-              {visiblePages
-                .filter((item) =>
-                  item.label.toLowerCase().includes(query.trim().toLowerCase()),
-                )
-                .map(({ id, label, icon: Icon }) => (
-                  <Link
-                    key={id}
-                    href={href(id)}
-                    onClick={() => {
-                      setPanel('');
-                      setQuery('');
-                    }}
-                  >
-                    <Icon size={17} />
-                    {label}
-                    <ArrowDownRight size={15} />
-                  </Link>
-                ))}
-              {!visiblePages.some((item) =>
-                item.label.toLowerCase().includes(query.trim().toLowerCase()),
-              ) && <p>No pages found.</p>}
+              {visiblePages.filter(matches).map(({ id, label, icon: Icon }) => (
+                <Link
+                  key={id}
+                  href={href(id)}
+                  onClick={() => {
+                    setPanel('');
+                    setQuery('');
+                  }}
+                >
+                  <Icon size={17} />
+                  {label}
+                  <ArrowDownRight size={15} />
+                </Link>
+              ))}
+              {!visiblePages.some(matches) && <p>No pages found.</p>}
             </div>
           </section>
         </div>
@@ -1549,8 +1670,22 @@ export default function Workspace({
       {panel === 'notifications' && (
         <Card className="popover">
           <h2>Notifications</h2>
+          {!muted && (
+            <p>
+              <CatMark /> {encouragement(progress, currentDay)}
+            </p>
+          )}
+          <p>
+            {progress.earned.size} badges earned
+            {progress.next
+              ? ' · ' +
+                (progress.next[0] - progress.current) +
+                ' more days to ' +
+                progress.next[1]
+              : ''}
+          </p>
           <Link className="secondary" href="/notifications">
-            Study reminders →
+            Badges & reminders →
           </Link>
           {activeGoals.filter((goal) => goal.date <= day(7)).length ? (
             activeGoals

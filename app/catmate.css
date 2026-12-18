@@ -1,0 +1,144 @@
+.companion,
+.cat-toast {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 18px;
+  color: var(--text);
+  border-radius: 18px;
+  background: var(--soft);
+  margin-bottom: 16px;
+}
+.companion > div:first-of-type,
+.cat-toast > div {
+  flex: 1;
+}
+.companion p,
+.cat-toast p {
+  color: var(--text);
+  font-size: 14px;
+  margin: 3px 0;
+}
+.companion .recall {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+.recall strong,
+.recall p {
+  flex-basis: 100%;
+}
+.cat-toast a,
+.recall a {
+  color: var(--accent);
+  font-weight: 800;
+}
+.cat-toast {
+  position: fixed;
+  z-index: 19;
+  bottom: 10px;
+  right: 24px;
+  width: min(390px, calc(100vw - 32px));
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 42px #12082b22;
+}
+.cat-toast .cat-mark,
+.companion .cat-mark {
+  width: 52px;
+  height: 46px;
+}
+.badge-shelf {
+  margin-bottom: 20px;
+}
+.badge-shelf progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+.badge-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.badge-list > div {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 6px;
+  background: var(--canvas);
+  border-radius: 16px;
+  color: var(--muted);
+}
+.badge-list > div.earned {
+  background: var(--soft);
+  color: var(--text);
+}
+.badge-list span {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  border: 4px double var(--border);
+  background: var(--paper);
+}
+.earned span {
+  color: #774305;
+  background: linear-gradient(135deg, #fff7cf, #ffca60);
+  border-color: #be7e26;
+  box-shadow: 0 4px 0 #af7127;
+}
+.credit {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-toast,
+  .companion .cat-mark {
+    animation: cat-arrive 0.45s ease-out;
+  }
+  @keyframes cat-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .cat-toast {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    right: 16px;
+  }
+  .badge-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .companion {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 10px;
+    padding: 14px;
+  }
+  .companion .icon-button {
+    grid-area: 1/3;
+  }
+  .companion .recall,
+  .companion .secondary {
+    grid-column: 1/-1;
+  }
+  .companion .cat-mark {
+    width: 44px;
+  }
+}

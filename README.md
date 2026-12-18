@@ -14,6 +14,10 @@ Open [/career-path](http://localhost:3100/career-path) or [/certifications/clf-c
 
 Local PGlite applies the additive V3 indexes automatically. On hosted PostgreSQL apply [supabase/v3.sql](supabase/v3.sql) after V2. The first authenticated V3 request installs the curriculum transactionally per catalog. Installation markers protect administrator edits. Existing catalogs receive future content edits through the admin screens. Learner plans, checklists and review intervals use the existing profile. Attempts and personal records continue to use the V2 tables.
 
+Catmate offers help in daily theory, labs, assignments and assessment preparation, plus explanations after grading. Activity requests include the relevant lesson, activity text and question. Only “Review my draft” includes the assignment response. Evidence files are excluded. Check AI suggestions against the lesson.
+
+On the configured Mac, run `npm run tutor` in a separate terminal when restarting the local tutor. The launcher uses a local llama.cpp b13465 server and Qwen2.5 1.5B Instruct Q4_K_M at `~/.local/share/cloudpath-tutor` (server binary in `llama-b13465/`, model named `tutor.gguf`, matching private token in `key`). The server listens on loopback port 8137. Its local endpoint is `http://127.0.0.1:8137/v1/chat/completions` with model alias `cloudpath`. Model files and credentials are outside the repository.
+
 The tutor searches the installed lessons locally by default. For generated answers, set server-only TUTOR_URL to a trusted chat completions endpoint, TUTOR_MODEL and TUTOR_KEY. A submitted request then sends the question, selected lessons, progress and recent missed-answer explanations to that provider. Demo mode requires DEMO_SECRET (random server secret) and DEMO_LOGIN_HASH (SHA-256 hex digest of username followed by a colon and password).
 
 ## Run locally
@@ -343,3 +347,11 @@ We will finalize each page's purpose, functional requirements, features, user in
 
 For now, the proposed scope is 28 main pages, plus onboarding and supporting subpages, 10 development phases and four releases. These are initial product decisions that we can refine. No application code or learning content has been created at this stage.
 # learn-saas
+
+### Notebook whiteboard
+
+Open `/notes` for Whiteboard, followed by Notes and Bookmarks. The whiteboard reuses the Orivian Campus shared Classroom editor, library, backup and storage modules. Excalidraw and React 18 run in a separate same-origin frame to keep the editor's keyboard shortcuts and styles isolated from the Next.js workspace. The board is loaded only when selected.
+
+Boards autosave locally in IndexedDB and sync to MongoDB (notebook_boards) per authenticated account. The single local login shares boards across browsers. Open the library in the original browser to migrate existing drawings or retry pending uploads. Wait for cloud confirmation before clearing local data. The maximum encoded board size is 15 MB. Use **Backup & restore** in the board list before changing browsers, clearing site data or moving to another device. Restoring adds copies.
+
+The normal `npm run dev` and `npm run build` scripts prepare the whiteboard automatically. After editing files in `whiteboard/`, run `npm run whiteboard` to regenerate `public/whiteboard/`. The separate dependencies and bundled fonts come from the whiteboard lockfile. No Orivian Campus checkout is needed to run the app.

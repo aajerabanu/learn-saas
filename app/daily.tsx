@@ -6,7 +6,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { CodeXml, Copy, Check } from 'lucide-react';
 
 // Local calendar days expressed in UTC avoid 23- and 25-hour DST intervals.
 function today() {
@@ -74,6 +73,9 @@ export function DailyPalette({ children }: { children: ReactNode }) {
   const day = useToday();
   useEffect(() => {
     if (!day) return;
+    const palette = document.documentElement.style;
+    palette.setProperty('--sky-angle', ((day * 73) % 360) + 'deg');
+    palette.setProperty('--sky-x', 15 + ((day * 31) % 71) + '%');
     // The golden angle separates consecutive palettes without an annual reset.
     document.documentElement.style.setProperty(
       '--hue',
@@ -81,92 +83,4 @@ export function DailyPalette({ children }: { children: ReactNode }) {
     );
   }, [day]);
   return <CatDay.Provider value={day}>{children}</CatDay.Provider>;
-}
-export function example(day: number) {
-  const n = 2 + (day % 97);
-  const values = [n, n + 3, n + 1, n + 5];
-  const list = JSON.stringify(values);
-  const examples = [
-    [
-      'Sum a list',
-      list + '.reduce((sum, x) => sum + x, 0)',
-      values.reduce((s, x) => s + x, 0),
-    ],
-    ['Find the maximum', 'Math.max(...' + list + ')', Math.max(...values)],
-    [
-      'Select even numbers',
-      list + '.filter(x => x % 2 === 0)',
-      values.filter((x) => x % 2 === 0),
-    ],
-    ['Double each number', list + '.map(x => x * 2)', values.map((x) => x * 2)],
-    [
-      'Sort numerically',
-      list + '.sort((a, b) => a - b)',
-      [...values].sort((a, b) => a - b),
-    ],
-    [
-      'Build a range',
-      'Array.from({length: 4}, (_, i) => i + ' + n + ')',
-      Array.from({ length: 4 }, (_, i) => i + n),
-    ],
-    [
-      'Convert minutes to hours',
-      'Math.floor(' + n + ' / 60)',
-      Math.floor(n / 60),
-    ],
-    [
-      'Pad an identifier',
-      'String(' + n + ').padStart(4, "0")',
-      String(n).padStart(4, '0'),
-    ],
-    ['Pick the last two values', list + '.slice(-2)', values.slice(-2)],
-    [
-      'Check a threshold',
-      list + '.some(x => x > 50)',
-      values.some((x) => x > 50),
-    ],
-    ['Create a label', list + '.join(" → ")', values.join(' → ')],
-    ['Get the remainder', n + ' % 7', n % 7],
-    ['Reverse a list', list + '.reverse()', [...values].reverse()],
-  ] as const;
-  const [name, expression, result] = examples[day % examples.length];
-  return {
-    name,
-    code: 'console.log(' + expression + ');',
-    output: JSON.stringify(result),
-  };
-}
-export function DailyCode({ day }: { day: number }) {
-  const [status, setStatus] = useState('Copy');
-  const { name, code, output } = example(day);
-  return (
-    <section className="card daily-code">
-      <div className="row">
-        <CodeXml />
-        <h2>Code of the day</h2>
-        <button
-          className="secondary"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(code);
-              setStatus('Copied');
-            } catch {
-              setStatus('Select code to copy');
-            }
-            setTimeout(() => setStatus('Copy'), 2500);
-          }}
-        >
-          {status === 'Copied' ? <Check size={16} /> : <Copy size={16} />}
-          {status}
-        </button>
-      </div>
-      <p>JavaScript · {name}</p>
-      <pre>
-        <code>{code}</code>
-      </pre>
-      <p>
-        Output <code>{output}</code>
-      </p>
-    </section>
-  );
 }

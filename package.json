@@ -3,13 +3,18 @@
   "version": "1.0.0",
   "description": "CloudPath learning workspace",
   "scripts": {
+    "whiteboard": "node scripts/build-whiteboard.mjs",
+    "predev": "npm run whiteboard",
+    "prebuild": "npm run whiteboard",
     "dev": "next dev",
+    "tutor": "sh scripts/local-tutor.sh",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/nunito": "^5.3.1",
     "@supabase/supabase-js": "^2.120.1",
     "lucide-react": "^1.94.0",

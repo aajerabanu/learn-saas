@@ -7,9 +7,9 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 45%, #fff1cc, transparent 66%),
-    linear-gradient(#ffdbb1, #ffc4a5);
-  color: #482e29;
+    radial-gradient(ellipse at var(--sky-x) 35%, var(--day-tint), transparent 65%),
+    linear-gradient(var(--sky-angle), var(--day-action), var(--sky-end));
+  color: var(--day-ink);
   padding: 212px 20px 70px;
   font-family: 'Nunito Variable', system-ui, sans-serif;
 }
@@ -34,13 +34,13 @@
 .cat-panel {
   width: min(430px, 100%);
   position: relative;
-  background: #fffaf0;
-  border: 3px solid #52322c;
+  background: color-mix(in oklch, var(--day-tint) 55%, white);
+  border: 3px solid var(--day-ink);
   border-radius: 30px;
   padding: 44px 36px 37px;
   box-shadow:
-    0 7px #52322c,
-    0 24px 42px #95422b29;
+    0 7px var(--day-ink),
+    0 24px 42px color-mix(in srgb, var(--day-mid) 22%, transparent);
   text-align: center;
 }
 .cat-panel h1 {
@@ -49,7 +49,7 @@
   font-weight: 850;
 }
 .cat-panel p {
-  color: #866154;
+  color: var(--day-mid);
   font-size: 15px;
 }
 .cat-panel form {
@@ -68,14 +68,14 @@
   align-items: center;
   gap: 11px;
   background: white;
-  border: 2px solid #754f42;
+  border: 2px solid var(--day-mid);
   border-radius: 14px;
   padding: 0 14px;
-  color: #966f60;
+  color: var(--day-mid);
 }
 .cat-panel form span:focus-within {
-  box-shadow: 0 0 0 4px #ffdbad;
-  border-color: #58352b;
+  box-shadow: 0 0 0 4px var(--day-glow);
+  border-color: var(--day-ink);
 }
 .cat-panel form span svg {
   width: 19px;
@@ -84,13 +84,13 @@
   outline: none;
   border: none;
   background: transparent;
-  color: #482e29;
+  color: var(--day-ink);
   padding: 13px 0;
   font-size: 16px;
   font-weight: 450;
 }
 .cat-panel input::placeholder {
-  color: #ac9489;
+  color: var(--day-mid);
 }
 .cat-panel button {
   display: flex;
@@ -104,17 +104,17 @@
   margin-top: 6px;
   justify-content: center;
   gap: 10px;
-  background: #ffac69;
-  border: 2px solid #52322c;
+  background: var(--day-action);
+  border: 2px solid var(--day-ink);
   width: 100%;
   border-radius: 15px;
   font-size: 17px;
   font-weight: 800;
-  box-shadow: 0 4px #52322c;
+  box-shadow: 0 4px var(--day-ink);
   padding: 13px;
 }
 .cat-submit:hover {
-  background: #ffba7b;
+  background: var(--day-glow);
 }
 .cat-submit:active {
   transform: translateY(3px);

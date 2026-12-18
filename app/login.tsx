@@ -1,3 +1,4 @@
+import { PageCat } from './little-cat';
 import { useDailyCat } from './daily';
 import { useState, type FormEvent } from 'react';
 import { Eye, EyeOff, LockKeyhole, UserRound, PawPrint } from 'lucide-react';
@@ -128,6 +129,7 @@ export default function Login({
   }
   return (
     <main className="cat-login">
+      <PageCat page="login" />
       <div className="cat-brand">
         <CatMark /> CloudPath
       </div>
@@ -138,11 +140,11 @@ export default function Login({
         aria-hidden="true"
       >
         <path
-          fill="#ffead5"
+          fill="var(--day-tint)"
           d="M0 20Q150 0 193 157Q340 110 395 280H1050Q1140 130 1240 156Q1280 15 1440 15V400H0Z"
         />
         <path
-          fill="#fff5e5"
+          fill="color-mix(in srgb, var(--day-tint) 35%, white)"
           d="M0 155Q112 134 160 250Q300 215 343 346Q510 300 550 400H940Q1000 297 1130 334Q1190 201 1300 247Q1335 152 1440 145V400H0Z"
         />
       </svg>

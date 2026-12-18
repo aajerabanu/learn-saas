@@ -1,0 +1,91 @@
+.mission {
+  margin-top: 20px;
+  scroll-margin: 20px;
+}
+.mission header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+.mission header > svg,
+.mission [role='status'] {
+  color: var(--accent);
+}
+.mission h3 {
+  margin: 0 auto 0 0;
+  font-size: 17px;
+}
+.mission ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+}
+.mission li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.mission li span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  background: var(--soft);
+  border-radius: 11px;
+  padding: 10px 2px;
+  min-height: 48px;
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.mission li[aria-current] span {
+  background: var(--day-ink);
+  color: white;
+}
+.mission li[aria-current] ~ li span {
+  background: var(--canvas);
+  border: 1px dashed var(--border);
+}
+.service-options {
+  display: grid;
+  gap: 8px;
+}
+.service-options button.secondary {
+  justify-content: flex-start;
+  min-height: 46px;
+}
+.service-options b {
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--soft);
+}
+.service-options button:disabled {
+  cursor: default;
+}
+.service-options button[aria-pressed='true'] {
+  border-color: var(--accent);
+  opacity: 1;
+}
+.service-options :is(small, svg) {
+  margin-left: auto;
+}
+.mission-end p {
+  margin-top: 10px;
+}
+@media (max-width: 520px) {
+  .mission ol,
+  .mission li {
+    gap: 2px;
+  }
+  .mission li span {
+    font-size: 11px;
+  }
+  .mission li > svg {
+    width: 10px;
+  }
+}
