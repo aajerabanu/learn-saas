@@ -1,0 +1,540 @@
+{
+  "days": [
+    [
+      "1",
+      "Client, server, hardware, software, operating systems, virtualization",
+      "Draw a client-server architecture"
+    ],
+    [
+      "2",
+      "Networking, LAN, WAN, OSI model, TCP/IP, TCP vs UDP",
+      "Explore network configuration"
+    ],
+    [
+      "3",
+      "IPv4, IPv6, public/private IP, CIDR, subnet mask",
+      "Solve basic CIDR problems"
+    ],
+    [
+      "4",
+      "DNS, DHCP, HTTP, HTTPS, TLS, ports",
+      "Practice `ping`, `nslookup`, `curl`"
+    ],
+    [
+      "5",
+      "Router, switch, firewall, NAT, VPN, proxy, load balancer",
+      "Draw a network architecture"
+    ],
+    [
+      "6",
+      "Linux fundamentals, files, permissions, SSH, processes",
+      "Practice basic Linux commands"
+    ],
+    [
+      "7",
+      "Foundation revision",
+      "30-question assessment"
+    ],
+    [
+      "8",
+      "Cloud computing, on-premises vs cloud, cloud benefits",
+      "Compare traditional and cloud infrastructure"
+    ],
+    [
+      "9",
+      "IaaS, PaaS, SaaS, public, private and hybrid cloud",
+      "Classify real-world cloud services"
+    ],
+    [
+      "10",
+      "Scalability, elasticity, agility, high availability, fault tolerance",
+      "Draw a scalable architecture"
+    ],
+    [
+      "11",
+      "AWS Regions, Availability Zones, edge locations",
+      "Explore AWS global infrastructure"
+    ],
+    [
+      "12",
+      "Six pillars of the AWS Well-Architected Framework",
+      "Evaluate a sample architecture"
+    ],
+    [
+      "13",
+      "AWS CAF, migration strategies, CapEx, OpEx, rightsizing, economies of scale",
+      "Create a cloud migration scenario"
+    ],
+    [
+      "14",
+      "Cloud concepts revision",
+      "30-question domain assessment"
+    ],
+    [
+      "15",
+      "Shared responsibility model, security of/in the cloud",
+      "Compare EC2, RDS and Lambda responsibilities"
+    ],
+    [
+      "16",
+      "AWS IAM, users, groups, roles, policies",
+      "Explore IAM using a sandbox"
+    ],
+    [
+      "17",
+      "Root user, MFA, least privilege, credentials, federation",
+      "Review account security checklist"
+    ],
+    [
+      "18",
+      "IAM Identity Center, temporary credentials, STS",
+      "Compare access management methods"
+    ],
+    [
+      "19",
+      "Encryption at rest/in transit, KMS, ACM, Secrets Manager",
+      "Compare encryption use cases"
+    ],
+    [
+      "20",
+      "AWS WAF, Shield, Firewall Manager, network security",
+      "Match threats with protection services"
+    ],
+    [
+      "21",
+      "GuardDuty, Inspector, Macie, Security Hub",
+      "Create a security service comparison"
+    ],
+    [
+      "22",
+      "CloudTrail, CloudWatch, Config, Audit Manager",
+      "Identify monitoring and auditing differences"
+    ],
+    [
+      "23",
+      "AWS Artifact, compliance, Organizations, SCPs, security resources",
+      "Explore compliance documentation"
+    ],
+    [
+      "24",
+      "Security and compliance revision",
+      "50-question domain assessment"
+    ],
+    [
+      "25",
+      "AWS Console, CLI, SDK, API, CloudShell, IaC",
+      "Explore AWS access methods"
+    ],
+    [
+      "26",
+      "EC2, AMI, instance types, key pairs, user data",
+      "Launch an EC2 instance in a sandbox"
+    ],
+    [
+      "27",
+      "Elastic Load Balancing, Auto Scaling, high availability",
+      "Draw an EC2 scaling architecture"
+    ],
+    [
+      "28",
+      "Lambda, serverless computing, Fargate",
+      "Explore a serverless workflow"
+    ],
+    [
+      "29",
+      "Docker basics, ECS, EKS, ECR, Elastic Beanstalk, Lightsail, Batch",
+      "Compare compute and container services"
+    ],
+    [
+      "30",
+      "Amazon VPC, CIDR, public/private subnets",
+      "Design a basic VPC"
+    ],
+    [
+      "31",
+      "Internet Gateway, NAT Gateway, route tables",
+      "Draw public and private subnet traffic flow"
+    ],
+    [
+      "32",
+      "Security Groups, NACLs, stateful/stateless filtering",
+      "Compare network security rules"
+    ],
+    [
+      "33",
+      "Route 53, CloudFront, Global Accelerator, API Gateway",
+      "Design a global application delivery flow"
+    ],
+    [
+      "34",
+      "VPN, Direct Connect, VPC endpoints, connectivity options",
+      "Compare connectivity scenarios"
+    ],
+    [
+      "35",
+      "S3, buckets, objects, versioning, encryption",
+      "Create an S3 bucket in a sandbox"
+    ],
+    [
+      "36",
+      "S3 storage classes, lifecycle, Glacier, replication",
+      "Select suitable storage classes"
+    ],
+    [
+      "37",
+      "EBS, EFS, FSx, Storage Gateway, AWS Backup",
+      "Compare object, block and file storage"
+    ],
+    [
+      "38",
+      "RDS, Aurora, relational databases, Multi-AZ, read replicas",
+      "Draw a database architecture"
+    ],
+    [
+      "39",
+      "DynamoDB, ElastiCache, Neptune, DocumentDB",
+      "Match databases to use cases"
+    ],
+    [
+      "40",
+      "AWS DMS, SCT, migration and data transfer services",
+      "Design a migration plan"
+    ],
+    [
+      "41",
+      "Athena, Glue, Redshift, Kinesis, EMR, OpenSearch, AWS Quick Sight",
+      "Compare analytics services"
+    ],
+    [
+      "42",
+      "SageMaker AI, Amazon Q, Transcribe, Translate, Rekognition, Polly, Lex, Comprehend, Textract",
+      "Identify AI service use cases"
+    ],
+    [
+      "43",
+      "SQS, SNS, EventBridge, Step Functions, SES",
+      "Draw an event-driven architecture"
+    ],
+    [
+      "44",
+      "CloudFormation, CDK, Systems Manager, developer tools, Control Tower, other in-scope services",
+      "Create an AWS service reference sheet"
+    ],
+    [
+      "45",
+      "Cloud technology revision",
+      "50-question domain assessment"
+    ],
+    [
+      "46",
+      "Pay-as-you-go, On-Demand, Reserved Instances, Spot Instances, Savings Plans",
+      "Compare purchasing models"
+    ],
+    [
+      "47",
+      "AWS Free Tier, storage pricing, data transfer charges, cost optimization",
+      "Estimate application costs"
+    ],
+    [
+      "48",
+      "AWS Pricing Calculator, Cost Explorer, cost allocation tags",
+      "Create a monthly cost estimate"
+    ],
+    [
+      "49",
+      "AWS Budgets, billing dashboards, consolidated billing, cost reports",
+      "Design a budget and alert plan"
+    ],
+    [
+      "50",
+      "Current AWS Support plans, Trusted Advisor, AWS Health, re:Post, Marketplace, APN",
+      "Compare support options"
+    ],
+    [
+      "51",
+      "Billing and pricing revision",
+      "30-question domain assessment"
+    ],
+    [
+      "52",
+      "Cloud concepts revision",
+      "Domain 1 practice test"
+    ],
+    [
+      "53",
+      "Security and compliance revision",
+      "Domain 2 practice test"
+    ],
+    [
+      "54",
+      "Compute, storage and database revision",
+      "Service comparison assessment"
+    ],
+    [
+      "55",
+      "Networking, integration, analytics and AI revision",
+      "Scenario-based assessment"
+    ],
+    [
+      "56",
+      "Billing, pricing and support revision",
+      "Domain 4 practice test"
+    ],
+    [
+      "57",
+      "Full-length mock exam 1",
+      "65 questions, 90 minutes"
+    ],
+    [
+      "58",
+      "Incorrect answers and weak topics",
+      "Personalized revision"
+    ],
+    [
+      "59",
+      "Full-length mock exam 2",
+      "65 questions, 90 minutes"
+    ],
+    [
+      "60",
+      "Final readiness evaluation",
+      "Exam booking decision or additional revision"
+    ]
+  ],
+  "objectives": [
+    [
+      "1.1",
+      "Cloud benefits, agility, elasticity, availability"
+    ],
+    [
+      "1.2",
+      "Well-Architected Framework and its six pillars"
+    ],
+    [
+      "1.3",
+      "Cloud migration strategies and AWS CAF"
+    ],
+    [
+      "1.4",
+      "Cloud economics, rightsizing, economies of scale"
+    ],
+    [
+      "2.1",
+      "Shared responsibility model"
+    ],
+    [
+      "2.2",
+      "Security, governance, encryption and compliance"
+    ],
+    [
+      "2.3",
+      "IAM, MFA, roles, policies and least privilege"
+    ],
+    [
+      "2.4",
+      "Security services and security resources"
+    ],
+    [
+      "3.1",
+      "AWS Console, CLI, SDK, APIs and IaC"
+    ],
+    [
+      "3.2",
+      "Regions, Availability Zones and edge locations"
+    ],
+    [
+      "3.3",
+      "EC2, Lambda, containers and load balancing"
+    ],
+    [
+      "3.4",
+      "RDS, Aurora, DynamoDB and database migration"
+    ],
+    [
+      "3.5",
+      "VPC, subnets, gateways, Route 53 and connectivity"
+    ],
+    [
+      "3.6",
+      "S3, EBS, EFS and storage services"
+    ],
+    [
+      "3.7",
+      "Analytics, AI and machine learning"
+    ],
+    [
+      "3.8",
+      "Integration, management and other AWS services"
+    ],
+    [
+      "4.1",
+      "AWS pricing and purchasing models"
+    ],
+    [
+      "4.2",
+      "Billing, budgets and cost management"
+    ],
+    [
+      "4.3",
+      "Support options and technical resources"
+    ]
+  ],
+  "community": [
+    [
+      "AWS Builder Center",
+      "Connect with cloud professionals",
+      "https://builder.aws.com/"
+    ],
+    [
+      "AWS Heroes",
+      "Find community experts and their work",
+      "https://builder.aws.com/community/heroes"
+    ],
+    [
+      "AWS Community Builders",
+      "Technical community program",
+      "https://aws.amazon.com/developer/community/community-builders/"
+    ],
+    [
+      "AWS User Groups",
+      "Connect with local AWS communities",
+      "https://aws.amazon.com/developer/community/usergroups/"
+    ],
+    [
+      "AWS re:Post",
+      "Technical questions and troubleshooting",
+      "https://repost.aws/"
+    ],
+    [
+      "AWS Community directory",
+      "Discover local groups and community programs",
+      "https://builder.aws.com/community"
+    ],
+    [
+      "AWS Events",
+      "Webinars, summits and workshops",
+      "https://aws.amazon.com/events/"
+    ],
+    [
+      "AWS Training Blog",
+      "Certification and training updates",
+      "https://aws.amazon.com/blogs/training-and-certification/"
+    ],
+    [
+      "AWS Training Live",
+      "Live learning sessions",
+      "https://www.twitch.tv/awstraininglive"
+    ],
+    [
+      "AWS Community Days",
+      "Community-led technical events",
+      "https://aws.amazon.com/events/community-day/"
+    ]
+  ],
+  "hub": [
+    [
+      "Educate",
+      "Free starter courses and labs",
+      "https://aws.amazon.com/education/awseducate/"
+    ],
+    [
+      "Skill Builder",
+      "Free and subscription training",
+      "https://skillbuilder.aws/"
+    ],
+    [
+      "Training and Certification",
+      "Role-based pathways",
+      "https://aws.amazon.com/training/"
+    ],
+    [
+      "Ramp-Up Guides",
+      "Curated study guides",
+      "https://aws.amazon.com/training/ramp-up-guides/"
+    ],
+    [
+      "Documentation",
+      "Service and API guides",
+      "https://docs.aws.amazon.com/"
+    ],
+    [
+      "Workshops",
+      "Hands-on guides. Resources can incur charges.",
+      "https://workshops.aws/"
+    ],
+    [
+      "Exam Preparation",
+      "Practice and exam training",
+      "https://aws.amazon.com/certification/certification-prep/"
+    ],
+    [
+      "Well-Architected",
+      "Review design decisions",
+      "https://aws.amazon.com/architecture/well-architected/"
+    ],
+    [
+      "Architecture Center",
+      "Reference designs",
+      "https://aws.amazon.com/architecture/"
+    ],
+    [
+      "Free Tier",
+      "Check eligibility and current limits",
+      "https://aws.amazon.com/free/"
+    ],
+    [
+      "Support plans",
+      "Compare current coverage",
+      "https://aws.amazon.com/premiumsupport/plans/"
+    ],
+    [
+      "Pricing Calculator",
+      "Estimate usage costs",
+      "https://calculator.aws/"
+    ]
+  ],
+  "career": [
+    [
+      "AWS Certified Cloud Practitioner",
+      "Foundational",
+      "CLF-C02 · 60 days",
+      "Cloud fundamentals, networking, security, AWS services and billing."
+    ],
+    [
+      "AWS Solutions Architect – Associate",
+      "Associate",
+      "SAA-C03 · 60–90 days",
+      "Cloud architecture, VPC, compute, storage, databases and high availability."
+    ],
+    [
+      "AWS CloudOps Engineer – Associate",
+      "Associate",
+      "SOA-C03 · 60–90 days",
+      "Cloud operations, monitoring, troubleshooting and automation."
+    ],
+    [
+      "AWS Developer – Associate",
+      "Associate · Optional",
+      "DVA-C02 · 45–60 days",
+      "Application deployment, AWS SDKs, serverless and CI/CD."
+    ],
+    [
+      "HashiCorp Terraform Associate",
+      "Infrastructure as Code",
+      "Terraform · 30–45 days",
+      "Infrastructure provisioning, state management and reusable modules."
+    ],
+    [
+      "Certified Kubernetes Administrator",
+      "Container Orchestration",
+      "CKA · 60–90 days",
+      "Kubernetes administration, networking, workloads and troubleshooting."
+    ],
+    [
+      "AWS DevOps Engineer – Professional",
+      "Professional",
+      "DOP-C02 · 90+ days",
+      "Advanced automation, CI/CD, resilience, security and incident management."
+    ]
+  ]
+}

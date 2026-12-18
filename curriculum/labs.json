@@ -1,0 +1,666 @@
+[
+  {
+    "title": "Trace a page request",
+    "mode": "Workshop",
+    "steps": [
+      "Sketch a browser, server VM and disk. Place the VM inside a physical host.",
+      "Draw the request and response separately. Mark where CPU, RAM and persistent files are used.",
+      "Stop the VM in your diagram. Identify which parts of the system can still run."
+    ],
+    "expected": "The browser remains usable. The service stops until replaced or restarted. A persistent volume can outlive the VM.",
+    "url": "https://aws.amazon.com/what-is/virtualization/"
+  },
+  {
+    "title": "Compare network transports",
+    "mode": "Local",
+    "steps": [
+      "Draw a laptop connected through Wi-Fi and a router to a remote service.",
+      "Place Ethernet or Wi-Fi, IP, TCP or UDP, and HTTP on the appropriate layers.",
+      "Compare a file transfer with a live voice stream. Mark what happens to a lost packet."
+    ],
+    "expected": "TCP retransmits lost data to preserve ordered delivery. UDP itself provides no retransmission. An application can add its own recovery.",
+    "url": "https://aws.amazon.com/what-is/computer-networking/"
+  },
+  {
+    "title": "Plan a subnet split",
+    "mode": "Workshop",
+    "steps": [
+      "Split 10.0.4.0/24 into two equal IPv4 subnets. Write both network addresses.",
+      "Locate 10.0.4.175 in one of the two blocks.",
+      "Calculate available addresses after the five standard AWS IPv4 reservations per subnet."
+    ],
+    "expected": "The blocks start at .0 and .128 with /25 prefixes. The host is in the second block. Each has 128 total and 123 normally assignable addresses.",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+  },
+  {
+    "title": "Observe DNS and HTTPS",
+    "mode": "Local",
+    "steps": [
+      "In a local terminal run nslookup example.com and note an answer address.",
+      "Run curl -I https://example.com and find the status code. On Windows use curl.exe.",
+      "Record which command tests resolution and which additionally exercises TLS and HTTP."
+    ],
+    "expected": "A DNS result alone cannot establish HTTPS availability. A valid HTTP response shows the client reached an HTTP endpoint. Addresses can change.",
+    "url": "https://aws.amazon.com/route53/what-is-dns/"
+  },
+  {
+    "title": "Design an office network",
+    "mode": "Workshop",
+    "steps": [
+      "Draw two office PCs, a switch, router and an internet-facing application.",
+      "Add a firewall, a private branch VPN and a reverse proxy that balances requests between two servers.",
+      "Trace an outbound browser request and mark where address translation may occur."
+    ],
+    "expected": "Switching stays local. Routing crosses networks. NAT changes addresses. The proxy distributes application requests. A VPN protects a tunnel.",
+    "url": "https://aws.amazon.com/what-is/load-balancing/"
+  },
+  {
+    "title": "Read Linux file permissions",
+    "mode": "Local",
+    "steps": [
+      "On Linux or macOS run pwd and ls -ld . in a directory you own.",
+      "Read the first ten characters of the directory mode. Identify owner, group and other permissions.",
+      "Run ps and identify the shell process. Record its PID locally without uploading process details."
+    ],
+    "expected": "The leading d means directory. Each following triplet gives read, write and traversal permissions. The process ID is independent of file ownership.",
+    "url": "https://aws.amazon.com/linux/"
+  },
+  {
+    "title": "Diagnose a failed web request",
+    "mode": "Workshop",
+    "steps": [
+      "A laptop resolves a training site but receives HTTP 503. List which layers already worked.",
+      "Compare a failed DNS lookup with the 503 result. Draw a balancer with two unavailable targets.",
+      "Choose two checks for the service owner and explain why changing DNS first is unlikely to help."
+    ],
+    "expected": "The client reached an HTTP responder. Review target health and application logs. The response alone does not identify the failed backend.",
+    "url": "https://aws.amazon.com/what-is/web-hosting/"
+  },
+  {
+    "title": "Model seasonal demand",
+    "mode": "Workshop",
+    "steps": [
+      "A shop needs two servers for 22 hours and ten for two hours each day.",
+      "Compute server-hours for a fixed fleet and a perfectly elastic fleet.",
+      "List one cost excluded from this simplified model and one scaling delay."
+    ],
+    "expected": "Fixed capacity uses 240 server-hours. Elastic capacity uses 64. Storage, traffic and startup time can change actual savings.",
+    "url": "https://aws.amazon.com/what-is-cloud-computing/"
+  },
+  {
+    "title": "Classify service boundaries",
+    "mode": "Workshop",
+    "steps": [
+      "Make columns for hardware, OS, runtime, application and customer data.",
+      "Assign ownership for a self-managed EC2 app, a managed runtime and hosted email.",
+      "Move one app component on premises and name the resulting deployment model."
+    ],
+    "expected": "EC2 users maintain the guest OS. A managed runtime removes some maintenance. Hosted email exposes the finished app. Connected on-premises and AWS resources form a hybrid design.",
+    "url": "https://aws.amazon.com/types-of-cloud-computing/"
+  },
+  {
+    "title": "Size a resilient fleet",
+    "mode": "Workshop",
+    "steps": [
+      "One worker handles 25 requests per second. Peak traffic is 100 requests per second.",
+      "Calculate the minimum worker count and then allow for one failed worker.",
+      "Spread the fleet across two zones and calculate what is needed to survive either zone failing without scaling."
+    ],
+    "expected": "Four workers meet nominal load and five handle one failure. Eight split evenly meet full demand after losing one zone, before safety margins.",
+    "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+  },
+  {
+    "title": "Select a Region and zones",
+    "mode": "Workshop",
+    "steps": [
+      "Use the infrastructure map to find a Region near your learners. Record its name and code.",
+      "Sketch two Availability Zones there. Place one application replica in each.",
+      "Add an edge location and identify which responses can be cached safely."
+    ],
+    "expected": "A zone failure leaves a replica. Cached public images can be served at the edge. A regional outage requires a separate recovery strategy.",
+    "url": "https://aws.amazon.com/about-aws/global-infrastructure/"
+  },
+  {
+    "title": "Review a design against six pillars",
+    "mode": "Workshop",
+    "steps": [
+      "Review a single web server that runs all night and has no alarms or recovery test.",
+      "Write one measurable improvement per Well-Architected pillar.",
+      "Explain how extra redundancy affects both cost and reliability."
+    ],
+    "expected": "A sound review covers procedures, permissions, recovery, response time, cost per request and energy or resource efficiency. Extra replicas can trade higher spend for resilience.",
+    "url": "https://aws.amazon.com/architecture/well-architected/"
+  },
+  {
+    "title": "Build a migration decision log",
+    "mode": "Workshop",
+    "steps": [
+      "Inventory a legacy VM, a redundant reporting tool and a custom application that needs a new data model.",
+      "Choose a migration strategy for each. Identify an owner and rollback criterion.",
+      "Compare upfront hardware purchase costs with ongoing service and labor costs."
+    ],
+    "expected": "Rehost is a candidate for the VM, retire for a redundant tool and refactor for substantial redesign. Record dependencies before retiring anything.",
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  },
+  {
+    "title": "Calculate total cost of ownership",
+    "mode": "Workshop",
+    "steps": [
+      "Compare a three-year server purchase of 3600 plus 80 per month with a service costing 170 per month.",
+      "Include a one-time migration cost of 600 in the cloud option.",
+      "Calculate both totals and explain which decision changes if staffing falls by 30 per month in the cloud."
+    ],
+    "expected": "The initial totals are 6480 and 6720. A monthly saving of 30 reduces the second total to 5640. These are hypothetical units.",
+    "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  },
+  {
+    "title": "Map shared responsibility",
+    "mode": "Workshop",
+    "steps": [
+      "Make rows for physical access, guest patches, database configuration, application code and data permissions.",
+      "Assign owners for EC2, RDS and Lambda. Mark layers that do not apply.",
+      "Move the application from EC2 to Lambda and identify the tasks still owned by the developer."
+    ],
+    "expected": "AWS operates the hardware. Customers patch self-managed guest systems and remain responsible for application dependencies, permissions and data across services.",
+    "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  },
+  {
+    "title": "Simulate least privilege",
+    "mode": "Sandbox",
+    "steps": [
+      "In the IAM policy simulator use a new custom policy simulation with no live identity changes. Alternatively use a paper matrix.",
+      "Model an allow for s3:GetObject on arn:aws:s3:::training-example/reports/* only. Compare reading reports/a.txt with reading private/a.txt and writing reports/a.txt.",
+      "Record all three outcomes assuming no other policies. Close the simulation without saving a policy to an identity."
+    ],
+    "expected": "Only reading reports/a.txt is allowed under these assumptions. The other actions are implicitly denied. Simulation alone cannot guarantee a live result.",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html"
+  },
+  {
+    "title": "Review a fictional account",
+    "mode": "Workshop",
+    "steps": [
+      "A small team shares root credentials and stores long-lived keys in a build configuration.",
+      "Replace each access path in a diagram using workforce sign-in, MFA and a workload role.",
+      "Name the owner of emergency access and propose a recurring access review."
+    ],
+    "expected": "Separate root access from daily work. Use temporary credentials and limited roles. Retire unused long-lived credentials through an approved rotation process.",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+  },
+  {
+    "title": "Trace a temporary session",
+    "mode": "Workshop",
+    "steps": [
+      "Draw a user, an identity provider, IAM Identity Center and two AWS accounts.",
+      "Assign read-only access to development and no assignment to production.",
+      "Trace sign-in, role access and expiry. Identify where to change the assignment."
+    ],
+    "expected": "An account assignment connects the identity to a permission set. The user obtains temporary access to the assigned account. Expired credentials must be refreshed.",
+    "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+  },
+  {
+    "title": "Choose encryption controls",
+    "mode": "Workshop",
+    "steps": [
+      "Draw a browser, HTTPS endpoint, application, database and stored backup.",
+      "Place certificate management, key management and application secret storage on that diagram.",
+      "Explain what must still be authorized if encryption is enabled."
+    ],
+    "expected": "ACM can supply a TLS certificate. KMS manages cryptographic keys. Secrets Manager stores credentials. Data and key access still require permissions.",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+  },
+  {
+    "title": "Place protection controls",
+    "mode": "Workshop",
+    "steps": [
+      "A public site has excessive web requests and also needs fleet-wide policy management.",
+      "Place WAF, Shield and Firewall Manager in a responsibility table.",
+      "Choose an observable signal for each control and a safe validation method using existing reports."
+    ],
+    "expected": "WAF inspects web requests. Shield addresses DDoS protection. Firewall Manager manages policy across accounts. Review reports without generating attack traffic.",
+    "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+  },
+  {
+    "title": "Triage three sample findings",
+    "mode": "Workshop",
+    "steps": [
+      "Create a table for unexpected account activity, vulnerable software and sensitive S3 objects.",
+      "Assign a detection service and remediation owner to each finding.",
+      "Add a column for centralized triage and record what would prove resolution."
+    ],
+    "expected": "GuardDuty, Inspector and Macie cover the three cases respectively. Security Hub can consolidate findings. Detection alone does not remediate the issue.",
+    "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+  },
+  {
+    "title": "Read an audit trail",
+    "mode": "Sandbox",
+    "steps": [
+      "In a training account open CloudTrail event history in the selected Region. Use the sample event CreateBucket if history is empty.",
+      "Identify event name, timestamp, event source and identity type. Keep actual identifiers private.",
+      "Explain what AWS Config and CloudWatch would contribute to the same investigation."
+    ],
+    "expected": "CloudTrail records the call. Config can show resource state over time if recording is enabled. CloudWatch supplies operational signals. Reading existing history requires no new trail.",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+  },
+  {
+    "title": "Evaluate a policy boundary",
+    "mode": "Workshop",
+    "steps": [
+      "Create a paper matrix for a member account where an SCP denies an action and IAM allows it.",
+      "Evaluate the same action after removing the IAM allow in the model. Then remove only the SCP deny.",
+      "Describe where to find AWS compliance documentation."
+    ],
+    "expected": "The explicit deny wins. Without an applicable allow access is still denied. SCPs set limits and do not grant access. Artifact supplies compliance documents.",
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+  },
+  {
+    "title": "Allocate patching ownership",
+    "mode": "Workshop",
+    "steps": [
+      "Compare a self-managed EC2 application and a Lambda function using an AWS managed runtime.",
+      "List who owns host maintenance, dependency updates and runtime version choices.",
+      "Repeat for a Lambda container image and document the rebuild process."
+    ],
+    "expected": "AWS maintains physical hosts. Customers maintain guest software on EC2 and application dependencies everywhere. Lambda container owners rebuild and deploy updated images.",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+  },
+  {
+    "title": "Identify a CLI session",
+    "mode": "Sandbox",
+    "steps": [
+      "In an authorized lab shell run aws sts get-caller-identity --query Arn --output text or read the documented example.",
+      "Classify the result as an assumed role or IAM user. Keep the full ARN and account ID private.",
+      "Compare this read-only call with deploying the same environment repeatedly from a template."
+    ],
+    "expected": "An assumed-role ARN includes session context. Identifying the caller does not establish resource permissions. Infrastructure as code is suited to repeatable deployment.",
+    "url": "https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html"
+  },
+  {
+    "title": "Inspect an EC2 instance",
+    "mode": "Sandbox",
+    "steps": [
+      "Use only an approved disposable sandbox. Check instance, volume and IPv4 pricing. Otherwise use the launch preview without launching.",
+      "Select an approved Linux AMI, small permitted instance type and existing sandbox group with no inbound access. Disable public IP assignment.",
+      "If permitted, launch one instance and inspect its lifecycle and status checks. Record the AMI family and volume size.",
+      "Terminate your lab instance. Verify attached lab volumes were deleted and release any lab-only addresses. Check the sandbox resource list and billing."
+    ],
+    "expected": "An instance can be running while checks are initializing. End the exercise by terminating the instance and checking for retained volumes and addresses.",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html"
+  },
+  {
+    "title": "Test a load-balancing design",
+    "mode": "Workshop",
+    "steps": [
+      "Sketch an ALB with four healthy targets distributed evenly across two zones.",
+      "Cross out one target after repeated failed health checks. Trace the next request assuming others stay healthy.",
+      "Add a scaling policy to handle higher sustained traffic and explain why it is separate."
+    ],
+    "expected": "With other healthy targets the ALB directs requests to healthy destinations. An Auto Scaling group maintains capacity. A load balancer alone does not launch replacement instances.",
+    "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+  },
+  {
+    "title": "Run a Lambda test event",
+    "mode": "Sandbox",
+    "steps": [
+      "In a disposable sandbox check request and log costs. Use an approved execution role and Python runtime, or reproduce the handler locally.",
+      "Define lambda_handler(event, context) to return event.get(\"name\", \"guest\"). Test with {\"name\":\"Mira\"} and {}. Use no public endpoint.",
+      "Record both outputs and inspect duration. Delete the lab function and its own log group when finished.",
+      "Verify the temporary resources are gone in the selected Region. Check the sandbox inventory and billing after usage appears."
+    ],
+    "expected": "The first invocation returns Mira and the second guest. No persistent server or public URL is needed.",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html"
+  },
+  {
+    "title": "Trace a container release",
+    "mode": "Workshop",
+    "steps": [
+      "Draw a developer building a Docker image, a registry and two possible orchestration platforms.",
+      "Map ECS, EKS, ECR and Fargate to their roles. Choose one deployment path for a Kubernetes team.",
+      "Explain why a queue of offline jobs might use AWS Batch instead."
+    ],
+    "expected": "ECR stores images. ECS and EKS orchestrate workloads. EKS supplies Kubernetes. Fargate can provide managed compute for supported tasks or pods.",
+    "url": "https://aws.amazon.com/containers/"
+  },
+  {
+    "title": "Allocate a two-zone VPC",
+    "mode": "Workshop",
+    "steps": [
+      "On paper allocate four non-overlapping /24 ranges inside 10.20.0.0/16.",
+      "Assign one public and one private subnet per zone. Label the route table for each.",
+      "Calculate normally assignable IPv4 addresses per subnet. Do not create gateways."
+    ],
+    "expected": "10.20.0.0/24 through 10.20.3.0/24 fit. Each normally supplies 251 usable addresses. A direct internet gateway route defines a public subnet.",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+  },
+  {
+    "title": "Trace outbound traffic",
+    "mode": "Workshop",
+    "steps": [
+      "Draw a private IPv4 worker, a public zonal NAT gateway and an internet gateway. Do not provision paid gateways.",
+      "Write the default route for each subnet and draw the return path.",
+      "Identify which component prevents unsolicited inbound sessions through that path."
+    ],
+    "expected": "The private route points to public NAT. The NAT subnet route points to the internet gateway. The return mapping belongs to an existing outbound connection.",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+    "title": "Compare security groups and ACLs",
+    "mode": "Workshop",
+    "steps": [
+      "Model a client using source port 51000 to reach TCP 443 on a web server.",
+      "Write inbound and outbound requirements at the server subnet ACL and server security group.",
+      "Remove the ACL return rule on paper and explain the symptom."
+    ],
+    "expected": "Security groups automatically allow response traffic. A stateless ACL needs the return destination port allowed. Missing it can cause a timeout.",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  },
+  {
+    "title": "Design a global storefront",
+    "mode": "Workshop",
+    "steps": [
+      "Draw DNS resolution, a content distribution and an API endpoint.",
+      "Send a product image and a personal order query through the diagram. Choose which response to cache.",
+      "Identify when static anycast IPs would be more relevant than caching."
+    ],
+    "expected": "Route 53 resolves names. CloudFront can cache public assets. Avoid shared caching of personal responses. Global Accelerator can provide static entry addresses.",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  },
+  {
+    "title": "Choose a private connection",
+    "mode": "Workshop",
+    "steps": [
+      "Compare an office connection, a high-throughput dedicated link and VPC access to S3 in the same Region.",
+      "Map Site-to-Site VPN, Direct Connect and an S3 gateway endpoint to requirements.",
+      "Draw the S3 prefix-list route and identify the remaining permissions."
+    ],
+    "expected": "A gateway endpoint avoids an internet gateway for supported S3 traffic. Endpoint policies, bucket access and IAM still matter. Direct Connect alone does not imply encryption.",
+    "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+  },
+  {
+    "title": "Store a private S3 object",
+    "mode": "Sandbox",
+    "steps": [
+      "Use an approved sandbox and check storage and request costs. Choose a unique disposable bucket with Block Public Access enabled and default encryption.",
+      "Upload a text file containing only a fictional order number. Inspect object key, size and encryption.",
+      "Download using authorized access and compare the contents. Empty the lab bucket including versions and delete markers, then delete it.",
+      "Verify the temporary resources are gone in the selected Region. Check the sandbox inventory and billing after usage appears."
+    ],
+    "expected": "The private object can be retrieved by the authorized identity. The original and downloaded text must match. Never enable public access for this exercise.",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html"
+  },
+  {
+    "title": "Design a lifecycle rule",
+    "mode": "Workshop",
+    "steps": [
+      "A report is hot for 30 days, rarely read for 90 more and then archived for seven years.",
+      "Choose storage classes and write a timeline. Check retrieval delay and minimum storage duration.",
+      "Reassess if the archive must be readable within seconds. Do not activate expiration rules."
+    ],
+    "expected": "Deep Archive cannot satisfy immediate access. A suitable instant-access class may cost more for storage. Validate retention and retrieval assumptions before automating.",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  },
+  {
+    "title": "Select object, block and file storage",
+    "mode": "Workshop",
+    "steps": [
+      "Map a boot volume, shared Linux directory, Windows SMB share and static media library to services.",
+      "Draw which clients mount a filesystem and which use object APIs.",
+      "Choose a backup and restore test for the boot volume."
+    ],
+    "expected": "EBS supports block volumes, EFS provides shared NFS, FSx for Windows File Server supports SMB and S3 stores objects. Restore a snapshot to a separate test volume for validation.",
+    "url": "https://aws.amazon.com/products/storage/"
+  },
+  {
+    "title": "Separate failover from read scaling",
+    "mode": "Workshop",
+    "steps": [
+      "Draw a conventional RDS Multi-AZ DB instance with a primary and standby. Add a separate read replica.",
+      "Route a payment write, immediate confirmation read and lag-tolerant report.",
+      "Mark which component is promoted during managed failover and which serves reporting reads."
+    ],
+    "expected": "The standard standby is for failover. Direct fresh reads to the primary. A read replica can lag. Multi-AZ DB clusters have different read capabilities.",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+  },
+  {
+    "title": "Match a data model",
+    "mode": "Workshop",
+    "steps": [
+      "List access patterns for carts, product caching, relationships and MongoDB-compatible documents.",
+      "Choose a service and a likely key or query for each.",
+      "Describe one risk of treating a cache as the only record of a transaction."
+    ],
+    "expected": "DynamoDB supports key lookups, ElastiCache serves hot reads, Neptune traverses relationships and DocumentDB supports compatible document workloads. Cached values may be evicted.",
+    "url": "https://aws.amazon.com/products/databases/"
+  },
+  {
+    "title": "Plan a database cutover",
+    "mode": "Workshop",
+    "steps": [
+      "A legacy relational database changes engines with a short maintenance window.",
+      "Order schema conversion, initial load, ongoing change replication and verification.",
+      "Define a write freeze, reconciliation check and rollback point."
+    ],
+    "expected": "Convert incompatible structures first. DMS can copy and replicate supported changes. Validate row counts and business totals before redirecting clients.",
+    "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+  },
+  {
+    "title": "Analyze a tiny dataset",
+    "mode": "Local",
+    "steps": [
+      "Create a local CSV with columns team,cost and rows A,3 then B,7 then A,4.",
+      "Write SELECT team, SUM(cost) FROM usage_data GROUP BY team and calculate its output manually.",
+      "Sketch an S3 source, Glue catalog, Athena query and dashboard. Avoid running a paid query."
+    ],
+    "expected": "A and B both total 7. Athena queries files in place. Glue supplies metadata. A dashboard can visualize the grouped result.",
+    "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+  },
+  {
+    "title": "Route an AI workload",
+    "mode": "Workshop",
+    "steps": [
+      "Classify a scanned invoice, a spoken recording, multilingual text and an image label request.",
+      "Choose Textract, Transcribe, Translate or Rekognition. Add a case that needs a custom trained model.",
+      "Explain the difference between extracting existing text and generating new prose."
+    ],
+    "expected": "Textract extracts document fields. Transcribe converts speech to text. Translate changes language. Rekognition analyzes images. SageMaker AI supports custom model development.",
+    "url": "https://aws.amazon.com/ai/services/"
+  },
+  {
+    "title": "Follow one queue message",
+    "mode": "Sandbox",
+    "steps": [
+      "Use an approved disposable sandbox after checking SQS request costs, or simulate locally with a list.",
+      "Create a standard queue with default private access. Send a fictional order ID. Poll once and record the receive count.",
+      "Delete the received message and the temporary queue. In the paper version compare receipt with removal.",
+      "Verify the temporary resources are gone in the selected Region. Check the sandbox inventory and billing after usage appears."
+    ],
+    "expected": "Receiving temporarily hides a message. Deletion acknowledges processing. Standard queues can deliver duplicates, so a worker must tolerate repeated IDs.",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html"
+  },
+  {
+    "title": "Review an infrastructure change",
+    "mode": "Workshop",
+    "steps": [
+      "Sketch a CloudFormation template with one private S3 bucket and a tag. Do not deploy it.",
+      "Change only the tag, then propose replacing the bucket name. Identify potential replacement and data loss risks.",
+      "Describe how a change set and a retention policy affect review and cleanup."
+    ],
+    "expected": "A change set previews resource changes. A retained resource can continue to incur charges after stack deletion. Check resource-specific replacement behavior.",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/GettingStarted.html"
+  },
+  {
+    "title": "Handle duplicate messages",
+    "mode": "Local",
+    "steps": [
+      "Write the event stream A, B, A, C on paper. Simulate a worker that charges once per message.",
+      "Run it again using a durable processed-ID check coupled to each charge.",
+      "Explain what happens if the worker crashes between charging and acknowledging receipt."
+    ],
+    "expected": "The naive worker charges four times. An idempotent design produces three business effects. A local in-memory set alone fails after restart.",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html"
+  },
+  {
+    "title": "Compare purchasing choices",
+    "mode": "Workshop",
+    "steps": [
+      "A service requires a steady worker, a one-day experiment and a restartable batch job.",
+      "Model 500 fixed units per month against 1 unit per hour for 300 and 700 hours.",
+      "Choose a purchasing option for each workload and justify interruption tolerance."
+    ],
+    "expected": "The hypothetical commitment breaks even at 500 hours. Consider committed pricing for predictable use, On-Demand for experiments and Spot for interruptible jobs.",
+    "url": "https://aws.amazon.com/ec2/pricing/"
+  },
+  {
+    "title": "Read an account offer",
+    "mode": "Workshop",
+    "steps": [
+      "Open the AWS Free Tier page without creating an account. Identify eligibility, expiry and excluded charges.",
+      "List possible storage, request and transfer charges for 1000 downloads of a 2 MB file.",
+      "Calculate raw outbound data before applying any allowances."
+    ],
+    "expected": "There are 2000 MB of payload plus any overhead. Pricing depends on destination and terms. A free offer is not a spending limit.",
+    "url": "https://aws.amazon.com/free/"
+  },
+  {
+    "title": "Estimate monthly storage",
+    "mode": "Workshop",
+    "steps": [
+      "Open AWS Pricing Calculator and build an estimate for 50 GB of S3 Standard in a chosen Region.",
+      "Add 10000 GET requests and document the transfer assumption. Duplicate the calculation with 100 GB.",
+      "Save both estimates locally and explain which components change."
+    ],
+    "expected": "Storage usage doubles. Unchanged request counts do not double. The calculator estimates charges without creating a bucket.",
+    "url": "https://calculator.aws/"
+  },
+  {
+    "title": "Build a budget runbook",
+    "mode": "Workshop",
+    "steps": [
+      "Design a monthly budget of 100 units with actual alerts at 50 and 80 percent and a forecast alert at 100 percent.",
+      "Assign an owner and a response to each threshold. Simulate actual spend of 62 and forecast spend of 110.",
+      "Identify two reports for investigation without configuring a paid action."
+    ],
+    "expected": "The first actual threshold and forecast threshold are crossed. Review Cost Explorer and detailed billing data. An alert by itself does not stop services.",
+    "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+  },
+  {
+    "title": "Choose a support path",
+    "mode": "Workshop",
+    "steps": [
+      "Read the current AWS Support comparison. Record the date, commercial plan names and one urgent response target per applicable plan.",
+      "Classify a billing dispute, a production outage and a request for architecture advice.",
+      "Separate initial response commitments from time to resolution."
+    ],
+    "expected": "Account and billing support is available with Basic. Technical escalation depends on the subscription and severity. A response target is not a resolution guarantee.",
+    "url": "https://aws.amazon.com/premiumsupport/plans/"
+  },
+  {
+    "title": "Prepare a support case",
+    "mode": "Workshop",
+    "steps": [
+      "Draft a fictional case with Region, service, impact, start time and reproduction summary.",
+      "Remove secrets and identifiers. Choose a severity justified by actual business impact.",
+      "Identify where to check public service status and account-specific events before escalating."
+    ],
+    "expected": "A useful case is reproducible, sanitized and time-bounded. AWS Health provides public and personalized views. Entitlements determine technical support channels.",
+    "url": "https://aws.amazon.com/premiumsupport/knowledge-center/"
+  },
+  {
+    "title": "Set recovery objectives",
+    "mode": "Workshop",
+    "steps": [
+      "A store can lose five minutes of data and tolerate a 30-minute outage.",
+      "Assign RPO and RTO. Test a simulated restore that takes 24 minutes using a nine-minute-old backup.",
+      "Recommend a control for the missed objective."
+    ],
+    "expected": "RTO is 30 minutes and is met. RPO is five minutes and is missed. More frequent recovery points or replication may reduce data loss.",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+  },
+  {
+    "title": "Resolve an authorization puzzle",
+    "mode": "Workshop",
+    "steps": [
+      "A principal has an identity-based allow for reading an object. A matching bucket policy explicitly denies that same request.",
+      "Predict the result. Repeat with the deny removed, assuming the same account and no other restrictions.",
+      "Explain why MFA alone cannot override the deny."
+    ],
+    "expected": "The explicit deny prevails. Without it the applicable allow can authorize the request under the stated assumptions. Authentication and authorization are separate.",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+  },
+  {
+    "title": "Design a three-tier order system",
+    "mode": "Workshop",
+    "steps": [
+      "Draw a load balancer, stateless application workers, a relational order database and an object store.",
+      "Assign each component an availability boundary and describe one failure.",
+      "Identify where to store uploaded receipts and where to enforce transactional order changes."
+    ],
+    "expected": "S3 suits receipt objects. A relational database handles transactional records. Replicas in multiple zones reduce exposure to a single-zone outage.",
+    "url": "https://aws.amazon.com/products/storage/"
+  },
+  {
+    "title": "Trace a sensor pipeline",
+    "mode": "Workshop",
+    "steps": [
+      "Sketch sensors publishing to IoT Core, stream ingestion, transformation and downstream inference.",
+      "Mark where an alert should be routed and where historical files can be stored.",
+      "Replay one sample event twice. Explain how to prevent duplicate notifications."
+    ],
+    "expected": "IoT Core connects devices, Kinesis can stream events, S3 can retain files and EventBridge can route alerts. Use stable event identifiers for deduplication.",
+    "url": "https://aws.amazon.com/what-is/streaming-data/"
+  },
+  {
+    "title": "Allocate a shared bill",
+    "mode": "Workshop",
+    "steps": [
+      "Team A spent 40 units and B spent 60. Allocate 20 shared units proportionally.",
+      "Compare the resulting totals with a 50/50 split.",
+      "Record the allocation rule and distinguish showback from chargeback."
+    ],
+    "expected": "Proportional totals are 48 and 72. Equal splitting gives 50 and 70. Showback reports attributed costs while chargeback bills internal owners.",
+    "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+  },
+  {
+    "title": "Build a timed exam strategy",
+    "mode": "Workshop",
+    "steps": [
+      "Reserve ten minutes of a 90-minute session for review. Divide the remaining time across 65 items.",
+      "Write checkpoints for questions 20 and 40. Decide when to flag and move on.",
+      "Use the separate Mock 1 link and record actual elapsed times after the attempt."
+    ],
+    "expected": "The first pass allows roughly 74 seconds per item. At a steady pace the checkpoints are about 25 and 49 minutes elapsed. Answer every question.",
+    "url": "https://aws.amazon.com/certification/certification-prep/"
+  },
+  {
+    "title": "Turn a mistake into a rule",
+    "mode": "Workshop",
+    "steps": [
+      "Open Smart Revision and choose a missed concept. If none are due, compare EC2 guest patches with host patches.",
+      "Write the original constraint, your choice, the correct choice and the distinguishing clue.",
+      "Change one requirement so the alternative becomes valid. Save the rule in Notes."
+    ],
+    "expected": "For patching, a self-managed guest belongs to the customer. Underlying physical hosts belong to AWS. A good revision rule names the exact boundary.",
+    "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  },
+  {
+    "title": "Compare two mock attempts",
+    "mode": "Workshop",
+    "steps": [
+      "After taking Mock 2, open Analytics and compare the most recent two distinct simulations.",
+      "Record accuracy, time spent and one repeated error. Separate unscored practice from the scored denominator.",
+      "Write a targeted follow-up exercise for the weakest domain."
+    ],
+    "expected": "The practice percentage uses 50 scored items. A change in raw accuracy is not an AWS scaled score or a guarantee of exam performance.",
+    "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+  },
+  {
+    "title": "Make a booking decision",
+    "mode": "Workshop",
+    "steps": [
+      "Open Exam Readiness and list unmet coverage, domain and recent mock requirements.",
+      "Select one weak objective and find the linked lesson and exercise in the syllabus.",
+      "Save a next action and date in My Goals. If ready, confirm exam details with AWS before booking."
+    ],
+    "expected": "A defensible decision cites coverage and recent evidence. CloudPath thresholds are study guidance. Booking and certification are separate actions.",
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html"
+  }
+]
