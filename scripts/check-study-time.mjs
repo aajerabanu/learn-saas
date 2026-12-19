@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
-import { activeDelta, autoId, mergeTime, idleMs } from '../app/study-time.ts';
+import { activeDelta, autoId, mergeTime, idleMs, tracksStudy } from '../app/study-time.ts';
 import { rewards } from '../app/streaks.ts';
 
+assert.equal(tracksStudy('dashboard'), true);
+assert.equal(tracksStudy('learning/clf-c02/day/1'), true);
+assert.equal(tracksStudy('settings'), false);
 assert.equal(activeDelta(0, 1000, 0), 1000);
 assert.equal(activeDelta(idleMs - 500, idleMs + 500, 0), 500);
 assert.equal(activeDelta(idleMs, idleMs + 1000, 0), 0);

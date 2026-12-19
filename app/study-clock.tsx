@@ -1,23 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Timer, Pause, Play } from 'lucide-react';
 import { day, type Session } from './model';
-import { activeDelta, autoId, idleMs } from './study-time';
+import { activeDelta, autoId, idleMs, tracksStudy } from './study-time';
 import './study-clock.css';
 
-const studyPages = new Set([
-  'daily',
-  'labs',
-  'projects',
-  'assessments',
-  'mock-exams',
-  'revision',
-  'notes',
-  'ai-assistant',
-  'knowledge-base',
-  'learning-hub',
-  'resources',
-  'certifications/clf-c02/syllabus',
-]);
 type Bucket = { path: string; date: string; ms: number };
 type Ledger = Record<string, Bucket>;
 type Props = {
@@ -31,8 +17,7 @@ type Props = {
 
 export function StudyClock(props: Props) {
   const { owner, page, path, blocked } = props;
-  const eligible =
-    !!path && (studyPages.has(page) || page.startsWith('learning/'));
+  const eligible = !!path && tracksStudy(page);
   const latest = useRef(props);
   useEffect(() => {
     latest.current = props;
@@ -168,6 +153,7 @@ export function StudyClock(props: Props) {
       if (!document.hasFocus() || document.hidden) return;
       const now = performance.now();
       if (now - input >= idleMs) {
+        if (tracking) tick();
         tracking = false;
         last = now;
       }
@@ -272,7 +258,7 @@ export function StudyClock(props: Props) {
             {clock} studied today · {state}
           </strong>
           <p>
-            Lessons, labs and practice count while this tab is in focus. After 3
+            The dashboard, lessons, labs and practice count while this tab is in focus. After 3
             quiet minutes, scroll, tap or type to resume.
           </p>
           <p>

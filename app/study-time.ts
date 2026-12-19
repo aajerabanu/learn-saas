@@ -24,3 +24,22 @@ export function mergeTime(sessions: Session[], incoming: Session[]) {
   });
   return merged.concat([...rows.values()]);
 }
+
+const studyPages = new Set([
+  'dashboard',
+  'daily',
+  'labs',
+  'projects',
+  'assessments',
+  'mock-exams',
+  'revision',
+  'notes',
+  'ai-assistant',
+  'knowledge-base',
+  'learning-hub',
+  'resources',
+  'certifications/clf-c02/syllabus',
+]);
+export function tracksStudy(page: string) {
+  return studyPages.has(page) || page.startsWith('learning/');
+}
