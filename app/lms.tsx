@@ -24,6 +24,18 @@ type BoardFrame = HTMLIFrameElement & {
   cloudRequest?: RequestAction;
   flushBoard?: () => Promise<boolean>;
 };
+// Reviews follow the last daily check in their range. Domain practice follows
+// the corresponding revision lesson on days 52–56.
+function assessmentOrder({ id, data }: Entry) {
+  if (Number(data.day) > 0) return Number(data.day);
+  const review = id.match(/:clf:review(\d+)$/);
+  if (review) return Number(review[1]) + 0.5;
+  const revision = ['test0', 'test1', 'test2', 'scenarios', 'test3'].findIndex(
+    (key) => id.endsWith(':clf:' + key),
+  );
+  return revision < 0 ? Number.MAX_SAFE_INTEGER : 52.5 + revision;
+}
+
 const labels: Item = {
   questions: 'Question bank',
   work: 'My projects',
@@ -725,11 +737,15 @@ export function LMS({
           .toLowerCase()
           .includes(query.toLowerCase()),
     )
-    .sort(
-      (a, b) =>
+    .sort((a, b) => {
+      if (page === 'assessments' && clf && scope === clf.id) {
+        return assessmentOrder(a) - assessmentOrder(b);
+      }
+      return (
         Number(!!b.data.pinned) - Number(!!a.data.pinned) ||
-        Number(a.data.day || 0) - Number(b.data.day || 0),
-    );
+        Number(a.data.day || 0) - Number(b.data.day || 0)
+      );
+    });
   const guidedDue =
     page === 'calendar' ? insights(store, profile).due.length : 0;
   const mistakes = mine
