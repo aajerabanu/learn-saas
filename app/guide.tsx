@@ -13,6 +13,7 @@ import { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link, { navigateView } from './workspace-link';
 import { LessonReader } from './lesson-reader';
+import { enrollmentDates } from './enrollment';
 import { PageCat } from './little-cat';
 import {
   BookOpen,
@@ -164,17 +165,19 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
     }
   }
   const enrollment = async () => {
+    const start = profile.starts[path] || day();
     if (
       await update(
         {
-          dates: enrolled ? plan.dates : propose(120),
+          dates: enrolled ? plan.dates : enrollmentDates(start),
+          history: enrolled ? plan.history : [],
           paused: false,
           selected: '1',
         },
         {
           path,
           minutes: enrolled ? profile.minutes : 120,
-          starts: { ...profile.starts, [path]: profile.starts[path] || day() },
+          starts: { ...profile.starts, [path]: start },
         },
       )
     )
@@ -970,7 +973,9 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                     {done(d.day)
                       ? 'Completed'
                       : d.day === current
-                        ? 'Up next · '
+                        ? plan.dates[d.day] === day()
+                          ? 'Today · '
+                          : 'Up next · '
                         : ''}
                     {!done(d.day) && format(plan.dates[d.day])}
                   </small>

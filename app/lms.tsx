@@ -981,6 +981,7 @@ export function LMS({
       setDate(next.toISOString().slice(0, 10));
     }
     const iso = date;
+    const lessonDates = insights(store, profile).plan.dates;
     const booked = new Set([
       ...profile.goals.filter((g) => !g.done).map((g) => g.date),
       ...entries
@@ -991,7 +992,7 @@ export function LMS({
         .map((e) => e.data.date),
       profile.plan?.targets['1'],
       ...(!profile.plan?.paused
-        ? Object.values(profile.plan?.dates || {})
+        ? Object.values(lessonDates)
         : []),
       ...Object.values(profile.plan?.reviews || {})
         .filter((r) => r.level < 5 && r.date > day())
@@ -1094,7 +1095,7 @@ export function LMS({
             )}
             {profile.plan &&
               !profile.plan.paused &&
-              Object.entries(profile.plan.dates)
+              Object.entries(lessonDates)
                 .filter(([, date]) => date === iso)
                 .map(([n]) => (
                   <Link key={n} href={'/learning/clf-c02/day/' + n}>

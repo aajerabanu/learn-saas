@@ -1,3 +1,4 @@
+import { enrollmentDates } from './enrollment';
 import { day, type Profile, type StudyPlan } from './model';
 import { lines, type Store } from './catalog';
 export const base = 'certifications/clf-c02';
@@ -9,7 +10,7 @@ export const mean = (values: number[]) =>
     ? Math.round(values.reduce((a, b) => a + b, 0) / values.length)
     : 0;
 export function insights(store: Store, p: Profile) {
-  const plan: StudyPlan = p.plan || {
+  const saved: StudyPlan = p.plan || {
     dates: {},
     checklists: {},
     targets: {},
@@ -23,6 +24,9 @@ export function insights(store: Store, p: Profile) {
     store.entries.filter((e) => e.kind === kind && e.status === 'published');
   const cert = live('certifications').find((e) => e.id.endsWith(':clf:path'));
   const path = cert?.id || '';
+  const start = p.starts[path];
+  const standard = start && !saved.history.length;
+  const plan = standard ? { ...saved, dates: enrollmentDates(start) } : saved;
   const scoped = (k: string) =>
     live(k)
       .filter((e) => path && e.data.path === path)
@@ -177,9 +181,16 @@ export function insights(store: Store, p: Profile) {
     });
     return dates;
   }
-  const next = [...remaining].sort((a, b) =>
-    (plan.dates[a.data.day] || '').localeCompare(plan.dates[b.data.day] || ''),
-  )[0];
+  const today = day();
+  const scheduled =
+    standard && remaining.find((e) => plan.dates[e.data.day] === today);
+  const next =
+    scheduled ||
+    [...remaining].sort((a, b) =>
+      (plan.dates[a.data.day] || '').localeCompare(
+        plan.dates[b.data.day] || '',
+      ),
+    )[0];
   return {
     plan,
     live,
