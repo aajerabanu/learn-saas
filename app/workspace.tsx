@@ -107,9 +107,12 @@ export default function Workspace({
   mongo: boolean;
 }) {
   const pathname = usePathname();
-  const page = pathname && !publicPages.includes(initialPage) && !adminPages.includes(initialPage)
-    ? pathname.slice(1) || 'dashboard'
-    : initialPage;
+  const page =
+    pathname &&
+    !publicPages.includes(initialPage) &&
+    !adminPages.includes(initialPage)
+      ? pathname.slice(1) || 'dashboard'
+      : initialPage;
   const profileRevision = useRef(0);
   const [profile, setProfile] = useState<Profile>(blank);
   const [user, setUser] = useState<User | null>(null);
@@ -127,7 +130,9 @@ export default function Workspace({
       body: JSON.stringify(payload),
     });
     if (!response.headers.get('content-type')?.includes('application/json')) {
-      throw Error('The workspace server did not respond as expected. Please retry.');
+      throw Error(
+        'The workspace server did not respond as expected. Please retry.',
+      );
     }
     const data = await response.json();
     if (!response.ok) {
@@ -743,7 +748,8 @@ export default function Workspace({
     if (await save(next)) {
       if (page === 'onboarding') location.assign('/certifications');
       else if (guided && next.minutes !== profile.minutes)
-        navigateView('/' + base + '/plan') || location.assign('/' + base + '/plan');
+        navigateView('/' + base + '/plan') ||
+          location.assign('/' + base + '/plan');
       else setMessage('Preferences saved.');
     }
   }
@@ -1278,6 +1284,7 @@ export default function Workspace({
               ? 'Learning preferences'
               : 'Tell us about yourself'}
           </h2>
+          <PageCat page={page} start={5} count={1} />
           <form onSubmit={updatePreferences}>
             <label>
               Name
@@ -1409,6 +1416,9 @@ export default function Workspace({
                 })}
             </div>
           ))}
+          <div className="nav-kittens">
+            <PageCat page={page} start={3} count={2} />
+          </div>
         </nav>
         <div className="sidebar-bottom">
           <Link
@@ -1552,6 +1562,7 @@ export default function Workspace({
           </div>
         </header>
         <main
+          tabIndex={-1}
           key={page}
           className={page === 'dashboard' ? 'content study-home' : 'content'}
         >
@@ -1611,6 +1622,22 @@ export default function Workspace({
             />
           )}
           {renderPage()}
+          {page !== 'dashboard' && (
+            <footer className="cat-break">
+              <PageCat page={page} start={7} count={1} />
+              <button
+                type="button"
+                onClick={(e) => {
+                  const main = e.currentTarget.closest('main');
+                  main?.scrollIntoView({ block: 'start' });
+                  main?.focus({ preventScroll: true });
+                }}
+              >
+                Back to top ↑
+              </button>
+              <PageCat page={page} start={8} count={1} />
+            </footer>
+          )}
         </main>
       </div>
       {celebration && !muted && !panel && (

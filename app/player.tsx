@@ -118,7 +118,7 @@ export function Player({
         <span>
           Question {index + 1} of {a.questions.length} · {q.type}
         </span>
-        <PageCat page={a.kind} start={3 + (index % 6)} count={1} />
+        <PageCat page={a.kind} start={3 + (index % 5)} count={2} />
       </div>
       {manual(q) ? (
         <textarea
@@ -219,6 +219,7 @@ export function Result({
           ? 'Awaiting grading'
           : a.score + '% · ' + (a.score >= +a.exam.pass ? 'Passed' : 'Failed')}
       </h2>
+      <PageCat page={a.kind} start={5} count={2} />
       <p>
         {a.questions.filter((q, i) => !q.unscored && a.grades[i]).length} of{' '}
         {a.questions.filter((q) => !q.unscored).length} scored items correct ·{' '}

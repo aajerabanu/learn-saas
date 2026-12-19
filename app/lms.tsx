@@ -10,6 +10,7 @@ import {
 import { ActivityCoach } from './activity-coach';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { insights, lessonPath } from './insights';
+import { PageCat } from './little-cat';
 import { StudyCat } from './study-cat';
 import { useState, useRef } from 'react';
 import Markdown from 'react-markdown';
@@ -861,7 +862,14 @@ export function LMS({
         </div>
         {lab && (
           <div className="lab-tools">
-            <h3>Lab tools</h3>
+            <div className="buddy-row">
+              <h3>Lab tools</h3>
+              <PageCat
+                page={page}
+                start={5 + ((Number(e.data.day || 1) - 1) % 2)}
+                count={1}
+              />
+            </div>
             <ActivityCoach
               key={e.id + done}
               request={request}
@@ -1320,7 +1328,7 @@ export function LMS({
           )}
         </div>
       )}
-      {filtered.slice(offset, offset + 8).map((e) => {
+      {filtered.slice(offset, offset + 8).map((e, index) => {
         const d = e.data;
         const active = mine.find((a) => a.exam.id === e.id && !a.finished);
         const fav = favorites(e);
@@ -1428,6 +1436,9 @@ export function LMS({
                           Open link ↗
                         </a>
                       )}
+                      {!exam && !isLab && index % 3 === 0 && (
+                        <PageCat page={page} start={5 + index / 3} count={1} />
+                      )}
                       {kind === 'resources' && (
                         <button
                           className="secondary"
@@ -1481,11 +1492,18 @@ export function LMS({
                       {exam && (
                         <>
                           <p>{d.instructions}</p>
-                          <strong>
-                            {lines(d.questions).length} questions ·{' '}
-                            {+d.minutes ? d.minutes + ' min' : 'Untimed'} · Pass
-                            at {d.pass}%
-                          </strong>
+                          <div className="buddy-row">
+                            <strong>
+                              {lines(d.questions).length} questions ·{' '}
+                              {+d.minutes ? d.minutes + ' min' : 'Untimed'} ·
+                              Pass at {d.pass}%
+                            </strong>
+                            <PageCat
+                              page={page}
+                              start={3 + ((offset + index) % 6)}
+                              count={1}
+                            />
+                          </div>
                           <button
                             className="primary"
                             disabled={busy}

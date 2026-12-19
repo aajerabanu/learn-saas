@@ -253,3 +253,33 @@ button.little-cat {
     font-size: 16px;
   }
 }
+
+.buddy-row, .cat-break, .nav-kittens {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;
+}
+.buddy-row > :first-child {min-width:0;overflow-wrap:anywhere}
+.nav-kittens {justify-content:center;padding:14px 0}
+.nav-kittens .page-buddy {gap:22px}
+.collapsed .nav-kittens {display:none}
+.cat-break {
+  justify-content:center;
+  gap:clamp(14px,4vw,42px);
+  margin:32px auto 0;
+  color:var(--muted);
+}
+.cat-break > button {
+  border:1px solid var(--border);
+  background:var(--paper);
+  color:var(--accent);
+  border-radius:24px;
+  padding:10px 16px;
+  font-weight:800;
+  cursor:pointer;
+}
+.cat-break > button:hover {background:var(--soft)}
+@media print {
+  .page-buddy,.cat-break,.nav-kittens {display:none!important}
+}

@@ -446,7 +446,10 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
             ))}
           </div>
           <section className="card stack">
-            <h2>Plan your certification</h2>
+            <div className="buddy-row">
+              <h2>Plan your certification</h2>
+              <PageCat page="certifications" start={5} count={1} />
+            </div>
             <p>
               Valid for three years. Local taxes and exchange rates can affect
               the fee. CloudPath practice percentages use a different scale from
@@ -683,6 +686,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                     )}
                   </>
                 )}
+                <PageCat page="roadmap" start={5} count={1} />
               </div>
             </div>
             <div className="plan-stats">
@@ -1177,8 +1181,11 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
           </nav>
           <div className="lesson-columns">
             <article className="card reading-panel">
-              <div className="reading-kicker">
-                0{active + 1} / 04 · {labels[active]}
+              <div className="buddy-row">
+                <div className="reading-kicker">
+                  0{active + 1} / 04 · {labels[active]}
+                </div>
+                <PageCat page={'lesson' + n} start={3 + active} count={1} />
               </div>
               {active !== 3 && (
                 <LessonTraining day={n} tracking={trainingTracker} />
