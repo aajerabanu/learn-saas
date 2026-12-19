@@ -7,7 +7,8 @@ import {
 } from './foundation-practice';
 import { ActivityCoach } from './activity-coach';
 import { assignments } from './assignments';
-import { useState } from 'react';
+import './study-plan.css';
+import { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link, { navigateView } from './workspace-link';
 import { LessonReader } from './lesson-reader';
@@ -21,6 +22,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
+  X,
   Layers,
   NotebookPen,
 } from 'lucide-react';
@@ -112,7 +114,9 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
   const enrolled = !!profile.starts[path];
   const selected = profile.path === path;
   const current = next?.data.day || '60';
-  const dates = propose(minutes, fast);
+  const schedule = useRef<HTMLDialogElement>(null);
+  const [batch, setBatch] = useState<number | null>(null);
+  const dates = propose(minutes >= 5 && minutes <= 480 ? minutes : 120, fast);
   const late = next && plan.dates[current] < day();
   const update = async (
     patch: Partial<StudyPlan>,
@@ -168,7 +172,8 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
         },
       )
     )
-      navigateView('/' + base + '/plan') || location.assign('/' + base + '/plan');
+      navigateView('/' + base + '/plan') ||
+        location.assign('/' + base + '/plan');
   };
   const overview = (
     <Link className="primary" href={'/' + base}>
@@ -207,11 +212,13 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
           Exam · {target}
         </Link>
       )}
-      {(late || plan.paused || urgent) && (
-        <Link className="secondary" href={'/' + base + '/plan'}>
-          Review schedule
-        </Link>
-      )}
+      {page !== 'roadmap' &&
+        page !== base + '/plan' &&
+        (late || plan.paused || urgent) && (
+          <Link className="secondary" href={'/' + base + '/plan'}>
+            Review schedule
+          </Link>
+        )}
     </div>
   );
   const sessions = profile.sessions.filter((s) => s.path === path);
@@ -519,73 +526,207 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
         </>
       );
     if (page === base + '/plan' || page === 'roadmap') {
+      const format = (date?: string) =>
+        date
+          ? new Date(date + 'T12:00:00').toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+            })
+          : 'Unscheduled';
+      const remaining = Object.keys(dates);
+      const finish = remaining
+        .map((n) => plan.dates[n])
+        .filter(Boolean)
+        .sort()
+        .at(-1);
+      const changed = remaining.filter((n) => dates[n] !== plan.dates[n]);
+      const visible = lessons.filter(
+        ({ data: d }) =>
+          (!module || d.module === module) &&
+          d.title.toLowerCase().includes(filter.trim().toLowerCase()),
+      );
+      const pages = Math.ceil(visible.length / 10);
+      const index = Math.min(
+        batch ??
+          Math.max(
+            0,
+            Math.floor(visible.findIndex((l) => l.data.day === current) / 10),
+          ),
+        Math.max(0, pages - 1),
+      );
+      const rate = Math.round((100 * complete) / Math.max(1, lessons.length));
+      const valid = minutes >= 5 && minutes <= 480 && Number.isInteger(minutes);
+      const title = (s: string) => s.replace(/^Day \d+\s*·\s*/i, '');
       return (
-        <>
-          <section className="card stack">
-            <h2>CloudPath study plan · {complete}/60</h2>
-            <Meter name="Coverage" value={coverage} />
-            {!selected ? (
-              <button className="primary" disabled={busy} onClick={enrollment}>
-                Activate CLF-C02
-              </button>
-            ) : (
-              <>
-                <div className="actions">
-                  {!plan.paused && resume}
+        <div className="plan-view">
+          <section className="plan-summary">
+            <div className="plan-next">
+              <span className="plan-tag">
+                <BookOpen size={16} /> CLF-C02 ·{' '}
+                {plan.paused
+                  ? 'Paused'
+                  : next
+                    ? 'Day ' + current + ' of ' + lessons.length
+                    : 'Plan complete'}
+              </span>
+              <h2>
+                {next
+                  ? title(
+                      lessons.find((l) => l.data.day === current)?.data.title ||
+                        next.data.title,
+                    )
+                  : 'All lessons complete'}
+              </h2>
+              <div className="actions">
+                {!selected ? (
                   <button
-                    className="secondary"
-                    onClick={() => update({ paused: !plan.paused })}
+                    className="primary"
+                    disabled={busy}
+                    onClick={enrollment}
                   >
-                    {plan.paused ? 'Resume learning' : 'Pause plan'}
+                    Activate CLF-C02
                   </button>
-                </div>
-                {(late || urgent || !plan.dates[current]) && (
-                  <p>
-                    {late ? 'A study date has passed. ' : ''}
-                    {urgent
-                      ? 'Exam approaching. Prioritize high-weight gaps. '
-                      : ''}
-                    Preview the updated dates before applying.
-                  </p>
+                ) : (
+                  <>
+                    {!plan.paused && resume}
+                    {next && (
+                      <button
+                        className={plan.paused ? 'primary' : 'secondary'}
+                        disabled={busy}
+                        onClick={() => update({ paused: !plan.paused })}
+                      >
+                        {plan.paused ? 'Resume learning' : 'Pause plan'}
+                      </button>
+                    )}
+                  </>
                 )}
-                <details open={!!late || !!urgent || undefined}>
-                  <summary>
-                    Adjust schedule · {profile.minutes} minutes per day
-                  </summary>
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      void update(
-                        {
-                          dates,
-                          paused: false,
-                          history: [
-                            day() +
-                              ' · ' +
-                              minutes +
-                              ' min/day · ' +
-                              (fast ? 'accelerated' : 'standard'),
-                            ...plan.history,
-                          ],
-                        },
-                        { minutes },
-                      );
-                    }}
-                  >
+              </div>
+            </div>
+            <div className="plan-stats">
+              <div className="plan-progress">
+                <strong
+                  style={{
+                    background:
+                      'conic-gradient(var(--accent) ' +
+                      rate +
+                      '%, var(--soft) 0)',
+                  }}
+                >
+                  <span>{rate}%</span>
+                </strong>
+                <div>
+                  <b>
+                    {complete} of {lessons.length} lessons
+                  </b>
+                  <small>{coverage}% syllabus coverage</small>
+                </div>
+              </div>
+              <div className="plan-stat">
+                <Clock3 size={16} />
+                Daily goal <b>{profile.minutes} min</b>
+              </div>
+              <div className="plan-stat">
+                <CalendarDays size={16} />
+                Last lesson <b>{next ? format(finish) : 'Complete'}</b>
+              </div>
+              {selected && (
+                <button
+                  className="secondary"
+                  onClick={() => {
+                    setMinutes(profile.minutes);
+                    accelerate(
+                      plan.history[0]?.endsWith('accelerated') || false,
+                    );
+                    schedule.current?.showModal();
+                  }}
+                >
+                  {next ? 'Adjust schedule' : 'Schedule history'}
+                </button>
+              )}
+            </div>
+          </section>
+          {(late || urgent) && next && (
+            <p className="notice">
+              {late
+                ? 'Your next lesson is overdue. Adjust the schedule to start again today. '
+                : ''}
+              {urgent
+                ? 'Your exam is close. The preview prioritizes weaker domains.'
+                : ''}
+            </p>
+          )}
+          {reminders}
+          <dialog
+            ref={schedule}
+            className="plan-dialog"
+            aria-labelledby="schedule-heading"
+          >
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (!valid || busy) return;
+                if (
+                  await update(
+                    {
+                      dates: { ...plan.dates, ...dates },
+                      paused: false,
+                      history: [
+                        day() +
+                          ' · ' +
+                          minutes +
+                          ' min/day · ' +
+                          (fast ? 'accelerated' : 'standard'),
+                        ...plan.history,
+                      ],
+                    },
+                    { minutes },
+                    'Schedule updated',
+                  )
+                )
+                  schedule.current?.close();
+              }}
+            >
+              <header>
+                <h2 id="schedule-heading">
+                  {next ? 'Adjust schedule' : 'Schedule history'}
+                </h2>
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label="Close schedule"
+                  onClick={() => schedule.current?.close()}
+                >
+                  <X size={20} />
+                </button>
+              </header>
+              <div className="plan-body">
+                {next && (
+                  <>
                     <label>
-                      Available minutes
+                      Minutes per day
                       <input
                         type="number"
+                        required
                         min={5}
                         max={480}
                         value={minutes || ''}
-                        onChange={(e) =>
-                          setMinutes(
-                            Math.min(480, Math.max(1, +e.target.value)),
-                          )
-                        }
+                        onChange={(e) => setMinutes(Number(e.target.value))}
                       />
                     </label>
+                    <div className="plan-presets">
+                      {[30, 60, 90, 120].map((n) => (
+                        <button
+                          type="button"
+                          key={n}
+                          className={minutes === n ? 'primary' : 'secondary'}
+                          aria-pressed={minutes === n}
+                          onClick={() => setMinutes(n)}
+                        >
+                          {n} min
+                        </button>
+                      ))}
+                    </div>
                     {Number(checks[0]?.score) >= 90 && (
                       <label className="checkbox">
                         <input
@@ -596,74 +737,162 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                         Accelerate to 90 minutes per lesson
                       </label>
                     )}
-                    <p>
-                      Preview · {Object.keys(dates).length} remaining lessons
-                    </p>
-                    <div className="preview-days">
-                      {Object.entries(dates).map(([n, d]) => (
-                        <p key={n}>
-                          Day {n} · {plan.dates[n] || 'Unscheduled'} → {d}
-                        </p>
-                      ))}
-                    </div>
-                    <button className="primary" disabled={busy}>
-                      Apply schedule
-                    </button>
-                    {plan.history.map((v, i) => (
-                      <small key={i}>{v}</small>
+                    {valid ? (
+                      <div className="plan-preview" aria-live="polite">
+                        <small>
+                          {remaining.length} lessons left · Starting today
+                        </small>
+                        <b>
+                          Last lesson ·{' '}
+                          {format(Object.values(dates).sort().at(-1))}
+                        </b>
+                        <span>
+                          {changed.length
+                            ? changed.length + ' lesson dates will change'
+                            : 'No lesson dates will change'}
+                        </span>
+                      </div>
+                    ) : (
+                      <p>Enter 5 to 480 whole minutes.</p>
+                    )}
+                    {valid && changed.length > 0 && (
+                      <details>
+                        <summary>Compare changed dates</summary>
+                        {changed.map((n) => (
+                          <div className="plan-compare" key={n}>
+                            <b>Day {n}</b>
+                            <span>{format(plan.dates[n])}</span>
+                            <ArrowRight size={14} />
+                            <span>{format(dates[n])}</span>
+                          </div>
+                        ))}
+                      </details>
+                    )}
+                  </>
+                )}
+                {!!plan.history.length && (
+                  <details open={!next}>
+                    <summary>Previous schedules</summary>
+                    {plan.history.map((s, i) => (
+                      <p key={i}>{s}</p>
                     ))}
-                  </form>
-                </details>
-              </>
-            )}
-            {reminders}
-            {plan.paused && (
-              <p>Paused. Resume and apply the new dates when you return.</p>
-            )}
-          </section>
-          <div className="actions">
-            <input
-              type="search"
-              aria-label="Find a topic"
-              placeholder="Find a topic"
-              value={filter}
-              onChange={(e) => search(e.target.value)}
-            />
-            <select
-              aria-label="Module"
-              value={module}
-              onChange={(e) => choose(e.target.value)}
-            >
-              <option value="">All modules</option>
-              {info
-                .live('modules')
-                .filter((e) => e.data.path === path)
-                .map((e) => (
-                  <option key={e.id} value={e.id}>
-                    {e.data.title}
-                  </option>
+                  </details>
+                )}
+              </div>
+              {next && (
+                <footer>
+                  <button
+                    className="secondary"
+                    type="button"
+                    onClick={() => schedule.current?.close()}
+                  >
+                    Cancel
+                  </button>
+                  <button className="primary" disabled={busy || !valid}>
+                    {busy
+                      ? 'Saving…'
+                      : plan.paused
+                        ? 'Apply and resume'
+                        : 'Apply schedule'}
+                  </button>
+                </footer>
+              )}
+            </form>
+          </dialog>
+          <section className="plan-list">
+            <header>
+              <h2>
+                Lessons <small>{visible.length}</small>
+              </h2>
+              <input
+                type="search"
+                aria-label="Find a topic"
+                placeholder="Find a topic"
+                value={filter}
+                onChange={(e) => {
+                  search(e.target.value);
+                  setBatch(0);
+                }}
+              />
+              <select
+                aria-label="Module"
+                value={module}
+                onChange={(e) => {
+                  choose(e.target.value);
+                  setBatch(0);
+                }}
+              >
+                <option value="">All modules</option>
+                {info
+                  .live('modules')
+                  .filter((e) => e.data.path === path)
+                  .map((e) => (
+                    <option key={e.id} value={e.id}>
+                      {e.data.title}
+                    </option>
+                  ))}
+              </select>
+            </header>
+            {pages > 1 && (
+              <div className="plan-ranges">
+                {Array.from({ length: pages }, (_, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    aria-pressed={i === index}
+                    onClick={() => setBatch(i)}
+                  >
+                    {filter || module ? '' : 'Days '}
+                    {i * 10 + 1}–{Math.min(visible.length, i * 10 + 10)}
+                  </button>
                 ))}
-            </select>
-          </div>
-          <section className="card">
-            {lessons
-              .filter(
-                (l) =>
-                  (!module || l.data.module === module) &&
-                  l.data.title.toLowerCase().includes(filter.toLowerCase()),
-              )
+              </div>
+            )}
+            {!visible.length && (
+              <p>
+                No matching lessons.{' '}
+                <button
+                  className="secondary"
+                  onClick={() => {
+                    choose('');
+                    search('');
+                    setBatch(null);
+                  }}
+                >
+                  Clear filters
+                </button>
+              </p>
+            )}
+            {visible
+              .slice(index * 10, index * 10 + 10)
               .map(({ data: d, id }) => (
-                <Link href={lessonPath(d.day)} className="list-item" key={id}>
-                  <span className="mini-icon purple">
-                    {done(d.day) ? <Check /> : d.day}
+                <Link
+                  className="plan-row"
+                  key={id}
+                  href={lessonPath(d.day)}
+                  aria-current={next && d.day === current ? 'step' : undefined}
+                >
+                  <span className="plan-number">
+                    {done(d.day) ? (
+                      <Check size={17} aria-label="Completed" />
+                    ) : (
+                      d.day.padStart(2, '0')
+                    )}
                   </span>
-                  <b className="grow">{d.title.split(' · ').pop()}</b>
-                  <small>{plan.dates[d.day]}</small>
-                  <ArrowRight size={16} />
+                  <b>{title(d.title)}</b>
+                  <small>
+                    {done(d.day)
+                      ? 'Completed'
+                      : d.day === current
+                        ? 'Up next · '
+                        : ''}
+                    {!done(d.day) && format(plan.dates[d.day])}
+                  </small>
+                  <ChevronRight size={17} />
                 </Link>
               ))}
           </section>
-        </>
+        </div>
       );
     }
     if (page.startsWith('learning/') || page === 'daily') {
