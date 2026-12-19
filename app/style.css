@@ -1976,39 +1976,9 @@ a.card:hover {
   width: 100%;
   justify-content: space-between;
 }
-.lab-entry summary {
-  list-style: none;
-  gap: 12px;
-}
-.lab-entry summary::-webkit-details-marker {
-  display: none;
-}
-.lab-entry summary::after {
-  content: '+';
-  font-size: 21px;
-  color: var(--accent);
-}
-.lab-entry[open] summary::after {
-  content: '−';
-}
-.lab-entry[open] summary {
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 16px;
-}
-.lab-entry summary strong,
-.practice-scope {
-  color: var(--accent);
-  font-size: 13px;
-}
+.practice-scope {color:var(--accent);font-size:13px}
 .practice-scope {
   margin-right: auto;
-}
-.lab-entry h2 {
-  font-size: 17px;
-}
-.lab-entry summary small {
-  color: var(--muted);
 }
 .guide .recommended-step .actions:empty {
   display: none;
@@ -2025,12 +1995,6 @@ a.card:hover {
   box-shadow: 0 12px 38px #20173317;
 }
 @media (max-width: 600px) {
-  .lab-entry h2 {
-    flex-basis: 100%;
-  }
-  .lab-entry summary::after {
-    margin-left: auto;
-  }
   .guide .recommended-step {
     padding: 14px;
   }
@@ -2141,4 +2105,47 @@ a.card:hover {
   .notebook-tools {padding:14px;gap:10px}
   .notebook-tools input {order:2;flex:1 0 100%}
   .notebook-tools select {order:3;width:100%}
+}
+
+/* Lab browser */
+.card.lab-entry {padding:0;container-type:inline-size}
+.lab-heading {display:flex;align-items:center;gap:16px;padding:16px 20px;cursor:pointer;list-style:none;border-radius:inherit}
+.lab-heading::-webkit-details-marker {display:none}
+.lab-heading:hover {background:var(--canvas)}
+.lab-entry[open] > .lab-heading {border-bottom:1px solid var(--border);border-radius:16px 16px 0 0}
+.lab-entry[open] > .lab-heading svg {transform:rotate(180deg)}
+.lab-day {display:grid;text-align:center;line-height:1.2;background:var(--soft);color:var(--accent);padding:6px;min-width:48px;border-radius:13px;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.lab-day b {font-size:19px}
+.lab-name {display:grid;gap:3px;flex:1;font-size:17px;overflow-wrap:anywhere}
+.lab-name small {font-size:13px;color:var(--muted)}
+.lab-count {display:grid;gap:6px;font-size:13px;color:var(--accent);font-weight:800}
+.lab-count progress {width:116px;height:7px;appearance:none;border:none;background:var(--soft);border-radius:9px;overflow:hidden;accent-color:var(--accent)}
+.lab-count progress::-webkit-progress-bar {background:var(--soft)}
+.lab-count progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
+.lab-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,30%);padding:22px;gap:26px;align-items:start}
+.lab-main,.lab-tools {display:grid;gap:16px;min-width:0;overflow-wrap:anywhere}
+.lab-layout :is(h3,p) {margin:0}
+.lab-layout h3 {font-size:16px}
+.lab-prep {color:var(--muted);line-height:1.65}
+.lab-prep b {color:var(--text);margin-right:6px}
+.lab-main label.checkbox {display:flex;align-items:flex-start;gap:12px;margin:8px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:12px;cursor:pointer;font-size:14px;line-height:1.55;font-weight:600}
+.lab-main label.checkbox input {margin:3px 0;accent-color:var(--accent);width:18px;height:18px}
+.lab-main label.checkbox b {display:block;color:var(--accent);font-size:12px;margin-bottom:2px}
+.lab-main label.checkbox:has(:checked) {background:var(--soft)}
+.lab-tools {padding:16px;background:var(--canvas);border-radius:16px;gap:12px}
+.lab-tools .secondary {background:var(--paper);justify-content:center}
+.lab-tools .evidence-row {background:var(--paper);font-size:12px}
+.lab-tools .exam-origin {border-top:1px solid var(--border);padding-top:12px;gap:8px}
+.lab-layout .aws-case {display:grid;gap:10px;line-height:1.6}
+.lab-main details summary {cursor:pointer;color:var(--accent);font-weight:800}
+.lab-main details[open] p {margin-top:10px}
+@container (max-width:780px) {
+  .lab-layout {grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}
+}
+@container (max-width:500px) {
+  .lab-heading {display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;padding:12px}
+  .lab-name {font-size:15px}
+  .lab-count {grid-row:2;grid-column:1/-1;display:flex;align-items:center;gap:12px}
+  .lab-count progress {flex:1;width:auto;min-width:0}
+  .lab-tools {padding:12px}
 }

@@ -1,5 +1,12 @@
 import { ExamSource, LabExtension, practiceDay } from './foundation-practice';
-import { Upload, PenTool, NotebookPen, Bookmark } from 'lucide-react';
+import {
+  ChevronDown,
+  ExternalLink,
+  Upload,
+  PenTool,
+  NotebookPen,
+  Bookmark,
+} from 'lucide-react';
 import { ActivityCoach } from './activity-coach';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { insights, lessonPath } from './insights';
@@ -771,53 +778,90 @@ export function LMS({
       saveItem(lab ? 'progress' : 'work', { ...data, ...patch }, progress?.id);
     const done = tasks.filter((t) => data['task:' + t] === 'Done').length;
     return (
-      <div className="stack">
-        <strong>
-          {tasks.length && done === tasks.length
-            ? 'Completed'
-            : progress
-              ? 'In progress'
-              : 'Ready'}{' '}
-          · {done}/{tasks.length}
-        </strong>
-        {practice && <ExamSource day={e.data.day} />}
-        {(lab ? ['Steps'] : ['To do', 'In progress', 'Done']).map((state) => (
-          <div key={state}>
-            <h3>{state}</h3>
-            {tasks.map((t, i) => {
-              const key = 'task:' + t;
-              return lab ? (
-                <label className="checkbox" key={i}>
-                  <input
-                    type="checkbox"
-                    disabled={busy}
-                    checked={data[key] === 'Done'}
-                    onChange={(ev) =>
-                      update({ [key]: ev.target.checked ? 'Done' : '' })
-                    }
-                  />
-                  {t}
-                </label>
-              ) : (data[key] || 'To do') === state ? (
-                <label key={i}>
-                  {t}
-                  <select
-                    value={state}
-                    disabled={busy}
-                    onChange={(ev) => update({ [key]: ev.target.value })}
-                  >
-                    {['To do', 'In progress', 'Done'].map((v) => (
-                      <option key={v}>{v}</option>
-                    ))}
-                  </select>
-                </label>
-              ) : null;
-            })}
-          </div>
-        ))}
-        {practice && <LabExtension day={e.data.day} />}
+      <div className={lab ? 'lab-layout' : 'stack'}>
+        <div className={lab ? 'lab-main' : 'stack'}>
+          {lab ? (
+            <>
+              {e.data.prerequisites && (
+                <p className="lab-prep">
+                  <b>Before you start</b> {e.data.prerequisites}
+                </p>
+              )}
+            </>
+          ) : (
+            <strong>
+              {tasks.length && done === tasks.length
+                ? 'Completed'
+                : progress
+                  ? 'In progress'
+                  : 'Ready'}{' '}
+              · {done}/{tasks.length}
+            </strong>
+          )}
+          {(lab ? ['Lab checklist'] : ['To do', 'In progress', 'Done']).map(
+            (state) => (
+              <div key={state}>
+                <h3>{state}</h3>
+                {tasks.map((t, i) => {
+                  const key = 'task:' + t;
+                  return lab ? (
+                    <label className="checkbox" key={i}>
+                      <input
+                        type="checkbox"
+                        disabled={busy}
+                        checked={data[key] === 'Done'}
+                        onChange={(ev) =>
+                          update({ [key]: ev.target.checked ? 'Done' : '' })
+                        }
+                      />
+                      <span>
+                        <b>Step {i + 1}</b>
+                        {t}
+                      </span>
+                    </label>
+                  ) : (data[key] || 'To do') === state ? (
+                    <label key={i}>
+                      {t}
+                      <select
+                        value={state}
+                        disabled={busy}
+                        onChange={(ev) => update({ [key]: ev.target.value })}
+                      >
+                        {['To do', 'In progress', 'Done'].map((v) => (
+                          <option key={v}>{v}</option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null;
+                })}
+              </div>
+            ),
+          )}
+          {practice && <LabExtension day={e.data.day} />}
+          {lab && (
+            <>
+              {e.data.challenge && (
+                <div className="aws-case">
+                  <strong>CLF-C02 challenge</strong>
+                  <p>{e.data.challenge}</p>
+                  <details>
+                    <summary>Check your reasoning</summary>
+                    <p>{e.data.solution}</p>
+                  </details>
+                </div>
+              )}
+              {e.data.expected && (
+                <details className="lab-result">
+                  <summary>Check your result</summary>
+                  <p>{e.data.expected}</p>
+                </details>
+              )}
+            </>
+          )}
+        </div>
         {lab && (
-          <>
+          <div className="lab-tools">
+            <h3>Lab tools</h3>
             <ActivityCoach
               key={e.id + done}
               request={request}
@@ -837,21 +881,15 @@ export function LMS({
                 e.data.expected
               }
             />
-            {e.data.challenge && (
-              <div className="aws-case">
-                <strong>CLF-C02 challenge</strong>
-                <p>{e.data.challenge}</p>
-                <details>
-                  <summary>Check your reasoning</summary>
-                  <p>{e.data.solution}</p>
-                </details>
-              </div>
-            )}
-            {e.data.expected && (
-              <details className="lab-result">
-                <summary>Check your result</summary>
-                <p>{e.data.expected}</p>
-              </details>
+            {(e.data.url || e.data.github) && (
+              <a
+                className="secondary"
+                href={e.data.url || e.data.github}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Lab reference <ExternalLink size={15} />
+              </a>
             )}
             {e.data.path?.endsWith(':clf:path') && e.data.day && (
               <Link className="secondary" href={lessonPath(e.data.day)}>
@@ -908,7 +946,8 @@ export function LMS({
                   Download evidence
                 </a>
               )}
-          </>
+            {practice && <ExamSource day={e.data.day} />}
+          </div>
         )}
       </div>
     );
@@ -1290,43 +1329,68 @@ export function LMS({
         const Heading = isLab ? 'summary' : 'div';
         const tasks = isLab ? lines(d.steps) : [];
         const progress = isLab ? find('progress', e.id)?.data : undefined;
+        const completed = tasks.filter(
+          (t) => progress?.['task:' + t] === 'Done',
+        ).length;
         return (
           <Container
             className={isLab ? 'card lab-entry' : 'card stack'}
             key={e.id}
             open={isLab && filtered.length === 1 ? true : undefined}
           >
-            <Heading className="actions">
-              <h2>
-                {d.pinned ? '★ ' : ''}
-                {d.title}
-              </h2>
-              <small>
-                {managing
-                  ? e.status
-                  : [
-                      d.mode,
-                      d.difficulty,
-                      d.format,
-                      d.category,
-                      d.folder,
-                      d.tags,
-                      d.date,
-                      d.event,
-                      d.time,
-                      entries.find((r) => r.id === d.lesson)?.data.title,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-              </small>
+            <Heading className={isLab ? 'lab-heading' : 'actions'}>
+              {isLab && d.day && (
+                <span className="lab-day">
+                  Day <b>{d.day}</b>
+                </span>
+              )}
+              {isLab ? (
+                <span className="lab-name">
+                  <b>{d.title.replace(/^Day [0-9]+ · /, '')}</b>
+                  <small>
+                    {[d.mode, d.difficulty].filter(Boolean).join(' · ')}
+                  </small>
+                </span>
+              ) : (
+                <>
+                  <h2>
+                    {d.pinned ? '★ ' : ''}
+                    {d.title}
+                  </h2>
+                  <small>
+                    {managing
+                      ? e.status
+                      : [
+                          d.mode,
+                          d.difficulty,
+                          d.format,
+                          d.category,
+                          d.folder,
+                          d.tags,
+                          d.date,
+                          d.event,
+                          d.time,
+                          entries.find((r) => r.id === d.lesson)?.data.title,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                  </small>
+                </>
+              )}
               {isLab && (
-                <strong>
-                  {
-                    tasks.filter((t) => progress?.['task:' + t] === 'Done')
-                      .length
-                  }
-                  /{tasks.length} steps
-                </strong>
+                <>
+                  <span className="lab-count">
+                    {completed === tasks.length && tasks.length
+                      ? 'Completed'
+                      : completed + ' of ' + tasks.length + ' steps'}
+                    <progress
+                      aria-label="Lab steps completed"
+                      max={tasks.length || 1}
+                      value={completed}
+                    />
+                  </span>
+                  <ChevronDown size={19} />
+                </>
               )}
             </Heading>
             {kind === 'users' ? (
@@ -1348,13 +1412,13 @@ export function LMS({
                 {!managing && (
                   <>
                     <div className="stack">
-                      {d.prerequisites && (
+                      {!isLab && d.prerequisites && (
                         <p>Prerequisites · {d.prerequisites}</p>
                       )}
                       {(d.body || d.documentation) && (
                         <Markdown>{d.body || d.documentation}</Markdown>
                       )}
-                      {(d.url || d.github) && (
+                      {!isLab && (d.url || d.github) && (
                         <a
                           className="secondary"
                           href={d.url || d.github}
