@@ -58,7 +58,7 @@ console.log(
   'Checked 60 study days, all assessment references and five mock exam blueprints.',
 );
 
-for (let day = 1; day <= 10; day++) {
+for (let day = 1; day <= 20; day++) {
   enrich(rows, 'audit', 'audit:clf:check' + day);
   const get = (key) => byId.get('audit:clf:' + key + day).data;
   const lesson = get('lesson'),
@@ -68,6 +68,10 @@ for (let day = 1; day <= 10; day++) {
       lesson.starterTask &&
       lesson.rubric,
   );
+  if (day >= 11) {
+    assert.match(lesson.body, /Solutions Architect perspective/);
+    assert.match(lesson.body, /Developer perspective/);
+  }
   assert.ok(lab.challenge && lab.solution);
   const items = lines(get('check').questions).map((id) => byId.get(id).data);
   assert.equal(items.length, 10);
@@ -78,4 +82,4 @@ for (let day = 1; day <= 10; day++) {
     assert.ok(lines(q.options).includes(q.answer) && q.explanation);
   }
 }
-console.log('Checked ten CLF-C02 starter units and 50 AWS scenarios.');
+console.log('Checked 20 CLF-C02 starter units and 100 AWS scenarios.');

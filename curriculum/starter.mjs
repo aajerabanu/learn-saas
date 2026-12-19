@@ -1,3 +1,4 @@
+import { secondTen } from './days-11-20.mjs';
 // Original CLF-C02 practice. Each row pairs a requirement with its deciding clue.
 export const starter = [
   {
@@ -399,6 +400,7 @@ export const starter = [
       ],
     ],
   },
+  ...secondTen,
 ];
 
 export function enrich(rows, owner, examId) {
@@ -417,6 +419,12 @@ export function enrich(rows, owner, examId) {
         unit.focus +
         '\n' +
         unit.theory +
+        (unit.architect
+          ? '\n\n## Solutions Architect perspective\n' +
+            unit.architect +
+            '\n\n## Developer perspective\n' +
+            unit.developer
+          : '') +
         '\n\n## Service selection\n' +
         unit.facts
           .map(([name, , reason]) => '**' + name + '** — ' + reason)
@@ -463,6 +471,16 @@ export function enrich(rows, owner, examId) {
         '4.2 4.2 4.2 4.1 4.1',
         '3.4 3.4 3.4 3.4 3.3',
         '3.3 3.3 3.2 3.2 3.6',
+        '3.2 3.2 3.2 3.2 3.2',
+        '1.2 1.2 1.2 1.2 1.2',
+        '1.3 1.3 1.3 1.3 1.3',
+        '1.4 1.4 1.4 1.4 1.4',
+        '2.1 2.1 2.1 2.1 2.1',
+        '2.3 2.3 2.3 2.3 2.3',
+        '2.3 2.3 2.3 2.3 2.3',
+        '2.3 2.3 2.3 2.3 2.3',
+        '2.2 2.2 2.2 2.2 2.2',
+        '2.4 2.4 2.4 2.4 2.4',
       ][n - 1].split(' ')[i];
       Object.assign(data, {
         objective,
