@@ -1127,6 +1127,16 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                             <li key={i}>{step}</li>
                           ))}
                       </ol>
+                      {lab.challenge && (
+                        <div className="aws-case">
+                          <strong>CLF-C02 challenge</strong>
+                          <p>{lab.challenge}</p>
+                          <details>
+                            <summary>Check your reasoning</summary>
+                            <p>{lab.solution}</p>
+                          </details>
+                        </div>
+                      )}
                       <LabExtension day={n} />
                       <div className="actions">
                         <Link
@@ -1149,8 +1159,20 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                 <>
                   <h2>Write your response</h2>
                   <ExamSource day={n} />
-                  <p>{assignments[n]}</p>
-                  {extra && (
+                  <p>{d.starterTask || assignments[n]}</p>
+                  {d.rubric && (
+                    <div className="aws-case">
+                      <strong>Before you submit</strong>
+                      <p>{d.rubric}</p>
+                    </div>
+                  )}
+                  {d.starterTask && (
+                    <details>
+                      <summary>Original foundation exercise</summary>
+                      <p>{assignments[n]}</p>
+                    </details>
+                  )}
+                  {extra && !d.starterTask && (
                     <div className="aws-case">
                       <strong>{extra.topic}</strong>
                       <p>{extra.task}</p>
@@ -1202,6 +1224,11 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
               {active === 3 && (
                 <>
                   <section className="test-launch">
+                    {d.examFocus && (
+                      <small>
+                        CLF-C02 practice · {d.examFocus} · Original questions
+                      </small>
+                    )}
                     <h2>
                       {simulation ? review[n] : 'Day ' + n + ' knowledge check'}
                     </h2>
@@ -1394,7 +1421,10 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                     activity="Assignment"
                     day={n}
                     request={request}
-                    context={[assignments[n], extra?.task].join(' ')}
+                    context={[
+                      d.starterTask || assignments[n],
+                      extra?.task,
+                    ].join(' ')}
                     draft={response}
                     tip="Identify the decision, give a reason and describe how you would check it."
                   />

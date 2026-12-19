@@ -821,6 +821,16 @@ export function LMS({
                 e.data.expected
               }
             />
+            {e.data.challenge && (
+              <div className="aws-case">
+                <strong>CLF-C02 challenge</strong>
+                <p>{e.data.challenge}</p>
+                <details>
+                  <summary>Check your reasoning</summary>
+                  <p>{e.data.solution}</p>
+                </details>
+              </div>
+            )}
             {e.data.expected && (
               <details className="lab-result">
                 <summary>Check your result</summary>

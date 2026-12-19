@@ -1,3 +1,4 @@
+import { enrich } from './starter.mjs';
 import { readFileSync } from 'node:fs';
 const read = (name) => readFileSync('curriculum/' + name, 'utf8');
 const labs = JSON.parse(read('labs.json'));
@@ -321,5 +322,5 @@ export function seed(owner) {
       true,
     );
   }
-  return rows;
+  return enrich(rows, owner);
 }

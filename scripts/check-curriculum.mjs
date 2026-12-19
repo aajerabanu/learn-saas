@@ -1,3 +1,4 @@
+import { enrich } from '../curriculum/starter.mjs';
 import assert from 'node:assert/strict';
 import { seed } from '../curriculum/seed.mjs';
 
@@ -56,3 +57,25 @@ for (const { id, data, kind } of [
 console.log(
   'Checked 60 study days, all assessment references and five mock exam blueprints.',
 );
+
+for (let day = 1; day <= 10; day++) {
+  enrich(rows, 'audit', 'audit:clf:check' + day);
+  const get = (key) => byId.get('audit:clf:' + key + day).data;
+  const lesson = get('lesson'),
+    lab = get('lab');
+  assert.ok(
+    lesson.body.includes(lesson.examFocus) &&
+      lesson.starterTask &&
+      lesson.rubric,
+  );
+  assert.ok(lab.challenge && lab.solution);
+  const items = lines(get('check').questions).map((id) => byId.get(id).data);
+  assert.equal(items.length, 10);
+  assert.equal(new Set(items.map((q) => q.title)).size, 10);
+  for (const q of items.slice(0, 5)) {
+    assert.equal(q.type, 'Scenario');
+    assert.equal(new Set(lines(q.options)).size, 4);
+    assert.ok(lines(q.options).includes(q.answer) && q.explanation);
+  }
+}
+console.log('Checked ten CLF-C02 starter units and 50 AWS scenarios.');

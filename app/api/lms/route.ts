@@ -1,3 +1,4 @@
+import { enrich } from '../../../curriculum/starter.mjs';
 import { autoId, mergeTime } from '../../study-time';
 import { demoName } from '../../model';
 import { signedIn, loginEnabled, production } from '../../session';
@@ -179,6 +180,8 @@ export async function POST(req: NextRequest) {
         op === 'start' ||
           (admin && (body.bank || op === 'save' || op === 'import')),
       );
+      // Existing installations keep their original seed. Apply the same additions on read.
+      enrich(rows, shared, op === 'start' ? id : undefined);
       const entries = rows.filter(
         (r) => content.includes(r.kind) || personal.includes(r.kind),
       );
