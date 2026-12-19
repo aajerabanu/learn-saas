@@ -1,34 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
-import { signature } from '../../session';
+import { signature, production, ownerId, loginEnabled } from '../../session';
 export async function POST(req: NextRequest) {
   if (
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    process.env.DATABASE_URL ||
-    process.env.VERCEL ||
-    !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.get('host') || '') ||
+    !loginEnabled(req.headers.get('host')) ||
     !req.headers.get('content-type')?.startsWith('application/json')
   )
     return new Response(null, { status: 403 });
   const { username, password } = await req.json();
-  if (!process.env.DEMO_SECRET || !process.env.DEMO_LOGIN_HASH)
+  const hash = production ? process.env.CLOUDPATH_LOGIN_HASH : process.env.DEMO_LOGIN_HASH;
+  if (!hash || (!production && !process.env.DEMO_SECRET))
     return new Response(null, { status: 503 });
   if (
+    typeof username !== 'string' || typeof password !== 'string' ||
     createHash('sha256')
       .update(username + ':' + password)
-      .digest('hex') !== process.env.DEMO_LOGIN_HASH
+      .digest('hex') !== hash
   )
     return new Response(null, { status: 401 });
-  const id = req.cookies.get('cp_demo')?.value || crypto.randomUUID();
+  const id = production ? ownerId : req.cookies.get('cp_demo')?.value || crypto.randomUUID();
   const expires = String(Date.now() + 86400000);
   const response = NextResponse.json({ ok: true });
   response.cookies.set('cp_demo', id, {
     httpOnly: true,
+    secure: production,
     sameSite: 'strict',
     maxAge: 31536000,
   });
   response.cookies.set('cp_login', expires + '.' + signature(id, expires), {
     httpOnly: true,
+    secure: production,
     sameSite: 'strict',
     maxAge: 86400,
   });

@@ -1,6 +1,6 @@
 import { autoId, mergeTime } from '../../study-time';
 import { demoName } from '../../model';
-import { signedIn } from '../../session';
+import { signedIn, loginEnabled, production } from '../../session';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { withStorage } from './storage';
@@ -90,13 +90,7 @@ export async function POST(req: NextRequest) {
         .map((s) => s.trim())
         .includes(user);
     } else {
-      check(
-        !process.env.DATABASE_URL &&
-          /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(
-            req.headers.get('host') || '',
-          ) &&
-          !process.env.VERCEL,
-      );
+      check(loginEnabled(req.headers.get('host')));
       user = req.cookies.get('cp_demo')?.value || '';
       check(
         signedIn(user, req.cookies.get('cp_login')?.value),
@@ -523,7 +517,7 @@ export async function POST(req: NextRequest) {
       });
     }
     const res = NextResponse.json(result);
-    if (!url)
+    if (!url && !production)
       res.cookies.set('cp_demo', user, {
         httpOnly: true,
         sameSite: 'strict',

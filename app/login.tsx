@@ -120,7 +120,7 @@ export default function Login({
       report(
         response.status === 401
           ? 'Incorrect username or password. Try again.'
-          : 'Login is unavailable. Check the local demo configuration.',
+          : 'Sign-in is unavailable. Ask the site owner to check the server configuration.',
       );
     } catch {
       report('Could not connect. Please try again.');
