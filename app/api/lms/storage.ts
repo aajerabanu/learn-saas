@@ -52,6 +52,16 @@ async function connect() {
   }
 }
 
+export async function learnerCredential(id: string, username: string) {
+  const client = await (cache.cloudMongo ??= connect());
+  return client
+    .db(process.env.MONGODB_DB || 'cloudpath')
+    .collection<{ _id: string; username: string; salt: string; hash: string }>(
+      'learnerCredentials',
+    )
+    .findOne({ _id: id, username });
+}
+
 export async function withStorage(
   user: string,
   shared: string,

@@ -1,7 +1,7 @@
 import { enrich } from '../../../curriculum/starter.mjs';
 import { autoId, mergeTime } from '../../study-time';
 import { demoName } from '../../model';
-import { signedIn, loginEnabled, production } from '../../session';
+import { learnerId, signedIn, loginEnabled, production } from '../../session';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { withStorage } from './storage';
@@ -98,8 +98,8 @@ export async function POST(req: NextRequest) {
         'Sign in again to continue.',
       );
       check(/^[a-f0-9-]{36}$/.test(user));
-      root = true;
-      name = demoName();
+      root = user !== learnerId;
+      name = root ? demoName() : 'kerthik';
     }
     const body = await req.json();
     const { op, id, kind, data, status } = body;
@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
       check(root || role !== 'disabled');
       if (op === 'board') {
         if (!storage.board) return { unavailable: true };
-        return storage.board(url ? user : 'local:' + demoName(), body);
+        return storage.board(url ? user : 'local:' + name, body);
       }
       if (op === 'studyTime') {
         check(storage.profile);
@@ -162,7 +162,7 @@ export async function POST(req: NextRequest) {
             'Invalid learning profile.',
           );
         if (!url && body.profile)
-          body.profile.name = demoName(body.profile.name);
+          body.profile.name = root ? demoName(body.profile.name) : name;
         const loaded = await storage.profile(
           body.profile,
           op === 'saveProfile' ? body.revision : undefined,
@@ -172,7 +172,7 @@ export async function POST(req: NextRequest) {
           'Your profile changed in another tab. Reload before saving.',
         );
         if (!url && loaded.profile)
-          loaded.profile.name = demoName(loaded.profile.name);
+          loaded.profile.name = root ? demoName(loaded.profile.name) : name;
         return { profile: loaded.profile, revision: loaded.revision };
       }
       const write = storage.write;

@@ -193,7 +193,14 @@ export default function Workspace({
       void result
         .then((value) => {
           if (active) {
-            setProfile({ ...blank, ...value, name: demoName(value?.name) });
+            setProfile({
+              ...blank,
+              ...value,
+              name:
+                mongo && value?.name === 'kerthik'
+                  ? value.name
+                  : demoName(value?.name),
+            });
             setReady(true);
           }
         })
@@ -1291,8 +1298,20 @@ export default function Workspace({
               <input
                 name="name"
                 defaultValue={profile.name}
-                pattern={supabase ? undefined : 'aajera(banu)?'}
-                title={supabase ? undefined : 'Use aajera or aajerabanu'}
+                pattern={
+                  supabase
+                    ? undefined
+                    : profile.name === 'kerthik'
+                      ? 'kerthik'
+                      : 'aajera(banu)?'
+                }
+                title={
+                  supabase
+                    ? undefined
+                    : profile.name === 'kerthik'
+                      ? 'Use kerthik'
+                      : 'Use aajera or aajerabanu'
+                }
                 maxLength={60}
                 required
               />
