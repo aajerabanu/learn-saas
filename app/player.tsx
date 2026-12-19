@@ -15,7 +15,12 @@ export function Player({
   refresh: () => Promise<void>;
   close: () => void;
 }) {
-  const [index, select] = useState(0);
+  const [index, select] = useState(() =>
+    Math.max(
+      0,
+      a.questions.findIndex((_, i) => !a.answers[i]),
+    ),
+  );
   const [answers, setAnswers] = useState(a.answers);
   const [flags, setFlags] = useState(a.flags);
   const [now, tick] = useState(Date.now());
@@ -64,7 +69,7 @@ export function Player({
     sync({ answers: updated, flags });
   }
   return (
-    <section className="card stack">
+    <section className="card stack test-player">
       <div className="actions">
         <h2>{a.exam.title}</h2>
         <strong>
@@ -77,19 +82,34 @@ export function Player({
         </strong>
         <small role="status">{status}</small>
       </div>
-      <div className="actions">
-        {a.questions.map((_, i) => (
-          <button
-            key={i}
-            className={i === index ? 'primary' : 'secondary'}
-            onClick={() => select(i)}
-          >
-            {i + 1}
-            {answers[i] ? ' ✓' : ''}
-            {flags.includes(String(i)) ? ' ⚑' : ''}
-          </button>
-        ))}
-      </div>
+      <progress
+        aria-label="Questions answered"
+        max={a.questions.length}
+        value={Object.values(answers).filter(Boolean).length}
+      />
+      <details className="test-map">
+        <summary>
+          {Object.values(answers).filter(Boolean).length} of{' '}
+          {a.questions.length} answered · {flags.length} flagged · Jump to
+          question
+        </summary>
+        <div className="actions">
+          {a.questions.map((_, i) => (
+            <button
+              key={i}
+              className={i === index ? 'primary' : 'secondary'}
+              onClick={(event) => {
+                select(i);
+                event.currentTarget.closest('details')?.removeAttribute('open');
+              }}
+            >
+              {i + 1}
+              {answers[i] ? ' ✓' : ''}
+              {flags.includes(String(i)) ? ' ⚑' : ''}
+            </button>
+          ))}
+        </div>
+      </details>
       {a.exam.path?.endsWith(':clf:path') && (
         <ExamSource compact day={q.day || a.exam.day} />
       )}
@@ -108,7 +128,7 @@ export function Player({
         />
       ) : (
         options(q).map((choice) => (
-          <label className="checkbox" key={choice}>
+          <label className="checkbox test-option" key={choice}>
             <input
               type={q.type === modes[1] ? 'checkbox' : 'radio'}
               name="choice"
@@ -142,6 +162,11 @@ export function Player({
         >
           {flags.includes(key) ? 'Remove flag' : 'Flag for review'}
         </button>
+        {index > 0 && (
+          <button className="secondary" onClick={() => select(index - 1)}>
+            Previous
+          </button>
+        )}
         {index + 1 < a.questions.length && (
           <button className="primary" onClick={() => select(index + 1)}>
             Next question
@@ -155,12 +180,19 @@ export function Player({
             close();
           }}
         >
-          Exit
+          Save & exit
         </button>
         <button
-          className="primary"
+          className={index + 1 === a.questions.length ? 'primary' : 'secondary'}
           onClick={() => {
-            if (confirm('Submit this attempt for grading?'))
+            if (
+              confirm(
+                'Submit this attempt for grading? ' +
+                  (a.questions.length -
+                    Object.values(answers).filter(Boolean).length) +
+                  ' unanswered.',
+              )
+            )
               sync(latest.current, true);
           }}
         >

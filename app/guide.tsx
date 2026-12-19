@@ -33,7 +33,9 @@ import { rewards } from './streaks';
 import { day, type Profile, type StudyPlan } from './model';
 import { type Store, type Item } from './catalog';
 import { base, insights, lessonPath, percent } from './insights';
-import type { RequestAction } from './player';
+import './test-room.css';
+import { lines } from './catalog';
+import { Player, Result, type RequestAction } from './player';
 import { Tutor } from './tutor';
 const SyllabusReader = dynamic(() => import('./syllabus-reader'), {
   ssr: false,
@@ -104,6 +106,8 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
   const [busy, lock] = useState(false);
   const [answer, reveal] = useState(false);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [attemptId, openAttempt] = useState('');
+  const [testError, testWarning] = useState('');
   const [selection, setSelection] = useState({ day: '', index: 0 });
   const [note, setNote] = useState('');
   const [amount, log] = useState(1);
@@ -923,13 +927,6 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
       const marked = labels.filter(
         (label, i) => previous.includes(label) || previous.includes(legacy[i]),
       );
-      const quiz = simulation
-        ? attempts.find(
-            (a) =>
-              a.kind === 'mock-exams' &&
-              a.exam.title.endsWith(n === '57' ? 'Mock 1' : 'Mock 2'),
-          )
-        : checks.find((a) => a.exam.day === n);
       const extra = practiceDay(n);
       const lab = labs.find((l) => l.data.day === n)?.data;
       const review: Item = {
@@ -946,6 +943,77 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
         '57': 'Mock 1',
         '59': 'Mock 2',
       };
+      const exam = info
+        .live(simulation ? 'mock-exams' : 'assessments')
+        .find(
+          (e) =>
+            e.data.path === path &&
+            (simulation
+              ? e.data.title.endsWith(review[n])
+              : e.data.day === n && e.data.title.endsWith('Knowledge check')),
+        );
+      const history = store.attempts.filter(
+        (a) => a.owner === store.user && a.exam.id === exam?.id,
+      );
+      const pending = history.find((a) => !a.finished);
+      const latest = history
+        .filter((a) => a.finished)
+        .sort((a, b) => b.finished - a.finished)[0];
+      const playing = history.find((a) => a.id === attemptId);
+      const count = lines(exam?.data.questions).length;
+      function showAttempt(id: string) {
+        openAttempt(id);
+        requestAnimationFrame(() =>
+          document
+            .getElementById(id ? 'test-room' : 'activity-picker')
+            ?.scrollIntoView({ block: 'start' }),
+        );
+      }
+      async function launch() {
+        if (!exam || busy) return;
+        if (pending) return showAttempt(pending.id);
+        lock(true);
+        testWarning('');
+        try {
+          const result = await request({
+            op: 'start',
+            kind: exam.kind,
+            id: exam.id,
+          });
+          await refresh();
+          showAttempt(result.id);
+        } catch (error) {
+          await refresh().catch(() => {});
+          testWarning(
+            error instanceof Error
+              ? error.message
+              : 'Unable to load the test. Try again.',
+          );
+        } finally {
+          lock(false);
+        }
+      }
+      if (playing)
+        return (
+          <div id="test-room">
+            {playing.finished ? (
+              <>
+                <button className="secondary" onClick={() => showAttempt('')}>
+                  <ChevronLeft size={16} /> Back to day {n}
+                </button>
+                <Result a={playing} request={request} />
+              </>
+            ) : (
+              <Player
+                key={playing.id}
+                attempt={playing}
+                request={request}
+                refresh={refresh}
+                close={() => showAttempt('')}
+              />
+            )}
+          </div>
+        );
       const completeLesson = () => {
         const ids = profile.finishedSteps || [];
         const reviews = { ...plan.reviews };
@@ -1033,7 +1101,9 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
               <div className="reading-kicker">
                 0{active + 1} / 04 · {labels[active]}
               </div>
-              <LessonTraining day={n} tracking={trainingTracker} />
+              {active !== 3 && (
+                <LessonTraining day={n} tracking={trainingTracker} />
+              )}
               {active === 0 && (
                 <>
                   <LessonReader body={d.body} first={n === '1'} />
@@ -1131,46 +1201,115 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
               )}
               {active === 3 && (
                 <>
-                  <h2>{simulation ? review[n] : 'Test your understanding'}</h2>
-                  <ScenarioPractice key={n} day={n} />
-                  <p>
-                    {simulation
-                      ? 'Take ' +
-                        review[n] +
-                        ' under timed conditions. Answer 65 questions in 90 minutes.'
-                      : 'Answer 10 questions on today’s topic. Aim for at least 7 correct, then review any mistakes.'}
-                  </p>
-                  <div className="actions">
+                  <section className="test-launch">
+                    <h2>
+                      {simulation ? review[n] : 'Day ' + n + ' knowledge check'}
+                    </h2>
+                    {exam ? (
+                      <>
+                        <div className="test-facts">
+                          <div>
+                            <ClipboardCheck size={18} />
+                            <b>{count}</b>Questions
+                          </div>
+                          <div>
+                            <Clock3 size={18} />
+                            <b>
+                              {+exam.data.minutes
+                                ? exam.data.minutes + ' min'
+                                : 'Untimed'}
+                            </b>
+                            Time limit
+                          </div>
+                          <div>
+                            <GraduationCap size={18} />
+                            <b>{exam.data.pass}%</b>Pass mark
+                          </div>
+                        </div>
+                        <p>
+                          {pending
+                            ? Object.values(pending.answers).filter(Boolean)
+                                .length +
+                              ' of ' +
+                              count +
+                              ' answered. Continue your saved attempt.'
+                            : simulation
+                              ? 'The timer starts immediately and keeps running if you leave.'
+                              : 'Your answers save as you go. Submit to see your score and review mistakes.'}
+                        </p>
+                        <div className="actions">
+                          <button
+                            className="primary"
+                            onClick={launch}
+                            disabled={busy || !count}
+                          >
+                            {busy
+                              ? 'Please wait…'
+                              : pending
+                                ? 'Resume test'
+                                : latest
+                                  ? 'Retake test'
+                                  : 'Start test'}{' '}
+                            <ArrowRight size={17} />
+                          </button>
+                          {latest && (
+                            <button
+                              className="secondary"
+                              disabled={busy}
+                              onClick={() => showAttempt(latest.id)}
+                            >
+                              Review last attempt ·{' '}
+                              {latest.score === null
+                                ? 'Pending'
+                                : latest.score + '%'}
+                            </button>
+                          )}
+                        </div>
+                        {testError && <p role="alert">{testError}</p>}
+                      </>
+                    ) : (
+                      <Link
+                        className="secondary"
+                        href={simulation ? '/mock-exams' : '/assessments'}
+                      >
+                        Browse available tests
+                      </Link>
+                    )}
+                  </section>
+                  {extra && (
+                    <details className="test-extra">
+                      <summary>
+                        <Layers size={17} />
+                        Optional warm-up · {extra.questions.length} ungraded
+                        questions
+                      </summary>
+                      <ScenarioPractice key={n} day={n} />
+                    </details>
+                  )}
+                  {review[n] && (
                     <Link
                       className="secondary"
                       href={
                         '/assessments?find=' +
-                        encodeURIComponent('Day ' + n + ' · Knowledge check')
+                        encodeURIComponent(
+                          simulation
+                            ? 'Day ' + n + ' · Knowledge check'
+                            : review[n],
+                        )
                       }
                     >
                       {simulation
                         ? 'Optional knowledge check'
-                        : 'Start 10 questions'}
+                        : 'Extra practice · ' + review[n]}
                     </Link>
-                    {review[n] && (
-                      <Link
-                        className="primary"
-                        href={
-                          '/' +
-                          (review[n].startsWith('Mock')
-                            ? 'mock-exams'
-                            : 'assessments') +
-                          '?find=' +
-                          encodeURIComponent(review[n])
-                        }
-                      >
-                        {simulation
-                          ? 'Start ' + review[n]
-                          : 'Extra practice · ' + review[n]}
-                      </Link>
-                    )}
-                  </div>
-                  <p>Latest score · {quiz ? quiz.score + '%' : 'No attempt'}</p>
+                  )}
+                  <details className="test-extra">
+                    <summary>
+                      <BookOpen size={17} />
+                      Review AWS training
+                    </summary>
+                    <LessonTraining day={n} tracking={trainingTracker} />
+                  </details>
                 </>
               )}
               <footer>
@@ -1206,7 +1345,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                   </button>
                 ) : (
                   <button
-                    className="primary"
+                    className="secondary"
                     disabled={busy}
                     onClick={completeLesson}
                   >
