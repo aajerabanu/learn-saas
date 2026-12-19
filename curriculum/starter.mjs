@@ -1,3 +1,4 @@
+import { fifthTen } from './days-41-50.mjs';
 import { fourthTen } from './days-31-40.mjs';
 import { thirdTen } from './days-21-30.mjs';
 import { secondTen } from './days-11-20.mjs';
@@ -405,6 +406,7 @@ export const starter = [
   ...secondTen,
   ...thirdTen,
   ...fourthTen,
+  ...fifthTen,
 ];
 
 export function enrich(rows, owner, examId) {
@@ -496,6 +498,16 @@ export function enrich(rows, owner, examId) {
         '3.3 3.3 3.3 3.3 3.3',
         '3.5 3.5 3.5 3.5 3.5',
         ...fourthTen.map(({ focus }) => Array(5).fill(focus.split(' ')[0]).join(' ')),
+        '3.7 3.7 3.7 3.7 3.7',
+        '3.7 3.7 3.7 3.7 3.7',
+        '3.8 3.8 3.8 3.8 3.8',
+        '3.1 3.1 3.1 3.8 3.8',
+        '3.6 3.8 3.5 3.6 3.4',
+        '4.1 4.1 4.1 4.1 4.1',
+        '4.1 4.1 4.1 4.1 4.1',
+        '4.2 4.2 4.2 4.2 4.2',
+        '4.2 4.2 4.2 4.2 4.2',
+        '4.3 4.3 4.3 4.3 4.3',
       ][n - 1].split(' ')[i];
       Object.assign(data, {
         objective,
