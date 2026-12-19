@@ -106,7 +106,7 @@ export const fourthTen = [
     facts: [
       [
         'Amazon Route 53',
-        'A team needs authoritative DNS records for its domain.',
+        'A shop needs a public hosted zone with an alias record pointing its root domain to a CloudFront distribution.',
         'Route 53 hosts DNS zones and answers record queries.',
       ],
       [

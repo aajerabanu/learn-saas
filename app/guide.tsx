@@ -983,7 +983,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
       const step = steps.find((e) => e.data.day === n);
       if (!lesson || !step) return <p>Lesson unavailable.</p>;
       const d = lesson.data;
-      const simulation = n === '57' || n === '59';
+      const simulation = n === '57' || n === '59' || n === '60';
       const labels = ['Theory', 'Lab', 'Assignment', 'Assessment'];
       const durations = simulation ? [10, 10, 10, 90] : [55, 30, 20, 15];
       const saved = plan.assignments?.[n] || '';
@@ -1020,6 +1020,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
         '56': 'Domain 4',
         '57': 'Mock 1',
         '59': 'Mock 2',
+        '60': 'Mock 6',
       };
       const exam = info
         .live(simulation ? 'mock-exams' : 'assessments')

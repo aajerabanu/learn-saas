@@ -1,3 +1,4 @@
+import { sixthTen } from './days-51-60.mjs';
 import { fifthTen } from './days-41-50.mjs';
 import { fourthTen } from './days-31-40.mjs';
 import { thirdTen } from './days-21-30.mjs';
@@ -407,9 +408,39 @@ export const starter = [
   ...thirdTen,
   ...fourthTen,
   ...fifthTen,
+  ...sixthTen,
 ];
 
+// Day-option pairs. Keep the scored domains in blueprint order before shuffling.
+const finalForm = [
+  '52-0 52-1 57-2 12-0 12-2 52-4 13-4 13-3 52-2 14-0 14-3 52-3',
+  '15-1 24-2 53-0 53-1 19-0 22-2 23-0 58-0 16-2 17-3 18-1 53-2 20-0 21-1 58-4',
+  '25-0 44-1 11-0 11-2 26-1 59-3 38-0 39-2 40-2 31-1 34-2 35-1 37-2 41-0 42-3 43-3 55-1',
+  '46-2 47-3 48-2 49-1 50-0 60-2',
+  '51-0 12-4 53-4 54-1 55-2 56-0 57-4 21-3 59-4 60-0 32-0 33-2 36-3 27-1 29-2',
+]
+  .join(' ')
+  .split(' ');
+
 export function enrich(rows, owner, examId) {
+  const prefix = owner + ':clf:';
+  const mockId = prefix + 'mock5';
+  const template = rows.find((r) => r.id === prefix + 'mock0');
+  if (template && !rows.some((r) => r.id === mockId)) {
+    const ids = finalForm.map((key) => prefix + 'q' + key);
+    rows.push({
+      ...template,
+      id: mockId,
+      data: {
+        ...template.data,
+        title: 'CLF-C02 · Full syllabus · Mock 6',
+        questions: ids.join('\n'),
+        unscored: ids.slice(50).join('\n'),
+        instructions:
+          'Mixed review of all 19 objectives using CloudPath practice scenarios. 50 scored and 15 unscored questions. Practice percentages are independent of AWS scaled scores.',
+      },
+    });
+  }
   for (const { id, data, kind } of rows) {
     const n = Number(data.day),
       unit = starter[n - 1];
@@ -446,7 +477,9 @@ export function enrich(rows, owner, examId) {
       data.solution = unit.solution;
     }
     if (
-      examId === owner + ':clf:check' + n &&
+      (examId === owner + ':clf:check' + n ||
+        (examId === mockId &&
+          finalForm.includes(id.slice(prefix.length + 1)))) &&
       kind === 'questions' &&
       data.bank === 'CLF-C02 · Day ' + n
     ) {
@@ -497,7 +530,9 @@ export function enrich(rows, owner, examId) {
         '3.3 3.3 3.8 2.3 2.2',
         '3.3 3.3 3.3 3.3 3.3',
         '3.5 3.5 3.5 3.5 3.5',
-        ...fourthTen.map(({ focus }) => Array(5).fill(focus.split(' ')[0]).join(' ')),
+        ...fourthTen.map(({ focus }) =>
+          Array(5).fill(focus.split(' ')[0]).join(' '),
+        ),
         '3.7 3.7 3.7 3.7 3.7',
         '3.7 3.7 3.7 3.7 3.7',
         '3.8 3.8 3.8 3.8 3.8',
@@ -507,6 +542,16 @@ export function enrich(rows, owner, examId) {
         '4.1 4.1 4.1 4.1 4.1',
         '4.2 4.2 4.2 4.2 4.2',
         '4.2 4.2 4.2 4.2 4.2',
+        '4.3 4.3 4.3 4.3 4.3',
+        '4.1 4.1 4.1 4.2 4.2',
+        '1.1 1.1 1.3 1.4 1.2',
+        '2.1 2.1 2.3 2.2 2.4',
+        '3.3 3.6 3.6 3.4 3.4',
+        '3.5 3.8 3.7 3.7 3.8',
+        '4.2 4.2 4.2 4.3 4.3',
+        '1.1 1.1 1.1 1.4 1.4',
+        '2.2 2.2 2.4 2.4 2.4',
+        '3.3 3.3 3.3 3.3 3.3',
         '4.3 4.3 4.3 4.3 4.3',
       ][n - 1].split(' ')[i];
       Object.assign(data, {

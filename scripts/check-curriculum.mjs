@@ -27,11 +27,13 @@ for (let i = 1; i <= 60; i++) {
   );
   assert.ok(daily('assessments').length, 'Missing assessment on day ' + i);
 }
-assert.equal(all('mock-exams').length, 5);
+assert.equal(all('mock-exams').length, 6);
 for (const { id, data, kind } of [
   ...all('assessments'),
   ...all('mock-exams'),
 ]) {
+  const final = id === 'audit:clf:mock5';
+  if (final) enrich(rows, 'audit', id);
   const questions = lines(data.questions);
   assert.ok(questions.length, id);
   assert.equal(new Set(questions).size, questions.length, id);
@@ -44,6 +46,16 @@ for (const { id, data, kind } of [
     assert.equal(unscored.size, 15, id);
     for (const key of unscored) assert.ok(questions.includes(key), id);
     const scored = questions.filter((key) => !unscored.has(key));
+    if (final) {
+      const items = questions.map((key) => byId.get(key).data);
+      assert.equal(new Set(items.map((q) => q.title)).size, 65);
+      assert.deepEqual(
+        [...new Set(scored.map((key) => byId.get(key).data.objective))].sort(),
+        '1.1 1.2 1.3 1.4 2.1 2.2 2.3 2.4 3.1 3.2 3.3 3.4 3.5 3.6 3.7 3.8 4.1 4.2 4.3'.split(
+          ' ',
+        ),
+      );
+    }
     for (const { data: domain } of all('domains')) {
       assert.equal(
         scored.filter((key) => byId.get(key).data.domain === domain.domain)
@@ -55,10 +67,10 @@ for (const { id, data, kind } of [
   }
 }
 console.log(
-  'Checked 60 study days, all assessment references and five mock exam blueprints.',
+  'Checked 60 study days, all assessment references and six mock exam blueprints.',
 );
 
-for (let day = 1; day <= 50; day++) {
+for (let day = 1; day <= 60; day++) {
   enrich(rows, 'audit', 'audit:clf:check' + day);
   const get = (key) => byId.get('audit:clf:' + key + day).data;
   const lesson = get('lesson'),
@@ -82,4 +94,21 @@ for (let day = 1; day <= 50; day++) {
     assert.ok(lines(q.options).includes(q.answer) && q.explanation);
   }
 }
-console.log('Checked 50 CLF-C02 starter units and 250 AWS scenarios.');
+console.log('Checked 60 CLF-C02 starter units and 300 AWS scenarios.');
+
+const dailyBank = all('questions').map(({ data }) => data);
+assert.equal(dailyBank.length, 600);
+assert.equal(new Set(dailyBank.map((q) => q.title)).size, 600);
+for (const q of dailyBank) {
+  const options = lines(q.options);
+  assert.equal(new Set(options).size, options.length, q.title);
+  assert.ok(
+    q.explanation &&
+      q.answer &&
+      lines(q.answer).every((a) => options.includes(a)),
+    q.title,
+  );
+}
+console.log(
+  'Verified 600 distinct daily questions, answer keys and explanations.',
+);
