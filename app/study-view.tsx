@@ -1,6 +1,6 @@
 import { LittleCat } from './little-cat';
 import { useRef } from 'react';
-import Link from 'next/link';
+import Link from './workspace-link';
 import { ArrowRight, Clock3, Plus, Target, X } from 'lucide-react';
 import { day } from './model';
 

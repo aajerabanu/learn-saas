@@ -6,7 +6,7 @@ import { insights, lessonPath } from './insights';
 import { StudyCat } from './study-cat';
 import { useState, useRef } from 'react';
 import Markdown from 'react-markdown';
-import Link from 'next/link';
+import Link from './workspace-link';
 import { day, paths, type Profile } from './model';
 import {
   content,

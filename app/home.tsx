@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from './workspace-link';
 import {
   CalendarDays,
   ArrowRight,
@@ -153,9 +153,9 @@ export function Home({
         <section className="progress-panel">
           <header>
             <h2>Course insights</h2>
-            <a href="/analytics">
+            <Link href="/analytics">
               Details <ArrowRight size={14} />
-            </a>
+            </Link>
           </header>
           <div className="insight-values">
             {metrics.map(([label, value, url]) => (

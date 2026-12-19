@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from './workspace-link';
 import { ArrowUpRight, ChevronDown, GraduationCap, Search } from 'lucide-react';
 import training from '../curriculum/aws-training.json';
 import { lessonPath } from './insights';

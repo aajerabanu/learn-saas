@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from './workspace-link';
 import { lessonPath, type insights } from './insights';
 import type { RequestAction } from './player';
 const modes = [

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from './workspace-link';
 import { ArrowRight, BookOpen, Search } from 'lucide-react';
 import { insights, lessonPath, base } from './insights';
 import type { Profile } from './model';

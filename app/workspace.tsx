@@ -28,7 +28,8 @@ import Login, { Kitten } from './login';
 import { KnowledgeBase } from './learning-dashboard';
 import { TopicFocus, Week } from './study-view';
 import { CatMark } from './study-cat';
-import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import Link, { navigateView } from './workspace-link';
 import { createClient, type User } from '@supabase/supabase-js';
 import {
   ArrowDownRight,
@@ -99,12 +100,16 @@ function Card({
 }
 
 export default function Workspace({
-  page,
+  page: initialPage,
   mongo,
 }: {
   page: string;
   mongo: boolean;
 }) {
+  const pathname = usePathname();
+  const page = pathname && !publicPages.includes(initialPage) && !adminPages.includes(initialPage)
+    ? pathname.slice(1) || 'dashboard'
+    : initialPage;
   const profileRevision = useRef(0);
   const [profile, setProfile] = useState<Profile>(blank);
   const [user, setUser] = useState<User | null>(null);
@@ -121,8 +126,15 @@ export default function Workspace({
       },
       body: JSON.stringify(payload),
     });
+    if (!response.headers.get('content-type')?.includes('application/json')) {
+      throw Error('The workspace server did not respond as expected. Please retry.');
+    }
     const data = await response.json();
-    if (!response.ok) throw Error(data.error);
+    if (!response.ok) {
+      if (!supabase && data.error === 'Sign in again to continue.')
+        location.replace('/login');
+      throw Error(data.error || 'Could not load workspace data.');
+    }
     return data;
   }
   async function refresh() {
@@ -230,7 +242,7 @@ export default function Workspace({
       const migrated = mongo && result.data ? await loadMongo(loaded) : loaded;
       if (!active) return;
       setProfile(migrated || loaded);
-      if (page !== 'onboarding' && !result.data)
+      if (initialPage !== 'onboarding' && !result.data)
         window.location.replace('/onboarding');
       else setReady(true);
       if (error) setMessage(error.message);
@@ -241,7 +253,13 @@ export default function Workspace({
     return () => {
       active = false;
     };
-  }, [page, publicPage]);
+  }, [initialPage, publicPage, mongo]);
+
+  useEffect(() => {
+    setPanel('');
+    setQuery('');
+    setMessage('');
+  }, [page]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = profile.theme;
@@ -725,7 +743,7 @@ export default function Workspace({
     if (await save(next)) {
       if (page === 'onboarding') location.assign('/certifications');
       else if (guided && next.minutes !== profile.minutes)
-        location.assign('/' + base + '/plan');
+        navigateView('/' + base + '/plan') || location.assign('/' + base + '/plan');
       else setMessage('Preferences saved.');
     }
   }
@@ -1083,7 +1101,7 @@ export default function Workspace({
                           },
                         })
                       )
-                        location.assign('/goals');
+                        navigateView('/goals') || location.assign('/goals');
                     }}
                   >
                     Select path <ArrowRight size={16} />
@@ -1534,6 +1552,7 @@ export default function Workspace({
           </div>
         </header>
         <main
+          key={page}
           className={page === 'dashboard' ? 'content study-home' : 'content'}
         >
           {page !== 'dashboard' &&

@@ -9,7 +9,7 @@ import { ActivityCoach } from './activity-coach';
 import { assignments } from './assignments';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import Link, { navigateView } from './workspace-link';
 import { LessonReader } from './lesson-reader';
 import { PageCat } from './little-cat';
 import {
@@ -168,7 +168,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
         },
       )
     )
-      location.assign('/' + base + '/plan');
+      navigateView('/' + base + '/plan') || location.assign('/' + base + '/plan');
   };
   const overview = (
     <Link className="primary" href={'/' + base}>
