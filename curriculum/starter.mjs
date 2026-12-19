@@ -1,3 +1,4 @@
+import { fourthTen } from './days-31-40.mjs';
 import { thirdTen } from './days-21-30.mjs';
 import { secondTen } from './days-11-20.mjs';
 // Original CLF-C02 practice. Each row pairs a requirement with its deciding clue.
@@ -403,6 +404,7 @@ export const starter = [
   },
   ...secondTen,
   ...thirdTen,
+  ...fourthTen,
 ];
 
 export function enrich(rows, owner, examId) {
@@ -493,6 +495,7 @@ export function enrich(rows, owner, examId) {
         '3.3 3.3 3.8 2.3 2.2',
         '3.3 3.3 3.3 3.3 3.3',
         '3.5 3.5 3.5 3.5 3.5',
+        ...fourthTen.map(({ focus }) => Array(5).fill(focus.split(' ')[0]).join(' ')),
       ][n - 1].split(' ')[i];
       Object.assign(data, {
         objective,
