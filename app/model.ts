@@ -30,12 +30,12 @@ export const sections = [
   {
     group: 'Workspace',
     label: 'Certifications',
-    pages: [
-      'certifications',
-      'career-path',
-      'certifications/clf-c02',
-      'certifications/clf-c02/syllabus',
-    ],
+    pages: ['certifications', 'career-path', 'certifications/clf-c02'],
+  },
+  {
+    group: 'Workspace',
+    label: 'Official syllabus',
+    pages: ['certifications/clf-c02/syllabus'],
   },
   {
     group: 'Workspace',

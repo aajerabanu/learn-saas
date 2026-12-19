@@ -1,3 +1,4 @@
+import './syllabus.css';
 import { LessonTraining, TrainingMap } from './aws-training';
 import {
   ExamSource,
@@ -97,6 +98,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
     propose,
     next,
   } = info;
+  const [showGuide, setShowGuide] = useState(false);
   const [minutes, setMinutes] = useState(
     profile.starts[path] ? profile.minutes : 120,
   );
@@ -477,11 +479,121 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
           </section>
         </>
       );
-    if (page === base + '/syllabus')
+    if (page === base + '/syllabus') {
+      function dayLinks(items: typeof lessons) {
+        return (
+          <div className="outline-days">
+            {items.map(({ data: l }) => {
+              const label =
+                l.title +
+                (done(l.day)
+                  ? ' · Completed'
+                  : next?.data.day === l.day
+                    ? ' · Up next'
+                    : '');
+              return (
+                <Link
+                  href={lessonPath(l.day)}
+                  key={l.day}
+                  aria-label={label}
+                  title={label}
+                  aria-current={next?.data.day === l.day ? 'step' : undefined}
+                >
+                  {done(l.day) && <Check size={12} />}
+                  {l.day}
+                </Link>
+              );
+            })}
+          </div>
+        );
+      }
       return (
         <>
-          <SyllabusReader file={examGuidePdf} />
-          <div className="actions">
+          <div className="actions outline-actions">
+            <button
+              className={showGuide ? 'secondary' : 'primary'}
+              aria-pressed={!showGuide}
+              onClick={() => setShowGuide(false)}
+            >
+              One-page syllabus
+            </button>
+            <button
+              className={showGuide ? 'primary' : 'secondary'}
+              aria-pressed={showGuide}
+              onClick={() => setShowGuide(true)}
+            >
+              Official AWS PDF
+            </button>
+            {!showGuide && (
+              <button className="secondary" onClick={() => window.print()}>
+                Print / Save PDF
+              </button>
+            )}
+          </div>
+          {showGuide ? (
+            <SyllabusReader file={examGuidePdf} />
+          ) : (
+            <article className="course-outline">
+              <header>
+                <div>
+                  <strong>CLF-C02 · Foundational</strong>
+                  <h2>AWS Certified Cloud Practitioner</h2>
+                </div>
+                <b>
+                  {complete} / {lessons.length} days complete
+                </b>
+              </header>
+              <p>
+                CloudPath study outline based on the AWS exam guide. Percentages
+                show exam weight. Select a day to open its lesson. A check marks
+                a completed day.
+              </p>
+              <div className="outline-intro">
+                <div>
+                  <b>Foundation week</b>
+                  <br />
+                  Computers, networking, Linux and troubleshooting
+                </div>
+                {dayLinks(lessons.filter((l) => +l.data.day <= 7))}
+              </div>
+              {domains.map((d) => (
+                <section key={d.domain}>
+                  <h3>
+                    {d.domain}. {d.title}
+                    <span>{d.weight}%</span>
+                  </h3>
+                  {objectives
+                    .filter((o) => o.data.objective.startsWith(d.domain + '.'))
+                    .map((o) => (
+                      <div className="outline-row" key={o.data.objective}>
+                        <b>{o.data.objective}</b>
+                        <a
+                          href={o.data.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={
+                            'AWS guide · ' +
+                            o.coverage +
+                            '% complete' +
+                            (o.score === null
+                              ? ''
+                              : ' · Practice ' + o.score + '%')
+                          }
+                        >
+                          {o.data.title}
+                        </a>
+                        {dayLinks(o.linked)}
+                      </div>
+                    ))}
+                </section>
+              ))}
+              <small>
+                Source · AWS Certified Cloud Practitioner Exam Guide (CLF-C02).
+                Lesson order and day numbers are specific to CloudPath.
+              </small>
+            </article>
+          )}
+          <div className="actions outline-actions">
             <External label="Online exam guide" url={cert!.data.url} />
             <External
               label="In-scope services"
@@ -492,43 +604,9 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
               url="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-technologies-concepts.html"
             />
           </div>
-          {domains.map((d) => (
-            <section key={d.domain} className="card stack">
-              <h2>
-                {d.domain}. {d.title} · {d.weight}%
-              </h2>
-              <p>
-                {d.version} · Scored exam weight · Verified {d.verified}
-              </p>
-              {objectives
-                .filter((o) => o.data.objective.startsWith(d.domain + '.'))
-                .map((o) => (
-                  <details key={o.data.objective}>
-                    <summary>
-                      {o.data.objective} · {o.data.title} · {o.coverage}%
-                      complete
-                    </summary>
-                    <div className="actions">
-                      <strong>
-                        Practice {o.score === null ? '—' : o.score + '%'}
-                      </strong>
-                      {o.linked.map((l) => (
-                        <Link
-                          className="secondary"
-                          key={l.id}
-                          href={lessonPath(l.data.day)}
-                        >
-                          Day {l.data.day}
-                        </Link>
-                      ))}
-                      <External url={o.data.url} label="AWS objective" />
-                    </div>
-                  </details>
-                ))}
-            </section>
-          ))}
         </>
       );
+    }
     if (page === base + '/plan' || page === 'roadmap') {
       const format = (date?: string) =>
         date
