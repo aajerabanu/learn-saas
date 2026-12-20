@@ -79,7 +79,7 @@ export function DailyPalette({ children }: { children: ReactNode }) {
     // The golden angle separates consecutive palettes without an annual reset.
     document.documentElement.style.setProperty(
       '--hue',
-      String((day * 137.507764) % 360),
+      String(156 + (day * 13) % 25),
     );
   }, [day]);
   return <CatDay.Provider value={day}>{children}</CatDay.Provider>;

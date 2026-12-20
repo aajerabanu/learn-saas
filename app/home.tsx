@@ -105,7 +105,7 @@ export function Home({
             {date}
           </Link>
           <h1>
-            Welcome back{profile.name ? ', ' + profile.name.split(' ')[0] : ''}
+            Merry Christmas{profile.name ? ', ' + profile.name.split(' ')[0] : ''}
           </h1>
         </div>
         {!pending && <Link href="/notifications" className="rewards-link">
