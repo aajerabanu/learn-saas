@@ -1,6 +1,8 @@
 import { boards } from './boards';
 import { mergeTime } from '../../study-time';
-import { MongoClient } from 'mongodb';
+import { MongoClient, MongoServerError } from 'mongodb';
+import { randomBytes, randomUUID, scrypt } from 'node:crypto';
+import { promisify } from 'node:util';
 import type { Attempt, Entry } from '../../catalog';
 import type { Profile } from '../../model';
 import { seed } from '../../../curriculum/seed.mjs';
@@ -52,14 +54,53 @@ async function connect() {
   }
 }
 
-export async function learnerCredential(id: string, username: string) {
+async function credentials() {
   const client = await (cache.cloudMongo ??= connect());
   return client
     .db(process.env.MONGODB_DB || 'cloudpath')
-    .collection<{ _id: string; username: string; salt: string; hash: string }>(
-      'learnerCredentials',
-    )
-    .findOne({ _id: id, username });
+    .collection<{
+      _id: string;
+      username: string;
+      salt: string;
+      hash: string;
+    }>('learnerCredentials');
+}
+
+export async function learnerCredential(username: string) {
+  return (await credentials()).findOne({ username });
+}
+
+export async function learnerName(id: string) {
+  const account = await (
+    await credentials()
+  ).findOne({ _id: id }, { projection: { username: 1 } });
+  return account?.username;
+}
+
+export async function listLearners() {
+  return (await credentials())
+    .find({}, { projection: { username: 1 } })
+    .sort({ username: 1 })
+    .toArray();
+}
+
+export async function createLearner(username: string, password: string) {
+  const accounts = await credentials();
+  await accounts.createIndex({ username: 1 }, { unique: true });
+  const salt = randomBytes(16).toString('hex');
+  const hash = (await promisify(scrypt)(password, salt, 64)) as Buffer;
+  try {
+    await accounts.insertOne({
+      _id: randomUUID(),
+      username,
+      salt,
+      hash: hash.toString('hex'),
+    });
+    return true;
+  } catch (error) {
+    if (error instanceof MongoServerError && error.code === 11000) return false;
+    throw error;
+  }
 }
 
 export async function withStorage(

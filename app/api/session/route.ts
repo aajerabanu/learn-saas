@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { learnerCredential } from '../lms/storage';
+import { learnerCredential, learnerName } from '../lms/storage';
 import { promisify } from 'node:util';
 import { createHash, scrypt, timingSafeEqual } from 'node:crypto';
 import {
   signature,
   production,
-  learnerId,
   ownerId,
+  signedIn,
+  learnerId,
   loginEnabled,
 } from '../../session';
 export async function POST(req: NextRequest) {
@@ -15,7 +16,12 @@ export async function POST(req: NextRequest) {
     !req.headers.get('content-type')?.startsWith('application/json')
   )
     return new Response(null, { status: 403 });
-  const { username, password } = await req.json();
+  const input = await req.json();
+  const username =
+    typeof input.username === 'string'
+      ? input.username.trim().toLowerCase()
+      : '';
+  const password = input.password;
   const hash = production
     ? process.env.CLOUDPATH_LOGIN_HASH
     : process.env.DEMO_LOGIN_HASH;
@@ -23,34 +29,53 @@ export async function POST(req: NextRequest) {
     return new Response(null, { status: 503 });
   if (typeof username !== 'string' || typeof password !== 'string')
     return new Response(null, { status: 401 });
+  if (!username || username.length > 60 || password.length > 256)
+    return new Response(null, { status: 401 });
+  const owner =
+    createHash('sha256')
+      .update(username + ':' + password)
+      .digest('hex') === hash;
   let id: string;
-  if (username === 'kerthik' && process.env.MONGODB_URI) {
-    const record = await learnerCredential(learnerId, username);
-    if (
-      !record ||
-      !timingSafeEqual(
-        (await promisify(scrypt)(password, record.salt, 64)) as Buffer,
-        Buffer.from(record.hash, 'hex'),
-      )
+  if (owner) {
+    const [previous, proof] =
+      req.cookies.get('cp_local_owner')?.value.split('.') || [];
+    const legacy = req.cookies.get('cp_demo')?.value;
+    if (production) id = ownerId;
+    else if (previous && proof === signature(previous, 'local-owner'))
+      id = previous;
+    else if (
+      legacy &&
+      legacy !== learnerId &&
+      signedIn(legacy, req.cookies.get('cp_login')?.value) &&
+      (!process.env.MONGODB_URI || !(await learnerName(legacy)))
     )
-      return new Response(null, { status: 401 });
-    id = learnerId;
+      id = legacy;
+    else id = crypto.randomUUID();
   } else {
-    if (
-      createHash('sha256')
-        .update(username + ':' + password)
-        .digest('hex') !== hash
-    )
+    const record = process.env.MONGODB_URI
+      ? await learnerCredential(username)
+      : null;
+    const derived = (await promisify(scrypt)(
+      password,
+      record?.salt || 'unavailable',
+      64,
+    )) as Buffer;
+    if (!record || !timingSafeEqual(derived, Buffer.from(record.hash, 'hex')))
       return new Response(null, { status: 401 });
-    const previous = req.cookies.get('cp_demo')?.value;
-    id = production
-      ? ownerId
-      : previous && previous !== learnerId
-        ? previous
-        : crypto.randomUUID();
+    id = record._id;
   }
   const expires = String(Date.now() + 86400000);
   const response = NextResponse.json({ ok: true });
+  if (owner && !production)
+    response.cookies.set(
+      'cp_local_owner',
+      id + '.' + signature(id, 'local-owner'),
+      {
+        httpOnly: true,
+        sameSite: 'strict',
+        maxAge: 31536000,
+      },
+    );
   response.cookies.set('cp_demo', id, {
     httpOnly: true,
     secure: production,
@@ -65,7 +90,9 @@ export async function POST(req: NextRequest) {
   });
   return response;
 }
-export function DELETE() {
+export function DELETE(req: NextRequest) {
+  if (req.headers.get('x-workspace-user') !== req.cookies.get('cp_demo')?.value)
+    return new Response(null, { status: 409 });
   const response = NextResponse.json({ ok: true });
   response.cookies.delete('cp_login');
   return response;

@@ -114,6 +114,9 @@ export default function Login({
         body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))),
       });
       if (response.ok) {
+        try {
+          localStorage.setItem('cloudpath-account-change', String(Date.now()));
+        } catch {}
         location.replace('/');
         return;
       }

@@ -101,10 +101,12 @@ function Card({
 
 export default function Workspace({
   page: initialPage,
+  accountId,
   mongo,
 }: {
   page: string;
   mongo: boolean;
+  accountId: string;
 }) {
   const pathname = usePathname();
   const page =
@@ -113,6 +115,21 @@ export default function Workspace({
     !adminPages.includes(initialPage)
       ? pathname.slice(1) || 'dashboard'
       : initialPage;
+  useEffect(() => {
+    if (!accountId) return;
+    function syncSession(event: StorageEvent) {
+      if (event.key === 'cloudpath-account-change') location.reload();
+    }
+    function restored(event: PageTransitionEvent) {
+      if (event.persisted) location.reload();
+    }
+    window.addEventListener('storage', syncSession);
+    window.addEventListener('pageshow', restored);
+    return () => {
+      window.removeEventListener('storage', syncSession);
+      window.removeEventListener('pageshow', restored);
+    };
+  }, [accountId]);
   const profileRevision = useRef(0);
   const [profile, setProfile] = useState<Profile>(blank);
   const [user, setUser] = useState<User | null>(null);
@@ -125,6 +142,7 @@ export default function Workspace({
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'X-Workspace-User': accountId,
         ...(token ? { Authorization: 'Bearer ' + token } : {}),
       },
       body: JSON.stringify(payload),
@@ -136,6 +154,8 @@ export default function Workspace({
     }
     const data = await response.json();
     if (!response.ok) {
+      if (data.error === 'Account changed. Reload this page.')
+        location.reload();
       if (!supabase && data.error === 'Sign in again to continue.')
         location.replace('/login');
       throw Error(data.error || 'Could not load workspace data.');
@@ -146,6 +166,7 @@ export default function Workspace({
     setStore(
       await request({
         op: 'read',
+        directory: page === 'admin/users' || page === 'admin',
         bank: [
           'admin',
           'admin/questions',
@@ -183,23 +204,20 @@ export default function Workspace({
         setReady(true);
         return;
       }
-      let initial = demoProfile();
+      let initial = mongo ? blank : demoProfile();
       try {
-        const stored = localStorage.getItem('cloudpath-demo');
+        const stored = !mongo && localStorage.getItem('cloudpath-demo');
         if (stored) initial = { ...blank, ...JSON.parse(stored) };
       } catch {}
-      initial.name = demoName(initial.name);
-      const result = mongo ? loadMongo(initial) : Promise.resolve(initial);
+      if (!mongo) initial.name = demoName(initial.name);
+      const result = mongo ? loadMongo() : Promise.resolve(initial);
       void result
         .then((value) => {
           if (active) {
             setProfile({
               ...blank,
               ...value,
-              name:
-                mongo && value?.name === 'kerthik'
-                  ? value.name
-                  : demoName(value?.name),
+              name: mongo ? value?.name || '' : demoName(value?.name),
             });
             setReady(true);
           }
@@ -893,15 +911,7 @@ export default function Workspace({
           }
           week={
             <Week
-              activities={activities.slice(-7)}
-              previous={profile.sessions
-                .filter(
-                  (s) =>
-                    !s.id?.startsWith('sample-') &&
-                    s.date >= day(-13) &&
-                    s.date < day(-6),
-                )
-                .reduce((sum, s) => sum + s.minutes, 0)}
+              sessions={profile.sessions}
               target={Math.max(1, profile.minutes)}
               busy={busy}
               log={path ? logSession : undefined}
@@ -1298,19 +1308,11 @@ export default function Workspace({
               <input
                 name="name"
                 defaultValue={profile.name}
+                readOnly={mongo && !store?.manageLearners}
                 pattern={
-                  supabase
-                    ? undefined
-                    : profile.name === 'kerthik'
-                      ? 'kerthik'
-                      : 'aajera(banu)?'
-                }
-                title={
-                  supabase
-                    ? undefined
-                    : profile.name === 'kerthik'
-                      ? 'Use kerthik'
-                      : 'Use aajera or aajerabanu'
+                  !supabase && (!mongo || store?.manageLearners)
+                    ? 'aajera(banu)?'
+                    : undefined
                 }
                 maxLength={60}
                 required
@@ -1775,8 +1777,19 @@ export default function Workspace({
             <button
               className="secondary"
               onClick={async () => {
-                if (!supabase)
-                  await fetch('/api/session', { method: 'DELETE' });
+                if (!supabase) {
+                  const response = await fetch('/api/session', {
+                    method: 'DELETE',
+                    headers: { 'X-Workspace-User': accountId },
+                  });
+                  if (!response.ok) return location.reload();
+                  try {
+                    localStorage.setItem(
+                      'cloudpath-account-change',
+                      String(Date.now()),
+                    );
+                  } catch {}
+                }
                 const result = await supabase?.auth.signOut();
                 if (result?.error) {
                   setMessage(result.error.message);

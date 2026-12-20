@@ -9,6 +9,7 @@ export default async function Page({
 }: {
   params: Promise<{ slug?: string[] }>;
 }) {
+  let accountId = '';
   const { slug = [] } = await params;
   const page = slug.join('/') || 'dashboard';
   if (slug.length === 1 && page === 'dashboard') redirect('/');
@@ -34,8 +35,16 @@ export default async function Page({
     (!publicPages.includes(page) || page === 'onboarding')
   ) {
     const jar = await cookies();
+    accountId = jar.get('cp_demo')?.value || '';
     if (!signedIn(jar.get('cp_demo')?.value, jar.get('cp_login')?.value))
       redirect('/login');
   }
-  return <Workspace mongo={!!process.env.MONGODB_URI} key={page} page={page} />;
+  return (
+    <Workspace
+      accountId={accountId}
+      mongo={!!process.env.MONGODB_URI}
+      key={accountId + page}
+      page={page}
+    />
+  );
 }

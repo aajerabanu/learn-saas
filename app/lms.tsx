@@ -143,6 +143,7 @@ export function LMS({
       show(false);
       notify(success);
       if (result.id) select(result.id);
+      return true;
     } catch (e) {
       notify((e as Error).message);
     } finally {
@@ -1252,6 +1253,69 @@ export function LMS({
         </section>
       )}
       {page === 'calendar' && calendar()}
+      {managing && kind === 'users' && store.manageLearners && (
+        <section className="card stack">
+          <h2>Add a learner</h2>
+          <p>
+            Each learner starts with a private notebook, an empty study history
+            and no enrolled courses.
+          </p>
+          <form
+            className="actions"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const form = event.currentTarget;
+              const fields = new FormData(form);
+              const username = String(fields.get('username'))
+                .trim()
+                .toLowerCase();
+              void run(
+                {
+                  op: 'createLearner',
+                  username,
+                  password: fields.get('password'),
+                },
+                'Account created for ' + username + '. They can now sign in.',
+              ).then((ok) => {
+                if (ok) {
+                  form.reset();
+                  search('');
+                  setFilter('');
+                  paginate(0);
+                }
+              });
+            }}
+          >
+            <label>
+              Username
+              <input
+                name="username"
+                autoComplete="off"
+                required
+                minLength={3}
+                maxLength={32}
+                pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,31}"
+                placeholder="e.g. priya_01"
+              />
+            </label>
+            <label>
+              Password
+              <input
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                required
+                minLength={12}
+                maxLength={128}
+                placeholder="At least 12 characters"
+              />
+            </label>
+            <button type="submit" className="primary" disabled={busy}>
+              {busy ? 'Saving…' : 'Create learner'}
+            </button>
+          </form>
+        </section>
+      )}
       <div className={page === 'notes' ? 'notebook-tools' : 'actions'}>
         {practice ? (
           <strong className="practice-scope">
@@ -1409,6 +1473,7 @@ export function LMS({
               )}
             </Heading>
             {kind === 'users' ? (
+              !store.manageLearners &&
               e.id !== 'user:' + user && (
                 <select
                   aria-label="Permission"

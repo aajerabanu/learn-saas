@@ -119,7 +119,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
   const [group, groupBy] = useState('');
   const [event, setEvent] = useState('');
   const enrolled = !!profile.starts[path];
-  const selected = profile.path === path;
+  const selected = enrolled && profile.path === path;
   const current = next?.data.day || '60';
   const schedule = useRef<HTMLDialogElement>(null);
   const [batch, setBatch] = useState<number | null>(null);
@@ -415,10 +415,18 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
               </div>
               <h2>{cert?.data.title}</h2>
               <p>60 days · 2 hours a day · Beginner</p>
-              <div className="hero-progress">
-                <div>{complete} lessons complete</div>
-                <progress max="60" value={complete} />
-              </div>
+              {enrolled ? (
+                <div className="hero-progress">
+                  <div>{complete} of 60 lessons complete</div>
+                  <progress
+                    aria-label="Lessons completed"
+                    max="60"
+                    value={complete}
+                  />
+                </div>
+              ) : (
+                <p>Not enrolled</p>
+              )}
               {selected ? (
                 resume
               ) : (
@@ -1465,9 +1473,13 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                   <button
                     className="secondary"
                     disabled={busy}
-                    onClick={completeLesson}
+                    onClick={enrolled ? completeLesson : enrollment}
                   >
-                    {done(n) ? 'Reopen lesson' : 'Complete lesson'}
+                    {!enrolled
+                      ? 'Enroll to track progress'
+                      : done(n)
+                        ? 'Reopen lesson'
+                        : 'Complete lesson'}
                   </button>
                 )}
               </footer>

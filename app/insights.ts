@@ -33,7 +33,9 @@ export function insights(store: Store, p: Profile) {
       .sort((a, b) => Number(a.data.day) - Number(b.data.day));
   const lessons = scoped('lessons');
   const steps = scoped('roadmaps');
+  // Unenrollment retains history, but preview pages have no active progress.
   const done = (n: string) =>
+    !!start &&
     !!steps.find((e) => e.data.day === n && p.finishedSteps?.includes(e.id));
   const complete = lessons.filter((e) => done(e.data.day)).length;
   const remaining = lessons.filter((e) => !done(e.data.day));

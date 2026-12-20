@@ -1,10 +1,22 @@
 import { enrich } from '../../../curriculum/starter.mjs';
 import { autoId, mergeTime } from '../../study-time';
-import { demoName } from '../../model';
-import { learnerId, signedIn, loginEnabled, production } from '../../session';
+import { blank, demoName } from '../../model';
+import {
+  ownerId,
+  learnerId,
+  signature,
+  signedIn,
+  loginEnabled,
+  production,
+} from '../../session';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { withStorage } from './storage';
+import {
+  createLearner,
+  learnerName,
+  listLearners,
+  withStorage,
+} from './storage';
 import {
   content,
   personal,
@@ -98,20 +110,64 @@ export async function POST(req: NextRequest) {
         'Sign in again to continue.',
       );
       check(/^[a-f0-9-]{36}$/.test(user));
-      root = user !== learnerId;
-      name = root ? demoName() : 'kerthik';
+      check(
+        req.headers.get('x-workspace-user') === user,
+        'Account changed. Reload this page.',
+      );
+      root = production
+        ? user === ownerId
+        : req.cookies.get('cp_local_owner')?.value ===
+          user + '.' + signature(user, 'local-owner');
+      name = root
+        ? demoName()
+        : (process.env.MONGODB_URI && (await learnerName(user))) || '';
+      check(name, 'Sign in again to continue.');
     }
     const body = await req.json();
     const { op, id, kind, data, status } = body;
+    const manageLearners = !url && root && !!process.env.MONGODB_URI;
+    if (op === 'createLearner') {
+      check(manageLearners);
+      const username =
+        typeof body.username === 'string'
+          ? body.username.trim().toLowerCase()
+          : '';
+      check(
+        /^[a-z0-9][a-z0-9._-]{2,31}$/.test(username),
+        'Use 3–32 letters, numbers, dots, underscores or hyphens.',
+      );
+      check(
+        !['aajera', 'aajerabanu', 'admin'].includes(username),
+        'Username reserved.',
+      );
+      check(
+        typeof body.password === 'string' &&
+          body.password.trim().length >= 12 &&
+          body.password.length <= 128,
+        'Use a password of 12–128 characters.',
+      );
+      check(
+        await createLearner(username, body.password),
+        'Username already taken.',
+      );
+      return NextResponse.json({ ok: true });
+    }
+    const directory =
+      manageLearners && op === 'read' && body.directory
+        ? await listLearners()
+        : null;
     const shared = url ? 'catalog' : user;
     const account = 'user:' + user;
     const result = await withStorage(user, shared, name, async (storage) => {
       const role = await storage.member();
-      const admin = root || role === 'admin';
+      const admin = root || (!!url && role === 'admin');
       check(root || role !== 'disabled');
       if (op === 'board') {
         if (!storage.board) return { unavailable: true };
-        return storage.board(url ? user : 'local:' + name, body);
+        return storage.board(
+          url || (!root && user !== learnerId) ? user : 'local:' + name,
+          body,
+        );
       }
       if (op === 'studyTime') {
         check(storage.profile);
@@ -148,6 +204,7 @@ export async function POST(req: NextRequest) {
       }
       if (op === 'profile' || op === 'saveProfile') {
         check(storage.profile);
+        if (!url && op === 'profile') body.profile = { ...blank, name };
         if (op === 'saveProfile')
           check(
             Number.isInteger(body.revision) &&
@@ -273,6 +330,7 @@ export async function POST(req: NextRequest) {
       if (op === 'read') {
         return {
           admin,
+          manageLearners,
           user,
           entries: entries.filter(
             (r) =>
@@ -280,7 +338,26 @@ export async function POST(req: NextRequest) {
               (r.status === 'published' && r.kind !== 'questions') ||
               (r.owner === user && personal.includes(r.kind)),
           ),
-          users: admin ? rows.filter((r) => r.kind === 'users') : [],
+          users: directory
+            ? [
+                {
+                  id: account,
+                  owner: user,
+                  kind: 'users',
+                  status: 'admin',
+                  data: { title: name },
+                },
+                ...directory.map(({ _id, username }) => ({
+                  id: 'user:' + _id,
+                  owner: _id,
+                  kind: 'users',
+                  status: 'learner',
+                  data: { title: username },
+                })),
+              ]
+            : admin
+              ? rows.filter((r) => r.kind === 'users')
+              : [],
           audit: admin
             ? rows.filter((r) => r.kind === 'audit').slice(0, 20)
             : [],
@@ -519,14 +596,7 @@ export async function POST(req: NextRequest) {
         reply: (await reply.json()).choices?.[0]?.message?.content,
       });
     }
-    const res = NextResponse.json(result);
-    if (!url && !production)
-      res.cookies.set('cp_demo', user, {
-        httpOnly: true,
-        sameSite: 'strict',
-        maxAge: 31536000,
-      });
-    return res;
+    return NextResponse.json(result);
   } catch (error) {
     if (!(error instanceof Invalid))
       console.error(

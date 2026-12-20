@@ -29,7 +29,7 @@ export function signedIn(id?: string, session?: string) {
   return !!(
     id &&
     secret &&
-    (!production || id === ownerId || id === learnerId) &&
+    /^[a-f0-9-]{36}$/.test(id) &&
     Number(expires) > Date.now() &&
     token === signature(id, expires)
   );

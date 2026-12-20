@@ -3,10 +3,11 @@ import { useEffect, type ReactNode } from 'react';
 import Link from './workspace-link';
 import {
   CalendarDays,
+  BookOpen,
+  ChartNoAxesCombined,
   ArrowRight,
   Flame,
   Award,
-  ChevronRight,
 } from 'lucide-react';
 import { DailyWisdom } from './daily-wisdom';
 import type { Profile } from './model';
@@ -69,6 +70,10 @@ export function Home({
         a.score !== null &&
         a.exam.path === profile.path,
     ) || [];
+  const recent = [...attempts]
+    .sort((a, b) => b.finished - a.finished)
+    .slice(0, 6)
+    .reverse();
   const avg = attempts.length
     ? Math.round(
         attempts.reduce((sum, a) => sum + Number(a.score), 0) / attempts.length,
@@ -108,72 +113,109 @@ export function Home({
           {badges} {badges === 1 ? 'badge' : 'badges'}
         </Link>
       </header>
-      <DailyWisdom key={day} day={day} />
       <div className="home-grid study-columns">
-        <section className="course-summary">
-          <div className="course-line">
-            <div>
-              <small>
-                {paused
-                  ? 'Plan paused'
-                  : course
-                    ? 'Active course'
-                    : 'Get started'}
-              </small>
-              <h2>{course || 'Choose a learning path'}</h2>
-            </div>
-            <div className="course-ring">
-              <svg viewBox="0 0 80 80" aria-hidden>
-                <circle cx="40" cy="40" r="35" />
-                <circle
-                  cx="40"
-                  cy="40"
-                  r="35"
-                  pathLength="100"
-                  strokeDasharray={percent + ' 100'}
-                />
-              </svg>
-              <b>{percent}%</b>
-            </div>
-          </div>
-          <p>{topic}</p>
-          <div className="resume-line">
-            <Link className="hero-button" href={resume}>
-              {action}
-              <ArrowRight size={16} />
-            </Link>
-            {total > 0 && (
-              <Link href="/roadmap">
-                {count} of {total} {guided ? 'days' : 'steps'}
-                <ChevronRight size={15} />
-              </Link>
-            )}
-          </div>
-        </section>
+        <div className="daily-column">
+          <DailyWisdom key={day} day={day} />
+        </div>
         <CatCalendar
           today={day}
           user={profile.name}
           dates={guided && !info?.plan.paused ? info?.plan.dates : undefined}
         />
-        {week}
-        <section className="progress-panel">
-          <header>
-            <h2>Course insights</h2>
-            <Link href="/analytics">
-              Details <ArrowRight size={14} />
-            </Link>
-          </header>
-          <div className="insight-values">
-            {metrics.map(([label, value, url]) => (
-              <Link href={String(url)} key={label}>
-                <b>{value}</b>
-                <span>{label}</span>
-              </Link>
-            ))}
-          </div>
-          {focus}
-        </section>
       </div>
+      {week}
+      <section className="study-brief">
+        <BookOpen size={23} aria-hidden />
+        <div>
+          <h2>{course || 'Ready for your first course?'}</h2>
+          <p>
+            {paused
+              ? 'Plan paused'
+              : course
+                ? topic
+                : 'Choose a certification to start your learning journey.'}
+          </p>
+        </div>
+        {course && total > 0 && (
+          <Link href="/roadmap" className="brief-progress">
+            {count} of {total} {guided ? 'days' : 'steps'} · {percent}%
+            <progress aria-label="Course progress" value={percent} max={100} />
+          </Link>
+        )}
+        <Link className="brief-action" href={resume}>
+          {action} <ArrowRight size={16} />
+        </Link>
+      </section>
+      {course && (
+        <div className="home-grid study-columns">
+          <section className="progress-panel">
+            <header>
+              <h2>
+                <ChartNoAxesCombined size={19} /> Course insights
+              </h2>
+              <Link href="/analytics">
+                Details <ArrowRight size={14} />
+              </Link>
+            </header>
+            <div className="insight-values">
+              {metrics.map(([label, value, url]) => (
+                <Link href={String(url)} key={label}>
+                  <b>{value}</b>
+                  <span>{label}</span>
+                </Link>
+              ))}
+            </div>
+            {recent.length > 0 && (
+              <>
+                <h3 className="score-title">
+                  Recent scores · oldest to newest
+                </h3>
+                <div className="score-plot">
+                  {recent.length > 1 && (
+                    <svg
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <polyline
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        vectorEffect="non-scaling-stroke"
+                        points={recent
+                          .map(
+                            (a, i) =>
+                              ((i + 0.5) * 100) / recent.length +
+                              ',' +
+                              (100 - Number(a.score)),
+                          )
+                          .join(' ')}
+                      />
+                    </svg>
+                  )}
+                  {recent.map((a) => (
+                    <Link
+                      href={'/' + a.kind}
+                      key={a.id}
+                      title={a.exam.title}
+                      aria-label={a.exam.title + ' · ' + a.score + '%'}
+                    >
+                      <b style={{ bottom: a.score + '%' }}>{a.score}%</b>
+                      <small>
+                        {new Date(a.finished).toLocaleDateString('en', {
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </small>
+                    </Link>
+                  ))}
+                </div>
+              </>
+            )}
+          </section>
+          {focus}
+        </div>
+      )}
       {companion}
       {updates}
 
@@ -184,8 +226,8 @@ export function Home({
             {avg}% average across {attempts.length} completed{' '}
             {attempts.length === 1 ? 'test' : 'tests'}
           </p>
-          {[...attempts]
-            .sort((a, b) => b.finished - a.finished)
+          {[...recent]
+            .reverse()
             .slice(0, 4)
             .map((a) => (
               <Link className="history-row" href={'/' + a.kind} key={a.id}>

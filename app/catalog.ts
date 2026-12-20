@@ -55,6 +55,7 @@ export type Attempt = {
 };
 export type Store = {
   admin: boolean;
+  manageLearners?: boolean;
   user: string;
   entries: Entry[];
   attempts: Attempt[];
