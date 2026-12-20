@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Palette } from 'lucide-react';
 import Link from './workspace-link';
 import { LittleCat } from './little-cat';
-import { day } from './model';
+
 
 const themes = [
   ['Peach', 'reader', 'calico'],
@@ -63,8 +63,8 @@ export function CatCalendar({
   }, [key]);
   const [name, left, right] =
     themes.find((t) => t[0] === choice) ?? themes[today % themes.length];
-  const current = new Date();
-  const base = month ?? current.getFullYear() * 12 + current.getMonth();
+  const current = new Date(today * 86400000);
+  const base = month ?? current.getUTCFullYear() * 12 + current.getUTCMonth();
   const first = new Date(Math.floor(base / 12), base % 12, 1);
   const length = new Date(
     first.getFullYear(),
@@ -117,7 +117,7 @@ export function CatCalendar({
               href={'/calendar?date=' + iso}
               aria-label={label}
               title={label}
-              aria-current={iso === day() ? 'date' : undefined}
+              aria-current={iso === current.toISOString().slice(0, 10) ? 'date' : undefined}
               data-lesson={scheduled.has(iso)}
               style={
                 i === 0 ? { gridColumnStart: first.getDay() + 1 } : undefined

@@ -101,10 +101,12 @@ function Card({
 
 export default function Workspace({
   page: initialPage,
+  initialDay,
   accountId,
   mongo,
 }: {
   page: string;
+  initialDay: number;
   mongo: boolean;
   accountId: string;
 }) {
@@ -707,7 +709,9 @@ export default function Workspace({
     60,
     Math.ceil(Math.max(...activities.map((item) => item.minutes)) / 60) * 60,
   );
-  const dashboardDate = new Date().toLocaleDateString('en', {
+  const dashboardDay = currentDay || initialDay;
+  const dashboardDate = new Date(dashboardDay * 86400000).toLocaleDateString('en', {
+    timeZone: 'UTC',
     weekday: 'long',
     month: 'long',
     day: 'numeric',
@@ -916,7 +920,8 @@ export default function Workspace({
           profile={profile}
           store={store}
           date={dashboardDate}
-          day={currentDay}
+          day={dashboardDay}
+          pending={pending}
           badges={progress.earned.size}
           streak={currentStreak}
           course={path?.name || ''}
@@ -1678,15 +1683,9 @@ export default function Workspace({
               entries={store?.entries || []}
             />
           )}
-          {pending ? (
-            <div
-              className="workspace-placeholder"
-              role="status"
-              aria-label={'Loading ' + pageTitle}
-            >
-              <div />
-              <div />
-              <div />
+          {pending && page !== 'dashboard' ? (
+            <div className="workspace-sync" role="status">
+              <PawPrint size={18} /> Opening {pageTitle}…
             </div>
           ) : (
             renderPage()

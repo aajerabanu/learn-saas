@@ -16,6 +16,7 @@ import { insights } from './insights';
 import './home.css';
 
 export function Home({
+  pending,
   profile,
   store,
   date,
@@ -36,6 +37,7 @@ export function Home({
   games,
   updates,
 }: {
+  pending: boolean;
   profile: Profile;
   store: Store | null;
   date: string;
@@ -106,12 +108,12 @@ export function Home({
             Welcome back{profile.name ? ', ' + profile.name.split(' ')[0] : ''}
           </h1>
         </div>
-        <Link href="/notifications" className="rewards-link">
+        {!pending && <Link href="/notifications" className="rewards-link">
           <Flame size={18} />
           {streak}-day streak <span />
           <Award size={18} />
           {badges} {badges === 1 ? 'badge' : 'badges'}
-        </Link>
+        </Link>}
       </header>
       <div className="home-grid study-columns">
         <div className="daily-column">
@@ -123,6 +125,11 @@ export function Home({
           dates={guided && !info?.plan.paused ? info?.plan.dates : undefined}
         />
       </div>
+      {pending ? (
+        <div className="workspace-sync" role="status">
+          <ChartNoAxesCombined size={18} /> Updating your study progress…
+        </div>
+      ) : <>
       {week}
       <section className="study-brief">
         <BookOpen size={23} aria-hidden />
@@ -241,6 +248,7 @@ export function Home({
         </section>
       )}
       <div id="games">{games}</div>
+      </>}
     </div>
   );
 }

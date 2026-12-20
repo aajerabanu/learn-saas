@@ -2150,24 +2150,11 @@ a.card:hover {
   .lab-tools {padding:12px}
 }
 
-.workspace-placeholder {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 18px;
-  margin-top: 18px;
-}
-.workspace-placeholder > div {
-  min-height: 190px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: var(--paper);
-  opacity: .65;
-}
-.workspace-placeholder > div:first-child {
-  grid-column: 1 / -1;
-  min-height: 76px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .workspace-placeholder { animation: workspace-wait 1s ease-in-out infinite alternate }
-  @keyframes workspace-wait { to { opacity: .5 } }
+.workspace-sync {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
 }

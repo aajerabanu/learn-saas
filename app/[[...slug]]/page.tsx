@@ -41,6 +41,7 @@ export default async function Page({
   }
   return (
     <Workspace
+      initialDay={Math.floor(Date.now() / 86400000)}
       accountId={accountId}
       mongo={!!process.env.MONGODB_URI}
       key={accountId + page}
