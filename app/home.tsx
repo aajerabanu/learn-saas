@@ -1,3 +1,4 @@
+import { CatCalendar } from './cat-calendar';
 import { useEffect, type ReactNode } from 'react';
 import Link from './workspace-link';
 import {
@@ -149,6 +150,11 @@ export function Home({
             )}
           </div>
         </section>
+        <CatCalendar
+          today={day}
+          user={profile.name}
+          dates={guided && !info?.plan.paused ? info?.plan.dates : undefined}
+        />
         {week}
         <section className="progress-panel">
           <header>

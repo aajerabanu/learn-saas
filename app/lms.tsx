@@ -102,7 +102,15 @@ export function LMS({
   const [selected, select] = useState('');
   const [message, notify] = useState('');
   const [busy, wait] = useState(false);
-  const [date, setDate] = useState(day());
+  const [date, setDate] = useState(() => {
+    const value = params.get('date');
+    return value &&
+      /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      Number.isFinite(Date.parse(value)) &&
+      new Date(value).toISOString().slice(0, 10) === value
+      ? value
+      : day();
+  });
   const [view, setView] = useState('Month');
   const tabs: Record<string, string[]> = {
     notes: ['whiteboard', 'notes', 'bookmarks'],
@@ -991,9 +999,7 @@ export function LMS({
         )
         .map((e) => e.data.date),
       profile.plan?.targets['1'],
-      ...(!profile.plan?.paused
-        ? Object.values(lessonDates)
-        : []),
+      ...(!profile.plan?.paused ? Object.values(lessonDates) : []),
       ...Object.values(profile.plan?.reviews || {})
         .filter((r) => r.level < 5 && r.date > day())
         .map((r) => r.date),

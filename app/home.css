@@ -349,5 +349,43 @@
 .studio .course-summary:before {
   display: none;
 }
-.study-home .studio .home-grid > .course-summary { grid-column: 1 / -1; }
 .studio .week-change {font-size:.88rem; font-weight:600; margin: 12px 0;}
+
+.study-home .studio .home-grid > .kit-calendar {
+  --coat:#ffb586;
+  padding:0 16px 10px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.kit-calendar[data-coat=Lilac] {--coat:#b5a0ff!important}
+.kit-calendar[data-coat=Mint] {--coat:#64d5bd!important}
+.kit-calendar[data-coat=Honey] {--coat:#f7c446!important}
+.kit-sky,.kit-month,.kit-options,.kit-options label {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.kit-sky {
+  margin:0 -16px;
+  padding:14px 6% 12px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--coat) 46%,var(--paper)),color-mix(in srgb,var(--coat) 12%,var(--paper)));
+}
+.kit-sky button.little-cat {width:clamp(42px,5vw,70px);height:48px}
+.kit-time {text-align:center;line-height:1.3}
+.kit-time time {display:block;font-weight:900;font-size:clamp(18px,2vw,28px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kit-time small,.kit-days small {font-size:12px;font-weight:700;color:var(--muted)}
+.kit-days {display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center;row-gap:2px;flex:1}
+.kit-days a,.kit-month button,.kit-options button {
+  display:grid;place-items:center;position:relative;border:0;background:none;color:inherit;
+  font:inherit;font-size:13px;font-weight:750;min-width:32px;min-height:32px;border-radius:12px;cursor:pointer;
+}
+.kit-days a[data-lesson=true]::after {content:'';position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.kit-days a:hover,.kit-month button:hover,.kit-options button:hover {background:var(--soft)}
+.kit-days a[aria-current=date] {background:var(--coat);color:#292136}
+.kit-options {border-top:1px solid var(--border);padding-top:6px;color:var(--accent)}
+.kit-options label {width:auto;flex-direction:row;margin:0}
+.kit-options select {width:auto;min-width:0;padding:4px 6px;font-size:13px;min-height:32px}
+@media(max-width:480px){
+.kit-sky{padding-inline:10px}
+.kit-time small{font-size:10px}
+}
