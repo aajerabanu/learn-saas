@@ -110,9 +110,7 @@ export default function Workspace({
 }) {
   const pathname = usePathname();
   const page =
-    pathname &&
-    !publicPages.includes(initialPage) &&
-    !adminPages.includes(initialPage)
+    pathname && !publicPages.includes(initialPage)
       ? pathname.slice(1) || 'dashboard'
       : initialPage;
   useEffect(() => {
@@ -162,19 +160,35 @@ export default function Workspace({
     }
     return data;
   }
+  const managing = adminPages.includes(page);
+  const [adminData, setAdminData] = useState<Pick<
+    Store,
+    'users' | 'entries'
+  > | null>(null);
+  const readVersion = useRef(0);
   async function refresh() {
-    setStore(
-      await request({
-        op: 'read',
-        directory: page === 'admin/users' || page === 'admin',
-        bank: [
-          'admin',
-          'admin/questions',
-          'admin/assessments',
-          'admin/mock-exams',
-        ].includes(page),
-      }),
-    );
+    const version = ++readVersion.current;
+    const result: Store = await request({
+      op: 'read',
+      directory: managing,
+      bank: managing,
+    });
+    if (version !== readVersion.current) return;
+    // Keep the question bank separate from the learner views.
+    if (managing && result.admin) {
+      setAdminData({
+        users: result.users,
+        entries: result.entries.filter((e) => e.kind === 'questions'),
+      });
+      setStore({
+        ...result,
+        users: [],
+        entries: result.entries.filter((e) => e.kind !== 'questions'),
+      });
+    } else {
+      setAdminData(null);
+      setStore(result);
+    }
     setDbError('');
   }
   const currentDay = useToday();
@@ -444,10 +458,24 @@ export default function Workspace({
     'forgot-password': 'Reset your password',
     'reset-password': 'Choose a new password',
   };
+  // Cookie authentication is already checked by the server page. Fetch the
+  // catalog alongside the profile instead of waiting for a second round trip.
+  const canRead = !publicPage && (!supabase || ready);
+  const needsRead = !store || (managing && store.admin && !adminData);
   useEffect(() => {
-    if (ready && !publicPage)
-      void refresh().catch((e) => setDbError(e.message));
-  }, [ready, publicPage]);
+    if (!canRead || !needsRead) return;
+    let active = true;
+    const timer = setTimeout(() => {
+      void refresh().catch((e) => {
+        if (active) setDbError(e.message);
+      });
+    }, 0);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      readVersion.current++;
+    };
+  }, [canRead, needsRead, managing]);
   if (page === 'login')
     return (
       <Login
@@ -578,14 +606,7 @@ export default function Workspace({
         </Card>
       </div>
     );
-  if (!ready)
-    return (
-      <div className="public">
-        <Brand />
-        <p role="status">Loading your workspace…</p>
-      </div>
-    );
-
+  const pending = !ready || (!store && !dbError);
   const live = store?.entries.filter((e) => e.status === 'published') || [];
   const roadmap = (id: string) =>
     live
@@ -857,7 +878,22 @@ export default function Workspace({
       return store ? (
         <>
           {page === 'revision' && guide}
-          <LMS {...{ page, store, request, refresh, profile, save }} />
+          {managing && store.admin && !adminData ? (
+            !dbError && <p role="status">Loading administration tools…</p>
+          ) : (
+            <LMS
+              {...{ page, request, refresh, profile, save }}
+              store={
+                managing && adminData
+                  ? {
+                      ...store,
+                      users: adminData.users,
+                      entries: [...store.entries, ...adminData.entries],
+                    }
+                  : store
+              }
+            />
+          )}
         </>
       ) : dbError ? null : (
         <p>Loading learning data…</p>
@@ -1494,7 +1530,7 @@ export default function Workspace({
             <span>{pageTitle}</span>
           </div>
           <div className="header-actions">
-            {store && (
+            {ready && store && (
               <StudyClock
                 owner={store.user}
                 page={page}
@@ -1635,15 +1671,27 @@ export default function Workspace({
               </button>
             </div>
           )}
-          {page === 'notifications' && (
+          {!pending && page === 'notifications' && (
             <BadgeShelf
               {...{ profile, progress, save, busy }}
               seed={currentDay}
               entries={store?.entries || []}
             />
           )}
-          {renderPage()}
-          {page !== 'dashboard' && (
+          {pending ? (
+            <div
+              className="workspace-placeholder"
+              role="status"
+              aria-label={'Loading ' + pageTitle}
+            >
+              <div />
+              <div />
+              <div />
+            </div>
+          ) : (
+            renderPage()
+          )}
+          {!pending && page !== 'dashboard' && (
             <footer className="cat-break">
               <PageCat page={page} start={7} count={1} />
               <button

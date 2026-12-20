@@ -2,14 +2,14 @@
 
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
-import { navigation } from './model';
+import { navigation, adminPages } from './model';
 
-// Only switch views that share the signed-in learner's data and permissions.
-const views = new Set(navigation.map(({ id }) => id));
-function learnerView(pathname: string) {
+// Keep the signed-in shell mounted. The server still authorizes every data request.
+const views = new Set([...navigation.map(({ id }) => id), ...adminPages]);
+function workspaceView(pathname: string) {
   const page = pathname.slice(1) || 'dashboard';
   return (
-    (views.has(page) && page !== 'admin') ||
+    views.has(page) ||
     page === 'certifications/clf-c02/plan' ||
     /^learning\/clf-c02\/day\/([1-9]|[1-5]\d|60)$/.test(page)
   );
@@ -20,8 +20,8 @@ export function navigateView(href: string) {
   if (
     url.origin !== location.origin ||
     url.hash ||
-    !learnerView(location.pathname) ||
-    !learnerView(url.pathname)
+    !workspaceView(location.pathname) ||
+    !workspaceView(url.pathname)
   )
     return false;
   if (url.href !== location.href) window.history.pushState(null, '', url.href);

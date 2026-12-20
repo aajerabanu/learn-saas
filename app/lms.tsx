@@ -14,7 +14,7 @@ import { PageCat } from './little-cat';
 import { StudyCat } from './study-cat';
 import { useState, useRef } from 'react';
 import Markdown from 'react-markdown';
-import Link from './workspace-link';
+import Link, { navigateView } from './workspace-link';
 import { day, paths, type Profile } from './model';
 import {
   content,
@@ -380,9 +380,10 @@ export function LMS({
       <select
         aria-label="Manage section"
         value={section || ''}
-        onChange={(e) =>
-          router.push(e.target.value ? '/admin/' + e.target.value : '/admin')
-        }
+        onChange={(e) => {
+          const href = e.target.value ? '/admin/' + e.target.value : '/admin';
+          if (!navigateView(href)) router.push(href);
+        }}
       >
         <option value="">Choose a section</option>
         {Object.entries({
