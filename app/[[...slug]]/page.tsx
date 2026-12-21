@@ -39,9 +39,10 @@ export default async function Page({
   ) {
     const jar = await cookies();
     accountId = jar.get('cp_demo')?.value || '';
-    startStory = page === 'dashboard' && jar.get('english_' + accountId)?.value !== String(dayEnd);
-    if (!signedIn(jar.get('cp_demo')?.value, jar.get('cp_login')?.value))
-      redirect('/login');
+    if (!signedIn(accountId, jar.get('cp_login')?.value)) redirect('/login');
+    startStory = jar.get('english_' + accountId)?.value !== String(dayEnd);
+    // Bookmarked lessons must follow the same first-visit flow as the dashboard.
+    if (startStory && page !== 'dashboard') redirect('/');
   }
   return (
     <Workspace
@@ -49,7 +50,7 @@ export default async function Page({
       initialDay={Math.floor(Date.now() / 86400000)}
       accountId={accountId}
       mongo={!!process.env.MONGODB_URI}
-      key={accountId + page}
+      key={accountId + page + dayEnd}
       page={page}
     />
   );

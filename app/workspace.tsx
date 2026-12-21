@@ -119,14 +119,18 @@ export default function Workspace({
     if (!accountId && initialPage !== 'login') return;
     // Revalidate overnight tabs on the server, including after laptop sleep.
     const deadline = dayEnd;
-    if (deadline <= Date.now()) return;
+    // A device clock ahead of the server must not cause a login reload loop.
+    if (initialPage === 'login' && deadline <= Date.now()) return;
+
     function checkDay() {
       if (!document.hidden && Date.now() >= deadline) location.reload();
     }
-    const timer = window.setTimeout(checkDay, deadline - Date.now() + 50);
+    const timer = window.setTimeout(checkDay, Math.max(0, deadline - Date.now() + 50));
+    window.addEventListener('focus', checkDay);
     document.addEventListener('visibilitychange', checkDay);
     return () => {
       clearTimeout(timer);
+      window.removeEventListener('focus', checkDay);
       document.removeEventListener('visibilitychange', checkDay);
     };
   }, [accountId, initialPage, dayEnd]);
