@@ -186,3 +186,43 @@
     transition: none;
   }
 }
+
+.santa-cap { display:none }
+.cat-login .santa-cap { display:inline }
+body main.cat-login {
+  padding-top:254px;
+  --day-ink:#123e35;
+  --day-mid:#416458;
+  --day-glow:#cce8dc;
+}
+.cat-login .cat-panel {
+  background:#fffbf3;
+  border:2px solid #edce91;
+  box-shadow:0 6px 0 #d3af72,0 28px 55px #021e1c55;
+}
+.cat-login .cat-panel form span {border:1.5px solid #9ab4aa}
+.cat-login .cat-submit {border-color:#89162c;box-shadow:0 4px #76152a}
+.cat-login .page-buddy {color:#fff8e0}
+.cat-login .twinkle {color:#ffdb84}
+.holiday-lights {
+  position:absolute;top:-42px;width:54%;height:96px;
+  display:flex;justify-content:space-around;
+  clip-path:inset(42px 0 -32px);
+  border-bottom:3px solid #082b27;border-radius:50%;
+  pointer-events:none;
+}
+.holiday-lights i {
+  align-self:flex-end;width:12px;height:19px;
+  background:#ffe392;border-radius:50%;border-top:5px solid #082b27;
+  box-shadow:0 3px 13px #ffd57199;transform:translateY(17px);
+}
+.holiday-lights i:nth-child(3n) {background:#ff6571;box-shadow:0 3px 15px #ff504588}
+.holiday-lights i:nth-child(3n+1) {background:#8af2cd}
+.holiday-lights i:nth-child(2),.holiday-lights i:nth-last-child(2) {transform:translateY(1px)}
+.holiday-lights i:nth-child(3),.holiday-lights i:nth-last-child(3) {transform:translateY(8px)}
+.holiday-lights i:first-child,.holiday-lights i:last-child {transform:translateY(-11px)}
+@media(max-width:1000px){
+  .holiday-lights {display:none}
+  .cat-login .kitten {max-width:240px}
+  body main.cat-login {padding-top:225px}
+}

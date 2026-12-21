@@ -64,6 +64,11 @@ export function Kitten({ hide, look }: { hide: boolean; look: number }) {
           fill="none"
           d="M160 120Q149 137 140 124M160 120Q171 137 180 124M69 125L27 118M71 136L32 144M251 125L293 118M249 136L288 144"
         />
+        <g className="santa-cap">
+          <path fill="#c52640" d="M98 44Q119-34 181-25Q220-20 231 11L212 16L190 2L219 49Z"/>
+          <path fill="#fffaf0" d="M99 37Q156 22 216 38C236 42 227 68 211 62Q153 49 104 62C85 67 80 42 99 37Z"/>
+          <circle cx="230" cy="12" r="16" fill="#fffaf0"/>
+        </g>
       </g>
       {[0, 1].map((i) => (
         <g key={i} transform={i ? 'translate(320 0) scale(-1 1)' : ''}>
@@ -136,20 +141,28 @@ export default function Login({
       <div className="cat-brand">
         <CatMark /> CloudPath
       </div>
-      <svg
-        className="sky"
-        viewBox="0 0 1440 400"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          fill="var(--day-tint)"
-          d="M0 20Q150 0 193 157Q340 110 395 280H1050Q1140 130 1240 156Q1280 15 1440 15V400H0Z"
-        />
-        <path
-          fill="color-mix(in srgb, var(--day-tint) 35%, white)"
-          d="M0 155Q112 134 160 250Q300 215 343 346Q510 300 550 400H940Q1000 297 1130 334Q1190 201 1300 247Q1335 152 1440 145V400H0Z"
-        />
+      <div className="holiday-lights" aria-hidden="true">
+        {Array.from({ length: 13 }, (_, i) => <i key={i} />)}
+      </div>
+      <svg className="sky" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <g id="fir">
+            <path fill="#103d36" d="M0 0L-48 94H-28L-74 167H-46L-99 250H99L46 167H74L28 94H48Z"/>
+            <path fill="#e0f5ea" d="M0 0L-32 63L-12 54L0 67L14 54L32 63ZM-49 127Q0 155 49 127L68 158Q0 181-68 158ZM-79 218Q0 246 79 218L99 250Q0 273-99 250Z"/>
+            <path fill="none" stroke="#e5b452" strokeWidth="4" d="M-36 80Q0 104 36 80M-51 180Q0 216 51 180"/>
+            <g fill="#e94550"><circle cx="-19" cy="89" r="8"/><circle cx="32" cy="192" r="9"/></g>
+            <path fill="#ffda79" d="M0-26L6-9L24-9L10 2L16 20L0 10L-16 20L-10 2L-24-9L-6-9Z"/>
+          </g>
+        </defs>
+        {[0,1].map(side => (
+          <g key={side} transform={side ? 'translate(1440 0) scale(-1 1)' : undefined}>
+            <use href="#fir" transform="translate(335 155) scale(.73)" opacity=".65"/>
+            <use href="#fir" transform="translate(40 40) scale(1.25)"/>
+            <use href="#fir" transform="translate(206 112)"/>
+          </g>
+        ))}
+        <path fill="#bcded4" d="M0 277Q400 418 800 329T1440 295V400H0Z"/>
+        <path fill="#fffaf1" d="M0 340Q350 272 740 363Q1080 424 1440 310V400H0Z"/>
       </svg>
       {[12, 25, 76, 87, 18, 81].map((x, i) => (
         <span
@@ -170,7 +183,7 @@ export default function Login({
           hide={focus === 'password' && !show}
           look={focus === 'username' ? look : 0}
         />
-        <h1>Welcome back!</h1>
+        <h1>Happy holidays!</h1>
         <p>Sign in to your learning workspace</p>
         <form onSubmit={submit}>
           <label>
