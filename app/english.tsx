@@ -144,17 +144,31 @@ export function English({
     const next = pages[page + 1];
     if (next) new Image().src = "/english/" + next.image + ".webp";
   }, [pages, page]);
+  const position = page + step + 1;
+  const total = pages.length + 6;
   const picture = reading ? pages[page].image : moral || step === 4 ? 44 : 43;
   const move = (direction: number) => {
     const spread = book.current;
     if (
+      spread &&
+      window.innerWidth <= 760 &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      spread.animate(
+        [
+          { opacity: 0.5, transform: "translateX(" + direction * 12 + "px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 230, easing: "ease-out" },
+      );
+    } else if (
       spread &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       spread.querySelector(".turn-sheet")?.remove();
       const forward = direction > 0;
       const original = spread.querySelector(
-        forward || window.innerWidth <= 760 ? ".leaf" : ".painting",
+        forward ? ".leaf" : ".painting",
       ) as HTMLElement;
       const sheet = original.cloneNode(true) as HTMLElement;
       sheet.inert = true;
@@ -194,7 +208,7 @@ export function English({
             {step === 4 ? "Close" : "Skip for today"}
           </button>
         </header>
-        <div ref={book} className="spread">
+        <div ref={book} className="spread" data-reading={reading}>
           <div className="painting">
             <div
               role="img"
@@ -275,7 +289,7 @@ export function English({
                 )}
                 {page === 0 && (
                   <small className="word-tip">
-                    Hover over or tap a gold word for its meaning.
+                    Tap or hover over a gold word to see its meaning.
                   </small>
                 )}
                 {audio && (
@@ -367,7 +381,16 @@ export function English({
               >
                 <ArrowLeft size={20} />
               </button>
-              <span>{reading ? page + 1 + " / " + pages.length : ""}</span>
+              <div className="book-progress">
+                <span aria-live="polite">
+                  {position} / {total}
+                </span>
+                <progress
+                  aria-label="Daily English progress"
+                  value={position}
+                  max={total}
+                />
+              </div>
               <button
                 className="next"
                 disabled={!!question && !correct}

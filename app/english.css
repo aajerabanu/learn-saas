@@ -2,21 +2,16 @@
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: clamp(12px, 4vw, 52px) 12px;
+  padding: 16px 16px 36px;
+  grid-template-columns: minmax(0, 1fr);
+  font:
+    15px/1.45 "Nunito Variable",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
   background:
     radial-gradient(#ffffff32 1px, transparent 2px) 0 0/35px 35px,
     linear-gradient(135deg, #113e39, #246453);
-}
-.english-day article {
-  background: #fffcf4;
-  color: #193e37;
-  width: min(100%, 680px);
-  border-radius: 26px;
-  padding: clamp(18px, 4vw, 40px);
-  text-align: center;
-  box-shadow:
-    0 6px #e3bb75,
-    0 18px 50px #00252266;
 }
 .english-day header,
 .english-day .choices {
@@ -72,7 +67,8 @@
 }
 .english-day .definition {
   text-align: left;
-  padding: 13px 0;
+  padding: 10px 0;
+  width: 100%;
   border-bottom: 1px solid #e4ddce;
   font-size: 16px;
 }
@@ -83,10 +79,10 @@
   font:
     bold 24px/1.5 Georgia,
     serif;
-  margin: 32px auto;
+  margin: 18px 0 26px;
 }
 .english-day .choices button {
-  flex: 1;
+  flex: 1 1 100px;
   font-size: 17px;
 }
 .english-day .choices button[aria-pressed="true"],
@@ -126,21 +122,23 @@
   }
 }
 .book-frame {
-  width: min(1060px, 96vw);
+  width: min(100%, 1120px, max(860px, 136svh));
   margin: auto;
   color: #423327;
   perspective: 1800px;
 }
 .book-frame > header {
   color: #fff7db;
-  margin: 0 8px 22px;
+  margin: 0 6px 14px;
+  position: relative;
+  z-index: 6;
 }
 .book-frame > header > button {
   color: inherit;
 }
 .spread {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   background: #fff8e6;
   border: 8px solid #9f4334;
   border-radius: 22px;
@@ -151,7 +149,7 @@
     0 12px #ffedc3,
     0 19px #763226,
     0 35px 45px #012a24aa;
-  transform: rotateX(3deg);
+  transform: rotateX(1deg);
   transform-style: preserve-3d;
 }
 .painting {
@@ -178,7 +176,7 @@
   filter: drop-shadow(0 0 4px #ffe770);
 }
 .leaf {
-  padding: clamp(20px, 3vw, 44px);
+  padding: clamp(16px, 3svh, 32px) clamp(20px, 2.6vw, 38px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -192,14 +190,14 @@
     bold clamp(26px, 2.6vw, 38px) / 1.12 Georgia,
     serif;
   color: #88382b;
-  margin: 15px 0 0;
+  margin: 6px 0 12px;
   outline: none;
 }
 .english-day .leaf .passage {
   font:
-    clamp(19px, 1.65vw, 24px) / 1.6 Georgia,
+    clamp(18px, min(1.65vw, 2.65svh), 23px) / 1.55 Georgia,
     serif;
-  margin: 18px 0;
+  margin: 12px 0;
 }
 .leaf .narrator,
 .leaf footer,
@@ -219,7 +217,7 @@
 }
 .leaf footer {
   margin-top: auto;
-  padding-top: 22px;
+  padding-top: 14px;
   width: 100%;
   justify-content: space-between;
   color: #775335;
@@ -252,53 +250,6 @@
       opacity: 1;
       transform: translateY(-12px) rotate(25deg);
     }
-  }
-}
-@media (max-width: 760px) {
-  .book-frame {
-    width: calc(100vw - 28px);
-  }
-  .book-frame > header {
-    font-size: 12px;
-    gap: 4px;
-    margin: 0 0 8px;
-  }
-  .book-frame > header > span {
-    display: none;
-  }
-  .spread {
-    grid-template-columns: 1fr;
-    transform: none;
-    border-width: 5px;
-    perspective: 1100px;
-  }
-  .painting {
-    background: none;
-    padding: 14px 0 0;
-  }
-  .painting > div {
-    width: min(55vw, 215px);
-    border-radius: 50%;
-  }
-  .leaf {
-    background: transparent;
-    padding: 12px 18px 20px;
-  }
-  .leaf .narrator .little-cat {
-    width: 52px;
-    height: 40px;
-  }
-  .leaf h1 {
-    margin-top: 6px;
-  }
-  .english-day .leaf .passage {
-    margin: 12px 0;
-    font-size: 18px;
-    line-height: 1.45;
-  }
-  .leaf footer button.next {
-    font-size: 14px;
-    padding: 12px;
   }
 }
 .book-frame .english-clock .study-clock > button {
@@ -407,4 +358,160 @@
 }
 .story-moral b {
   color: #843a26;
+}
+
+.english-day,
+.english-day * {
+  box-sizing: border-box;
+}
+.english-day button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.english-day button:disabled {
+  cursor: default;
+}
+.leaf footer button:first-child:disabled {
+  opacity: 0.38;
+}
+.english-day button:focus-visible {
+  outline: 3px solid #d98924;
+  outline-offset: 3px;
+}
+.english-day .leaf {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.leaf .book-progress {
+  flex: 1;
+  max-width: 100px;
+  text-align: center;
+  font-size: 13px;
+}
+.leaf .book-progress progress {
+  margin: 4px 0 0;
+  height: 6px;
+}
+.leaf .read {
+  min-height: 44px;
+  font-size: 14px;
+}
+.leaf .definition strong {
+  color: #88382b;
+  font-size: 18px;
+}
+.leaf [role="status"] {
+  color: #275345;
+  margin: 18px 0 8px;
+  font-weight: 650;
+}
+.leaf .word-tip {
+  font-size: 13px;
+}
+.leaf .choices button {
+  min-height: 46px;
+  padding: 10px;
+  border-radius: 12px;
+}
+.leaf footer button:first-child {
+  display: grid;
+  place-items: center;
+}
+.leaf .narrator .little-cat {
+  margin: 0;
+  width: 56px;
+  height: 44px;
+}
+@media (max-width: 760px) {
+  .english-day {
+    padding: 8px 10px 32px;
+    align-items: start;
+  }
+  .book-frame {
+    width: min(100%, 550px);
+    margin: 0 auto;
+  }
+  .book-frame > header {
+    margin: 0 2px 8px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .book-frame > header > span {
+    display: none;
+  }
+  .book-frame .english-clock .study-clock > button {
+    padding: 8px 10px;
+  }
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    transform: none;
+    border: 4px solid #973f30;
+    border-radius: 18px;
+  }
+  .painting {
+    padding: 16px 0 10px;
+    background: radial-gradient(ellipse at top, #ffdfac, transparent 75%);
+  }
+  .painting > div {
+    width: min(76vw, 32svh, 330px);
+    border-radius: 18px;
+  }
+  .spread[data-reading="false"] .painting > div {
+    width: min(45vw, 19svh, 180px);
+  }
+  .english-day .leaf {
+    padding: 4px clamp(14px, 4.5vw, 26px) 16px;
+    background: transparent;
+  }
+  .leaf .narrator {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .leaf .narrator .little-cat {
+    width: 42px;
+    height: 34px;
+  }
+  .leaf h1 {
+    font-size: clamp(23px, 6.4vw, 30px);
+    margin: 4px 0 8px;
+  }
+  .english-day .leaf .passage {
+    font-size: 18px;
+    line-height: 1.46;
+    margin: 4px 0 12px;
+  }
+  .leaf footer {
+    gap: 8px;
+  }
+  .leaf footer button.next {
+    font-size: 14px;
+    padding: 12px;
+    min-height: 46px;
+  }
+  .leaf .book-progress {
+    max-width: 72px;
+  }
+  .leaf .choices {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .leaf .sentence {
+    font-size: 21px;
+    margin: 10px 0 16px;
+  }
+  .leaf .story-moral {
+    padding: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .book-frame {
+    perspective: none;
+  }
+  .book-frame .english-clock .study-clock .card {
+    position: absolute;
+    inset: calc(100% + 6px) auto auto 0;
+    transform: none;
+    width: min(305px, calc(100vw - 28px));
+  }
 }
