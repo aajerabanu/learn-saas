@@ -1,20 +1,103 @@
-import { useState, useRef, useEffect } from 'react';
-import { LittleCat } from './little-cat';
-import { stories } from './english-stories';
-import './english.css';
-import { Volume2, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { useId, useLayoutEffect, useState, useRef, useEffect } from "react";
+import { LittleCat } from "./little-cat";
+import { stories } from "./english-stories";
+import "./english.css";
+import { Volume2, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 
 const friends = [
-  ['reader', 'Maple'],
-  ['snow', 'Luna'],
-  ['tuxedo', 'Oreo'],
-  ['calico', 'Mochi'],
-  ['cloud', 'Bean'],
-  ['nap', 'Misty'],
-  ['point', 'Chai'],
-  ['quote', 'Cocoa'],
-  ['game', 'Peaches'],
+  ["reader", "Maple"],
+  ["snow", "Luna"],
+  ["tuxedo", "Oreo"],
+  ["calico", "Mochi"],
+  ["cloud", "Bean"],
+  ["nap", "Misty"],
+  ["point", "Chai"],
+  ["quote", "Cocoa"],
+  ["game", "Peaches"],
 ] as const;
+
+const everyday: Record<string, string> = {
+  seat: "A place to sit",
+  folded: "Bent over to make it smaller",
+  apron: "Cloth you wear to keep your clothes clean",
+  batter: "A wet mix used to make dosa",
+  album: "A book of photos",
+  golden: "Yellow like gold",
+  crispy: "Makes a crunch when you bite it",
+  balcony: "A small outdoor space above the ground",
+  cushions: "Soft pillows for a seat",
+  trunk: "An elephant’s long nose",
+  basket: "A container for carrying things",
+  practised: "Did something again to get better",
+  curtain: "Cloth that hides the stage",
+  purr: "A soft, happy sound a cat makes",
+  hum: "Sing with your mouth closed",
+  tune: "The music of a song",
+  brave: "Doing something even when you feel scared",
+  coins: "Small round pieces of money",
+  bridge: "A way across a river or road",
+  signs: "Boards that tell you a shop’s name",
+  bakery: "A shop that makes and sells bread",
+  closed: "Not open",
+  envelope: "A paper cover for a letter",
+  aloud: "So others can hear",
+  ready: "All set to start",
+  pedal: "The part of a bike you push with your foot",
+  shoelace: "A string you tie on a shoe",
+  knot: "A place where a string is tied",
+  paw: "An animal’s foot",
+  path: "A small way to walk along",
+  helpers: "People or animals who help",
+  tyre: "The rubber ring around a wheel",
+};
+
+function Word({ word, meaning }: { word: string; meaning: string }) {
+  const [open, show] = useState(false);
+  const id = useId();
+  const ref = useRef<HTMLSpanElement>(null);
+  const place = () => {
+    const tip = ref.current;
+    if (!tip) return;
+    tip.style.marginLeft = "0px";
+    const rect = tip.getBoundingClientRect();
+    tip.style.marginLeft =
+      Math.max(
+        12 - rect.left,
+        Math.min(0, window.innerWidth - 12 - rect.right),
+      ) + "px";
+  };
+  useLayoutEffect(() => {
+    if (!open) return;
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [open]);
+  return (
+    <span
+      className="word-help"
+      onMouseEnter={() => show(true)}
+      onMouseLeave={() => show(false)}
+    >
+      <button
+        aria-describedby={id}
+        onFocus={() => show(true)}
+        onBlur={() => show(false)}
+        onClick={(e) => {
+          e.currentTarget.focus();
+          show(true);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") show(false);
+        }}
+      >
+        {word}
+      </button>
+      <span ref={ref} id={id} role="tooltip" hidden={!open}>
+        {meaning}
+      </span>
+    </span>
+  );
+}
 
 export function English({
   clock,
@@ -26,17 +109,17 @@ export function English({
   finish: () => void;
 }) {
   const day = Math.floor(dayEnd / 86400000);
-  const { title, text, words, lesson } = stories[day % stories.length];
+  const { title, pages, words, lesson } = stories[day % stories.length];
   const [spot, name] = friends[day % friends.length];
   const [page, turn] = useState(0);
-  const [back, reverse] = useState(false);
+  const book = useRef<HTMLDivElement>(null);
   const [step, go] = useState(0);
-  const [answer, pick] = useState('');
+  const [answer, pick] = useState("");
   const [playing, play] = useState(false);
   const [audio, enable] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (!('speechSynthesis' in window)) return;
+    if (!("speechSynthesis" in window)) return;
     enable(true);
     return () => speechSynthesis.cancel();
   }, [step, page]);
@@ -46,17 +129,53 @@ export function English({
   }, [step, page]);
   const question = words[step - 1];
   const correct = answer === question?.[0];
+  const meanings: Record<string, string> = {
+    ...everyday,
+    ...Object.fromEntries(words.map(([word, meaning]) => [word, meaning])),
+  };
   const pattern = new RegExp(
-    '(' + words.map((w) => w[0]).join('|') + ')',
-    'gi',
+    "\\b(" + Object.keys(meanings).join("|") + ")\\b",
+    "gi",
   );
-  const reading = step === 0 && page < text.length;
-  const picture = reading ? day % stories.length : step === 4 ? 8 : 7;
+  const passage = pages[page]?.text;
+  const reading = step === 0 && page < pages.length;
+  const picture = reading ? pages[page].image : step === 4 ? 44 : 43;
   const move = (direction: number) => {
-    reverse(direction < 0);
+    const spread = book.current;
+    if (
+      spread &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      spread.querySelector(".turn-sheet")?.remove();
+      const forward = direction > 0;
+      const original = spread.querySelector(
+        forward || window.innerWidth <= 760 ? ".leaf" : ".painting",
+      ) as HTMLElement;
+      const sheet = original.cloneNode(true) as HTMLElement;
+      sheet.inert = true;
+      sheet.setAttribute("aria-hidden", "true");
+      sheet.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      sheet.classList.add("turn-sheet");
+      sheet.style.transformOrigin = forward ? "left center" : "right center";
+      Object.assign(sheet.style, {
+        left: original.offsetLeft + "px",
+        top: original.offsetTop + "px",
+        width: original.offsetWidth + "px",
+        height: original.offsetHeight + "px",
+      });
+      spread.append(sheet);
+      const animation = sheet.animate(
+        [
+          { transform: "rotateY(0deg)" },
+          { transform: "rotateY(" + (forward ? -180 : 180) + "deg)" },
+        ],
+        { duration: 620, easing: "ease-in-out" },
+      );
+      animation.onfinish = () => sheet.remove();
+    }
     play(false);
-    pick('');
-    if (step === 0 && page + direction <= text.length) turn(page + direction);
+    pick("");
+    if (step === 0 && page + direction <= pages.length) turn(page + direction);
     else go(step + direction);
   };
   return (
@@ -66,75 +185,79 @@ export function English({
           <span>Daily English · 2–3 min</span>
           <div className="english-clock">{clock}</div>
           <button onClick={finish}>
-            {step === 4 ? 'Close' : 'Skip for today'}
+            {step === 4 ? "Close" : "Skip for today"}
           </button>
         </header>
-        <div className="spread">
+        <div ref={book} className="spread">
           <div className="painting">
             <div
               role="img"
               aria-label={
                 reading
-                  ? title + ' with Nila and her kitten'
+                  ? title + ", scene " + (page + 1)
                   : step === 4
-                    ? 'Nila hugs the kitten at sunset'
-                    : 'Nila and the kitten read together'
+                    ? "Nila hugs the kitten at sunset"
+                    : "Nila and the kitten read together"
               }
-              style={{
-                backgroundPosition:
-                  [0.6, 50, 99.4][picture % 3] +
-                  '% ' +
-                  [0.6, 50, 99.4][Math.floor(picture / 3)] +
-                  '%',
-              }}
+              style={{ backgroundImage: "url(/english/" + picture + ".webp)" }}
             >
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <Sparkles
                   key={i}
                   aria-hidden
                   style={{
-                    left: [14, 78, 62, 26, 90, 47][i] + '%',
-                    top: [17, 9, 78, 86, 63, 14][i] + '%',
-                    animationDelay: -i * 0.57 + 's',
+                    left: [14, 78, 62, 26, 90, 47][i] + "%",
+                    top: [17, 9, 78, 86, 63, 14][i] + "%",
+                    animationDelay: -i * 0.57 + "s",
                   }}
                 />
               ))}
             </div>
           </div>
-          <section
-            key={page + '-' + step}
-            className={'leaf ' + (back ? 'reverse' : '')}
-          >
+          <section key={page + "-" + step} className="leaf">
             <div className="narrator">
               <LittleCat spot={spot} />
               <b>
                 {reading
-                  ? 'Story time with ' + name
+                  ? "Story time with " + name
                   : step === 4
-                    ? 'Well done! · ' + name
+                    ? "Well done! · " + name
                     : step
-                      ? 'Word game · ' + step + '/3'
-                      : 'Word corner'}
+                      ? "Word game · " + step + "/3"
+                      : "Word corner"}
               </b>
             </div>
             <h1 tabIndex={-1} ref={heading}>
               {reading
                 ? title
                 : step === 0
-                  ? 'Three everyday words'
+                  ? "Three everyday words"
                   : step === 4
-                    ? 'One thing to remember'
-                    : 'Fill in the blank'}
+                    ? "One thing to remember"
+                    : "Fill in the blank"}
             </h1>
             {reading && (
               <>
                 <p className="passage">
-                  {text[page]
+                  {passage
                     .split(pattern)
                     .map((part, i) =>
-                      i % 2 ? <mark key={i}>{part}</mark> : part,
+                      i % 2 ? (
+                        <Word
+                          key={i}
+                          word={part}
+                          meaning={meanings[part.toLowerCase()]}
+                        />
+                      ) : (
+                        part
+                      ),
                     )}
                 </p>
+                {page === 0 && (
+                  <small className="word-tip">
+                    Hover over or tap a gold word for its meaning.
+                  </small>
+                )}
                 {audio && (
                   <button
                     className="read"
@@ -144,8 +267,8 @@ export function English({
                         play(false);
                         return;
                       }
-                      const voice = new SpeechSynthesisUtterance(text[page]);
-                      voice.lang = 'en-IN';
+                      const voice = new SpeechSynthesisUtterance(passage);
+                      voice.lang = "en-IN";
                       voice.rate = 0.83;
                       voice.onend = () => play(false);
                       voice.onerror = () => play(false);
@@ -153,8 +276,8 @@ export function English({
                       speechSynthesis.speak(voice);
                     }}
                   >
-                    <Volume2 size={17} />{' '}
-                    {playing ? 'Stop reading' : 'Read this page'}
+                    <Volume2 size={17} />{" "}
+                    {playing ? "Stop reading" : "Read this page"}
                   </button>
                 )}
               </>
@@ -165,13 +288,13 @@ export function English({
                 <div className="definition" key={word}>
                   <strong>{word}</strong> · {meaning}
                   <br />
-                  <em>{example.replace('___', word)}</em>
+                  <em>{example.replace("___", word)}</em>
                 </div>
               ))}
             {question && (
               <>
                 <p className="sentence">
-                  {question[2].replace('___', correct ? answer : '_____')}
+                  {question[2].replace("___", correct ? answer : "_____")}
                 </p>
                 <div className="choices">
                   {[0, 1, 2].map((i) => {
@@ -190,12 +313,12 @@ export function English({
                 </div>
                 <p role="status">
                   {correct
-                    ? 'You got it! ' + answer + ' · ' + question[1]
+                    ? "You got it! " + answer + " · " + question[1]
                     : answer
-                      ? 'Try again. Look for a word that means “' +
+                      ? "Try again. Look for a word that means “" +
                         question[1].toLowerCase() +
-                        '”.'
-                      : 'Choose a word, then say the sentence aloud.'}
+                        "”."
+                      : "Choose a word, then say the sentence aloud."}
                 </p>
               </>
             )}
@@ -203,7 +326,7 @@ export function English({
               <>
                 <p className="sentence">{lesson}</p>
                 <p>
-                  Before you go, try saying a sentence of your own with{' '}
+                  Before you go, try saying a sentence of your own with{" "}
                   <strong>{words[0][0]}</strong>.
                 </p>
               </>
@@ -216,23 +339,23 @@ export function English({
               >
                 <ArrowLeft size={20} />
               </button>
-              <span>{reading ? page + 1 + ' / ' + text.length : ''}</span>
+              <span>{reading ? page + 1 + " / " + pages.length : ""}</span>
               <button
                 className="next"
                 disabled={!!question && !correct}
                 onClick={() => (step === 4 ? finish() : move(1))}
               >
                 {reading
-                  ? page === text.length - 1
-                    ? 'New words'
-                    : 'Turn page'
+                  ? page === pages.length - 1
+                    ? "New words"
+                    : "Turn page"
                   : [
-                      'Play word game',
-                      'Next word',
-                      'Next word',
-                      'Takeaway',
-                      'Dashboard',
-                    ][step]}{' '}
+                      "Play word game",
+                      "Next word",
+                      "Next word",
+                      "Takeaway",
+                      "Dashboard",
+                    ][step]}{" "}
                 <ArrowRight size={17} />
               </button>
             </footer>

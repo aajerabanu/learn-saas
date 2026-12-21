@@ -1,144 +1,267 @@
 export const stories = [
   {
-    title: 'The seat by the window',
-    text: [
-      'Every morning, Nila saved me a seat by the kitchen window. From there I could count the buses, watch the birds and keep an eye on the milk jug. It was a very important job for a cat.',
-      'One rainy morning, a new girl stood outside our gate. She held a school bag over her head. “That’s Meera,” Nila whispered. “She just moved here. I want to invite her in, but what if she says no?”',
-      'I pushed my nose against the glass. Meera waved. Nila opened the door a little. “Would you like to wait inside?” she asked. “We can share my umbrella when the bus comes.”',
-      'Meera smiled. “Thank you! I was hoping to meet someone in my class.” There was only one empty chair. Well, almost empty. I stretched, hopped down and offered her my seat.',
-      'The next morning, two girls were waiting for me. Between them was a little box with a folded towel inside. My new seat was warm, soft and just high enough to see the milk jug.',
+    title: "The seat by the window",
+    pages: [
+      {
+        image: 0,
+        text: "I am Nila’s cat. I have a seat by the window. Every morning, I sit there and count the buses. One, two, three! Can you see the blue bus?",
+      },
+      {
+        image: 1,
+        text: "Today it is raining. A girl is at our gate. “That’s Meera,” says Nila. “She is new here. I want to invite her in. What if she says no?”",
+      },
+      {
+        image: 2,
+        text: "I put my nose on the glass. Meera waves at me. Nila opens the door. “Come in! When the bus comes, we can share my red umbrella.”",
+      },
+      {
+        image: 3,
+        text: "“Thank you!” says Meera. “Is that seat empty?” Nila looks at me. I look at my warm chair. Oh, well. I jump down. Meera sits by the window.",
+      },
+      {
+        image: 4,
+        text: "The next morning, the girls have a gift for me. It is a box with a folded towel inside. I climb in. I can still see the buses. And now I have two friends to count them with!",
+      },
     ],
     words: [
-      ['invite', 'Ask someone to join you', 'Can we ___ Sam to dinner?'],
-      ['share', 'Use something together', 'Let’s ___ this umbrella.'],
-      ['empty', 'With nothing inside', 'My water bottle is ___.'],
+      ["invite", "Ask someone to join you", "Can we ___ Sam to dinner?"],
+      ["share", "Use something together", "Let’s ___ this umbrella."],
+      ["empty", "With nothing inside", "My water bottle is ___."],
     ],
-    lesson: 'A simple invitation can help someone feel at home.',
+    lesson: "Ask someone new to join you. It can help them feel at home.",
   },
   {
-    title: 'One more dosa',
-    text: [
-      'On Sunday morning, Nila tied on an apron that nearly reached her toes. “Today I’m making breakfast for Grandma,” she told me. I sat by the kitchen door, ready to taste anything that fell on the floor.',
-      'Grandma showed her how to pour the batter onto the warm pan. Nila moved the spoon in a circle. Her first dosa looked like a sock. The next one had a hole in the middle.',
-      '“Mine never look like yours,” Nila said. She put down the spoon. Grandma opened an old photo album. There was a picture of a little girl holding a plate. On it was something shaped like a fish.',
-      '“Is that you?” asked Nila. Grandma nodded. “My very first dosa. Shall we try again? This time, spread the batter gently.”',
-      'Nila took a slow breath. She made a small circle and waited until the edges turned golden. Grandma folded it in half. “Who gets this one?” she asked.',
-      '“You do,” said Nila. “And I’ll take the sock. It has the crispiest toes!”',
+    title: "One more dosa",
+    pages: [
+      {
+        image: 5,
+        text: "Nila puts on a big apron. It goes all the way down to her feet! “I want to make a dosa for Grandma,” she tells me. I sit down to watch.",
+      },
+      {
+        image: 6,
+        text: "Grandma shows Nila how to pour the batter into a pan. Nila makes a circle with a spoon. Oh dear! Her first dosa looks like a sock.",
+      },
+      {
+        image: 7,
+        text: "“My dosa looks so funny,” says Nila. Grandma opens an old photo album. In one photo, a little girl holds a plate. On it is a dosa shaped like a fish!",
+      },
+      {
+        image: 8,
+        text: "“Is that you?” asks Nila. Grandma smiles. “Yes. That was my first dosa. Let’s try again. This time, spread the batter gently. Start in the middle.”",
+      },
+      {
+        image: 9,
+        text: "Nila moves the spoon in small circles. She waits until the edges turn golden. Grandma folds the dosa in half. “Who gets this one?” she asks.",
+      },
+      {
+        image: 10,
+        text: "“You do!” says Nila. “I want the sock.” She takes a bite. Crunch! “The toes are so crispy!” A tiny bit falls on the floor. I get a taste too.",
+      },
     ],
     words: [
       [
-        'pour',
-        'Make liquid flow from a container',
-        'Please ___ the milk into my cup.',
+        "pour",
+        "Tip a cup so the drink comes out",
+        "Please ___ the milk into my cup.",
       ],
       [
-        'spread',
-        'Cover a surface with a thin layer',
-        'Can you ___ butter on my toast?',
+        "spread",
+        "Move something over an area",
+        "Can you ___ butter on my toast?",
       ],
-      ['gently', 'With care and little force', 'Close the door ___, please.'],
+      ["gently", "Softly and with care", "Close the door ___, please."],
     ],
-    lesson: 'Give yourself another try while you are still learning.',
+    lesson: "Give yourself another try while you are still learning.",
   },
   {
-    title: 'The missing library book',
-    text: [
-      'Nila and I had a mystery to solve. A book about a flying elephant was missing. Today was the day to return it to the library, and the school bus would arrive in ten minutes.',
-      '“I always keep my books on this shelf,” Nila said. She looked behind the dictionaries. I checked under the sofa. We found a pencil, two marbles and a biscuit that was much too old to eat.',
-      '“Wait,” she said. “What did we do yesterday?” We had read the book on the balcony. Then it started to rain. Nila brought the cushions inside while I ran to hide from the thunder.',
-      'I sniffed the pile of cushions. Something hard pressed against my nose. Nila lifted the top cushion. A long grey trunk was peeking out!',
-      'At the library, Nila asked to borrow a new book. When we got home, she put a small basket beside the balcony door. She wrote “Library books” on a card and tied it to the handle.',
-      'I checked the basket for comfort. Plenty of room for a book and one small cat.',
+    title: "The missing library book",
+    pages: [
+      {
+        image: 11,
+        text: "Where is Nila’s book? It has a flying elephant on the cover. We need to return it to the library today. The school bus will be here soon!",
+      },
+      {
+        image: 12,
+        text: "“I put my books on this shelf,” says Nila. No book there. I look under the sofa. I find a pencil and a very old biscuit. No elephant.",
+      },
+      {
+        image: 13,
+        text: "“Where did we read it yesterday?” asks Nila. Now I remember! We sat on the balcony. Then it began to rain. Nila ran inside with the cushions.",
+      },
+      {
+        image: 14,
+        text: "I push my nose between two cushions. Something hard is in there. Nila lifts a cushion. A long grey trunk sticks out. We found our flying elephant!",
+      },
+      {
+        image: 15,
+        text: "At the library, Nila gives the book back. “May I borrow another one?” she asks. On the way home, she has an idea. “Let’s keep all our library books in one place.”",
+      },
+      {
+        image: 16,
+        text: "Nila puts a basket by the door. She puts her new book inside. I climb in to test it. Just right! There is room for one book and one small cat.",
+      },
     ],
     words: [
-      ['return', 'Give something back', 'I must ___ this book today.'],
+      ["return", "Give something back", "I must ___ this book today."],
       [
-        'shelf',
-        'A flat board for keeping things on',
-        'The bowls are on the top ___.',
+        "shelf",
+        "A flat board for keeping things on",
+        "The bowls are on the top ___.",
       ],
-      ['borrow', 'Use something and give it back later', 'May I ___ your pen?'],
+      ["borrow", "Use something and give it back later", "May I ___ your pen?"],
     ],
-    lesson: 'When you lose something, retrace your steps.',
+    lesson: "When you lose something, think about where you last used it.",
   },
   {
-    title: 'A quiet kind of music',
-    text: [
-      'Nila was going to sing at school. She practised in the garden, on the stairs and once into a wooden spoon. I knew every word, although my version had a few extra meows.',
-      'On the morning of the show, she stood behind the curtain. “I feel nervous,” she said. “What if I forget the first line?” Her hands were shaking a little.',
-      'I curled up beside her shoes. She bent down to listen to my purr. We took one slow breath together. Then she heard a familiar sound from the front row. Her little brother was humming the tune.',
-      '“Could you hum the beginning with me?” she asked him. He nodded so hard that his glasses slipped down his nose.',
-      'The curtain opened. A tiny hum floated across the hall. Nila found the first word, then the second. By the last line, her brother was singing too.',
-      'On our way home, Nila said, “I was still scared when I started.” I rubbed my head against her hand. She had sung anyway.',
+    title: "A quiet kind of music",
+    pages: [
+      {
+        image: 17,
+        text: "Nila loves to sing. Today she practised her song in the garden. She sang into a wooden spoon. I sang too. My part went, “Meow, meow, meow!”",
+      },
+      {
+        image: 18,
+        text: "It is time for the school show. Nila stands behind a red curtain. “I feel nervous,” she says. “What if I forget the first word?”",
+      },
+      {
+        image: 19,
+        text: "I sit by her feet. Nila picks me up to listen to my purr. We take a slow breath together. Then we hear a familiar sound. Who is singing so softly?",
+      },
+      {
+        image: 20,
+        text: "It is her little brother! “Will you hum the first part with me?” Nila asks. He nods so hard that his glasses slip down his nose.",
+      },
+      {
+        image: 39,
+        text: "The curtain opens. Her brother starts the tune. Nila sings one word, then two. Soon she is singing the whole song. By the last line, her brother is singing too.",
+      },
+      {
+        image: 21,
+        text: "On our way home, Nila says, “I was still scared when I started.” I rub my head against her hand. I think she was brave. She felt scared and sang anyway.",
+      },
     ],
     words: [
       [
-        'nervous',
-        'Worried about what might happen',
-        'I feel ___ before a test.',
+        "nervous",
+        "Worried about what might happen",
+        "I feel ___ before a test.",
       ],
-      ['listen', 'Pay attention to a sound', 'Please ___ to this song.'],
-      ['familiar', 'Something you recognise', 'That voice sounds ___.'],
+      ["listen", "Pay attention to a sound", "Please ___ to this song."],
+      ["familiar", "Something you know already", "That voice sounds ___."],
     ],
-    lesson: 'You can feel nervous and still take the first step.',
+    lesson: "You can feel nervous and still take the first step.",
   },
   {
-    title: 'The shop with no sign',
-    text: [
-      'Nila had five coins and a shopping list. Dad needed lemons for lunch. “Go to the fruit shop near the bridge,” he said. I followed her, hoping the fish shop was nearby.',
-      'At the bridge, three little shops stood in a row. All their signs were gone. A painter was washing the boards before giving them a fresh coat of blue paint.',
-      '“Which shop sells lemons?” Nila asked him. “The one beside the bakery,” he said. Nila looked around. “Sorry, could you repeat that slowly?”',
-      '“Beside the bakery,” he said, pointing to a window full of bread. “That means next to it.” Now Nila knew where to go.',
-      'The fruit seller counted out four lemons and gave her some change. On the way back, a boy stopped us. “Where can I buy bread?” he asked.',
-      '“Right beside the fruit shop,” Nila said with a grin. Then she pointed to the window, just as the painter had done. I finally spotted the fish shop. It was closed.',
+    title: "The shop with no sign",
+    pages: [
+      {
+        image: 22,
+        text: "Dad gives Nila five coins. “Please buy four lemons for lunch,” he says. “The fruit shop is near the bridge.” I go with her. I hope there is a fish shop too!",
+      },
+      {
+        image: 23,
+        text: "We see three shops by the bridge. Where are the signs? A man is painting them blue. How will we find the fruit shop now?",
+      },
+      {
+        image: 24,
+        text: "“Which shop sells lemons?” Nila asks the man. “The one beside the bakery,” he says. He speaks fast. Nila takes a breath. “Please could you repeat that slowly?”",
+      },
+      {
+        image: 25,
+        text: "“Beside the bakery,” he says slowly. He points to a window full of bread. “See that shop? The fruit shop is right next to it.” Now we know where to go!",
+      },
+      {
+        image: 40,
+        text: "The fruit seller gives Nila four lemons. She pays with her five coins. He gives her one coin back as change. Nila puts it safely in her pocket.",
+      },
+      {
+        image: 26,
+        text: "A boy asks us where to buy bread. “Right beside the fruit shop,” says Nila. She points to the bakery, just as the man showed her. And look! I found the fish shop. Oh no. It is closed!",
+      },
     ],
     words: [
-      ['beside', 'Next to', 'Come and sit ___ me.'],
-      ['repeat', 'Say something again', 'Could you ___ your name?'],
+      ["beside", "Next to", "Come and sit ___ me."],
+      ["repeat", "Say something again", "Could you ___ your name?"],
       [
-        'change',
-        'Money given back after you pay',
-        'Here is your receipt and your ___.',
+        "change",
+        "Money given back after you pay",
+        "Here is your receipt and your ___.",
       ],
     ],
-    lesson: 'Ask someone to repeat a word when you need to hear it again.',
+    lesson: "Ask someone to repeat a word when you need to hear it again.",
   },
   {
-    title: 'A letter for tomorrow',
-    text: [
-      'Nila found a bright yellow envelope under her pillow. My paw prints were all over it. I had been keeping it safe since breakfast, which is quite a long time for a cat.',
-      'Inside was a note from her older sister. “Write down one thing you would like to do tomorrow. Keep it small enough to finish before dinner.”',
-      'Nila wanted to read a whole English book. She counted the pages. There were ninety! “Maybe I can begin with just one page,” she said. She wrote her plan on the back of the note.',
-      'The next afternoon, Nila read the first page aloud to me. She stopped at a long word. There was a picture of a rabbit holding a carrot. “Is that word hungry?” she guessed. Her sister helped her sound it out. She was right!',
-      'Nila drew a tiny carrot on the note to remind her of the word. Then she folded the paper and slipped it into the book.',
-      '“Same time tomorrow?” she asked. I was already sitting on page two.',
+    title: "A letter for tomorrow",
+    pages: [
+      {
+        image: 27,
+        text: "Nila finds a yellow envelope under her pillow. It has little paw prints on it. Yes, those are mine! I kept it safe all morning.",
+      },
+      {
+        image: 28,
+        text: "There is a note inside. It is from her big sister. “What would you like to do tomorrow? Pick one thing you can finish before dinner.”",
+      },
+      {
+        image: 29,
+        text: "Nila wants to read a book in English. It has ninety pages! “I can begin with just one page,” she says. She writes her plan on the note.",
+      },
+      {
+        image: 30,
+        text: "The next day, Nila reads aloud to me. She stops at a new word. In the picture, a rabbit wants a carrot. “Is the word hungry?” she asks. Her sister smiles. “Yes!”",
+      },
+      {
+        image: 31,
+        text: "Nila draws a little carrot on the note to remind her of the word. Then she folds the paper and puts it inside the book. Now she can find her place tomorrow.",
+      },
+      {
+        image: 32,
+        text: "“Same time tomorrow?” she asks. I am already sitting on page two. I am ready for more! I wonder what that rabbit will eat next.",
+      },
     ],
     words: [
-      ['finish', 'Complete something', 'I will ___ my homework before dinner.'],
-      ['begin', 'Start', 'Let’s ___ with a short story.'],
-      ['remind', 'Help someone remember', 'Please ___ me to call Grandma.'],
+      ["finish", "Complete something", "I will ___ my homework before dinner."],
+      ["begin", "Start", "Let’s ___ with a short story."],
+      ["remind", "Help someone remember", "Please ___ me to call Grandma."],
     ],
-    lesson: 'Choose one small thing you can finish today.',
+    lesson: "Choose one small thing you can finish today.",
   },
   {
-    title: 'The long way home',
-    text: [
-      'Nila and I were walking home when we saw a little boy beside a red bicycle. His shoelace had caught in the pedal. He tugged at it, but the knot only got tighter.',
-      '“Can I help?” Nila asked. The boy nodded. Nila asked him to hold the bicycle steady. She looked closely at the knot. I sat on the loose end of the lace. Apparently that was not helpful.',
-      '“Move a little, please,” she said. I moved one paw. “The other one too!” At last she could pull the lace free.',
-      '“Thank you,” said the boy. “I’m late for my first drawing class. Do you know a shortcut to the park?” Nila showed him the path behind the post office.',
-      'A week later we found a drawing tucked into our gate. It showed a girl, a bicycle and a very large orange cat wearing a medal. Underneath, the boy had written, “For my two helpers.”',
-      'Nila laughed. “What did you do to earn a medal?” Well, I did move both paws.',
+    title: "The long way home",
+    pages: [
+      {
+        image: 33,
+        text: "We see a boy with a red bike. He cannot move his foot. His shoelace is stuck in the pedal. He pulls. The knot gets tighter.",
+      },
+      {
+        image: 41,
+        text: "“Can I help?” asks Nila. The boy nods. “Please hold the bike steady,” she says. She looks at the knot. I sit on the loose end of the lace.",
+      },
+      {
+        image: 34,
+        text: "“Move a little, please,” Nila says to me. I lift one paw. “The other one too!” I lift it. Now she can pull the lace free.",
+      },
+      {
+        image: 35,
+        text: "“Thank you!” says the boy. “I’m late for my drawing class. Is there a shortcut to the park?” Nila points to a little path behind the post office.",
+      },
+      {
+        image: 21,
+        text: "As we walk home, Nila says, “I’m glad we asked him what he needed. I thought he had a flat tyre.” I look back down the path. The boy is riding again!",
+      },
+      {
+        image: 44,
+        text: "Nila gives me a hug. “Two little helpers,” she says. “But what did you do?” I look up at her. Well, I did move both paws!",
+      },
     ],
     words: [
-      ['steady', 'Still and balanced', 'Hold the ladder ___ for me.'],
-      ['loose', 'Not tight', 'This button is ___.'],
+      ["steady", "Still and balanced", "Hold the ladder ___ for me."],
+      ["loose", "Not tight", "This button is ___."],
       [
-        'shortcut',
-        'A quicker way to get somewhere',
-        'We took a ___ through the park.',
+        "shortcut",
+        "A quicker way to get somewhere",
+        "We took a ___ through the park.",
       ],
     ],
-    lesson: 'Ask what someone needs before you try to help.',
+    lesson: "Ask what someone needs before you try to help.",
   },
 ] as const;
