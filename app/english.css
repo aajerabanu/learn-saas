@@ -109,6 +109,230 @@
 .english-day header button {
   text-decoration: underline;
 }
-.english-clock {display:flex;justify-content:center;min-height:40px;color:var(--text)}
-.english-clock .study-clock .card {text-align:left}
-@media(min-width:661px){.english-clock .study-clock .card {left:50%;right:auto;transform:translateX(-50%)}}
+.english-clock {
+  display: flex;
+  justify-content: center;
+  min-height: 40px;
+  color: var(--text);
+}
+.english-clock .study-clock .card {
+  text-align: left;
+}
+@media (min-width: 661px) {
+  .english-clock .study-clock .card {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+.book-frame {
+  width: min(1060px, 96vw);
+  margin: auto;
+  color: #423327;
+  perspective: 1800px;
+}
+.book-frame > header {
+  color: #fff7db;
+  margin: 0 8px 22px;
+}
+.book-frame > header > button {
+  color: inherit;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff8e6;
+  border: 8px solid #9f4334;
+  border-radius: 22px;
+  box-shadow:
+    0 3px #e7c69a,
+    0 6px #fff0cd,
+    0 8px #ba996c,
+    0 12px #ffedc3,
+    0 19px #763226,
+    0 35px 45px #012a24aa;
+  transform: rotateX(3deg);
+  transform-style: preserve-3d;
+}
+.painting {
+  display: grid;
+  place-items: center;
+  padding: 4%;
+  background: linear-gradient(90deg, transparent 86%, #ad865634 98%, #89694669);
+}
+.painting > div {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background-image: url(/nila.png);
+  background-size: 306% 306%;
+  border-radius: 45% 45% 9px 9px / 12% 12% 9px 9px;
+  box-shadow:
+    0 0 0 4px #fffdf5,
+    0 0 0 5px #d9b77c;
+}
+.painting svg {
+  position: absolute;
+  color: #fff8ba;
+  fill: #ffda77;
+  filter: drop-shadow(0 0 4px #ffe770);
+}
+.leaf {
+  padding: clamp(20px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: linear-gradient(90deg, #cdb18a, #f4e7c8 3%, #fffaf0 12%, #fff9e9);
+  border-radius: 0 14px 14px 0;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+.leaf h1 {
+  font:
+    bold clamp(26px, 2.6vw, 38px)/1.12 Georgia,
+    serif;
+  color: #88382b;
+  margin: 15px 0 0;
+  outline: none;
+}
+.english-day .leaf .passage {
+  font:
+    clamp(19px, 1.65vw, 24px)/1.6 Georgia,
+    serif;
+  margin: 18px 0;
+}
+.leaf .narrator,
+.leaf footer,
+.leaf button.read,
+.leaf button.next {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.leaf .narrator {
+  color: #38634c;
+}
+.leaf .narrator .little-cat {
+  width: 68px;
+  height: 54px;
+  padding: 0;
+}
+.leaf footer {
+  margin-top: auto;
+  padding-top: 22px;
+  width: 100%;
+  justify-content: space-between;
+  color: #775335;
+  font-weight: 800;
+}
+.leaf footer button.next {
+  margin: 0;
+  width: auto;
+  padding: 12px 18px;
+}
+.leaf .choices {
+  width: 100%;
+}
+.leaf footer button:first-child {
+  border: 1px solid #ccb993;
+  padding: 11px;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    animation: leaf-turn 0.6s ease-out;
+  }
+  .leaf.reverse {
+    animation-name: leaf-back;
+  }
+  .painting svg {
+    animation: glints 3.4s ease-in-out infinite;
+  }
+  @keyframes leaf-turn {
+    from {
+      transform: rotateY(-105deg);
+      filter: brightness(0.65);
+    }
+  }
+  @keyframes leaf-back {
+    from {
+      transform: rotateY(-60deg);
+      opacity: 0.25;
+    }
+  }
+  @keyframes glints {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-12px) rotate(25deg);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .book-frame {
+    width: calc(100vw - 28px);
+  }
+  .book-frame > header {
+    font-size: 12px;
+    gap: 4px;
+    margin: 0 0 8px;
+  }
+  .book-frame > header > span {
+    display: none;
+  }
+  .spread {
+    grid-template-columns: 1fr;
+    transform: none;
+    border-width: 5px;
+    perspective: 1100px;
+  }
+  .painting {
+    background: none;
+    padding: 14px 0 0;
+  }
+  .painting > div {
+    width: min(55vw, 215px);
+    border-radius: 50%;
+  }
+  .leaf {
+    background: transparent;
+    padding: 12px 18px 20px;
+  }
+  .leaf .narrator .little-cat {
+    width: 52px;
+    height: 40px;
+  }
+  .leaf h1 {
+    margin-top: 6px;
+  }
+  .english-day .leaf .passage {
+    margin: 12px 0;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .leaf footer button.next {
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+.book-frame .english-clock .study-clock > button {
+  color: #154839;
+  background: #fff8e6;
+  border-radius: 20px;
+  padding: 8px 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leaf .narrator .little-cat svg {
+    animation: story-peek 4s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes story-peek {
+    0%, 65%, 100% { transform: none; }
+    75% { transform: translateY(-5px) rotate(-8deg); }
+    88% { transform: rotate(5deg); }
+  }
+}
