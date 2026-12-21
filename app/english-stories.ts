@@ -704,6 +704,367 @@ export const stories = [
     why: "Nila gave her things a home. In the morning she knew where to look.",
     advice: "Before bed, put three things you need tomorrow in one place.",
   },
+  {
+    title: "Ten swings each",
+    pages: [
+      {
+        image: 97,
+        text: "Nila runs to the park. She wants to fly up high on the swing. But there is a long line of children. “Will I ever get a turn?” she asks.",
+      },
+      {
+        image: 98,
+        text: "A boy in a striped shirt joins the line behind her. “Let’s count ten swings each,” he says. Nila asks the other children. They all agree. Soon everyone is counting together.",
+      },
+      {
+        image: 99,
+        text: "At last Nila sits on the swing. She can see over the fence! “Eight, nine, ten!” the boy calls. Nila wants just one more ride. Then she sees his face.",
+      },
+      {
+        image: 100,
+        text: "Nila lets the swing slow down and steps off. “Your turn!” she says. The boy smiles. “Can you count for me?” This time Nila counts slowly so he can enjoy every swing.",
+      },
+    ],
+    words: [
+      [
+        "line",
+        "People waiting one behind another",
+        "We stood in a ___ for tickets.",
+      ],
+      ["agree", "Say yes to the same plan", "We both ___ to take turns."],
+      [
+        "fence",
+        "A low wall made of wood or wire",
+        "The ball went over the ___.",
+      ],
+    ],
+    lesson: "A fair rule matters even when it’s your turn to stop.",
+    why: "Nila remembered how long the wait felt. She kept her promise even though she wanted another ride.",
+    advice: "Decide how to take turns before you start a game.",
+  },
+  {
+    title: "A page in two pieces",
+    pages: [
+      {
+        image: 101,
+        text: "Nila opens her library book. Two pages stick together. She pulls hard. Rip! A corner of the page comes off in her hand.",
+      },
+      {
+        image: 102,
+        text: "At the library, Nila holds the book close. She could put it back quietly. But what about the next reader? “I tore this page,” she tells the librarian. “Can we fix it?”",
+      },
+      {
+        image: 103,
+        text: "“Thank you for bringing both pieces,” says the librarian. She puts the corner back in place. Nila holds the book still while the librarian uses special tape to repair it.",
+      },
+      {
+        image: 104,
+        text: "“Look!” says Nila. “The tiger has his tail again!” She slips a bookmark between the pages. Next time she will open the book gently, one page at a time.",
+      },
+    ],
+    words: [
+      [
+        "corner",
+        "The place where two edges meet",
+        "Write your name in the top ___.",
+      ],
+      ["repair", "Fix something broken", "Can we ___ this chair?"],
+      [
+        "bookmark",
+        "A strip that keeps your place in a book",
+        "I made a ___ from a card.",
+      ],
+    ],
+    lesson: "Tell the truth while there’s still time to help.",
+    why: "Nila felt worried, but showing both pieces made it easier to fix the book.",
+    advice:
+      "If you break something, tell the owner what happened and offer to help.",
+  },
+  {
+    title: "The coin jar",
+    pages: [
+      {
+        image: 105,
+        text: "In a shop window, Nila sees a little wooden toy. It costs ten coins. “I think I have enough!” she tells Dad. They walk home to check.",
+      },
+      {
+        image: 106,
+        text: "Nila empties her purse. She counts the coins twice. Seven. She needs three more. “I could buy a smaller toy now,” she says. But she keeps thinking about the wooden one.",
+      },
+      {
+        image: 107,
+        text: "Nila puts the seven coins in a jar. Each week she decides to save one coin from her pocket money. She draws three little circles and colours one each time she adds a coin.",
+      },
+      {
+        image: 108,
+        text: "Three weeks later, Nila takes the jar to the shop. Ten coins! The shopkeeper hands her the toy. At home, Nila draws a new circle. “What shall I save for next?”",
+      },
+    ],
+    words: [
+      ["enough", "As much as you need", "Do we have ___ rice for dinner?"],
+      ["purse", "A small bag for money", "I keep my coins in a ___."],
+      ["save", "Keep something to use later", "I want to ___ some money."],
+    ],
+    lesson: "Waiting is easier when you can see your progress.",
+    why: "Each coloured circle showed Nila that she was getting closer to her goal.",
+    advice: "Draw three circles for a small goal. Colour one after each step.",
+  },
+  {
+    title: "The tower that stayed up",
+    pages: [
+      {
+        image: 109,
+        text: "Nila puts one block on top of another. Her kitten watches from the floor. “One more,” says Nila. The tower begins to shake.",
+      },
+      {
+        image: 110,
+        text: "Down come the blocks! The kitten jumps. Nila looks at the pile. “That’s the third time,” she says. “What keeps going wrong?” She notices the smallest block is at the bottom.",
+      },
+      {
+        image: 111,
+        text: "Nila tries a different plan. She puts the long blocks side by side to make a wide base. Then she stacks the smaller ones on top. This time she pauses after each block.",
+      },
+      {
+        image: 112,
+        text: "The last block goes on. The tower stands! Nila lies down to look at it from the floor. “The secret was down here,” she tells the kitten. “I kept looking at the top!”",
+      },
+    ],
+    words: [
+      ["tower", "A tall building or stack", "We built a ___ of cups."],
+      ["wide", "Measuring a lot from side to side", "The road is very ___."],
+      [
+        "base",
+        "The bottom that holds something up",
+        "The lamp has a heavy ___.",
+      ],
+    ],
+    lesson: "When the same thing keeps going wrong, try changing one thing.",
+    why: "Nila looked at the bottom of the tower and changed how she started.",
+    advice:
+      "Think of something you find hard. What could you try differently next time?",
+  },
+  {
+    title: "A game for two",
+    pages: [
+      {
+        image: 113,
+        text: "A new girl sits by the playground wall. Nila walks over. “Hi, I’m Nila. What’s your name?” The girl gives a small smile. “Tara,” she says.",
+      },
+      {
+        image: 114,
+        text: "“Would you like to play?” Nila offers her a ball. Tara shakes her head. For a moment, Nila thinks Tara wants to be alone. Then Tara points to a box.",
+      },
+      {
+        image: 115,
+        text: "Inside are sticks of coloured chalk. “I like drawing,” says Tara. “Can you draw a road?” Nila draws a long line. Tara adds a bend and a tiny house.",
+      },
+      {
+        image: 116,
+        text: "Soon the road runs past a shop, a pond and a school. “Where does it end?” asks Nila. Tara draws two girls by a wall. “Right here, where we met!”",
+      },
+    ],
+    words: [
+      [
+        "offers",
+        "Holds something out for someone to take",
+        "Mum ___ me an apple.",
+      ],
+      [
+        "chalk",
+        "A soft stick used for drawing",
+        "We drew stars with blue ___.",
+      ],
+      ["bend", "A place where a road turns", "The bus went around the ___."],
+    ],
+    lesson: "Someone can say no to a game and still want a friend.",
+    why: "Tara wanted to draw. When Nila gave her a chance to choose, they made a game together.",
+    advice: "Ask a friend, “What would you like to do today?”",
+  },
+  {
+    title: "The next stop",
+    pages: [
+      {
+        image: 117,
+        text: "Nila climbs onto a bus with Mum. On the seat beside her is a brown wallet. She looks around. No one is sitting there.",
+      },
+      {
+        image: 118,
+        text: "“Mum, someone left this behind,” Nila says. “Shall we look inside?” Mum shakes her head. “It belongs to someone else. Let’s give it to the conductor.”",
+      },
+      {
+        image: 119,
+        text: "Mum hands it to the conductor. “We found it on the back seat,” Nila explains. At the next stop, a woman runs up to the bus. “Did anyone find my wallet?”",
+      },
+      {
+        image: 120,
+        text: "“What does it look like?” asks the conductor. “Brown, with a tiny green star on the back.” He turns it over. There is the star! The woman hugs the wallet to her chest. “Thank you!”",
+      },
+    ],
+    words: [
+      [
+        "wallet",
+        "A small case for money and cards",
+        "I put the card in my ___.",
+      ],
+      [
+        "conductor",
+        "The person who checks tickets on a bus",
+        "The ___ gave me a ticket.",
+      ],
+      [
+        "stop",
+        "A place where a bus picks up people",
+        "We got off at the next ___.",
+      ],
+    ],
+    lesson:
+      "You can help someone without looking through their private things.",
+    why: "Nila remembered where she found the wallet. That was enough to help the conductor.",
+    advice:
+      "If you find a bag, leave it closed and tell a trusted adult where it is.",
+  },
+  {
+    title: "The quiet drum",
+    pages: [
+      {
+        image: 121,
+        text: "Boom, tap, tap! Nila is learning a new beat on her drum. Tonight she wants to play it for her family. She starts again. Boom, tap…",
+      },
+      {
+        image: 122,
+        text: "Dad peeks in. “Your baby sister just fell asleep,” he whispers. Nila puts the drum down. “But I still mix up the last two taps. How can I practise?”",
+      },
+      {
+        image: 123,
+        text: "Nila sees a cushion on the bed. She taps it with her hands. Almost no sound! She can still feel the beat in her fingers. Slowly, she gets the last two taps right.",
+      },
+      {
+        image: 124,
+        text: "After dinner, Nila plays the whole song. Her baby sister claps twice at the end. “Did you hear that?” Nila laughs. “She knows the last two taps too!”",
+      },
+    ],
+    words: [
+      [
+        "beat",
+        "The steady sound you tap along to in music",
+        "Clap with the ___.",
+      ],
+      ["asleep", "Sleeping", "The baby is ___."],
+      [
+        "practise",
+        "Do something again to get better",
+        "I ___ my song every day.",
+      ],
+    ],
+    lesson:
+      "You can make room for someone else’s needs and still work on your own goal.",
+    why: "The cushion let Nila keep playing while her sister slept.",
+    advice:
+      "When you need different things, ask, “What could work for both of us?”",
+  },
+  {
+    title: "A little stretch of sand",
+    pages: [
+      {
+        image: 125,
+        text: "Nila goes to the beach with Dad. She wants to collect shells. Instead, the first thing she sees is a plastic bottle. Then another. And another.",
+      },
+      {
+        image: 126,
+        text: "“We can’t clean the whole beach,” Nila says. Dad points to two rocks. “What about the sand between those rocks?” He opens a bag and gives her a pair of gloves.",
+      },
+      {
+        image: 127,
+        text: "They pick up empty plastic bottles together. Nila spots some broken glass and stops. She leaves it alone. Dad tells a beach worker where it is. Then they take their bottles to the recycling bin.",
+      },
+      {
+        image: 128,
+        text: "At sunset they sit between the rocks. The sand is clear. A tiny shell shines beside Nila’s foot. “There you are!” she says. She leaves it for the next visitor to find.",
+      },
+    ],
+    words: [
+      ["collect", "Gather things together", "I like to ___ shells."],
+      [
+        "gloves",
+        "Covers for your hands and fingers",
+        "I wear ___ in the garden.",
+      ],
+      ["sunset", "The time the sun goes down", "The sky turned orange at ___."],
+    ],
+    lesson: "A small job done well can make a real difference.",
+    why: "Nila picked a part of the beach she could care for safely with Dad.",
+    advice:
+      "Choose one small space at home and leave it better than you found it.",
+  },
+  {
+    title: "Grandma’s flower",
+    pages: [
+      {
+        image: 129,
+        text: "Grandma sits by the front door with a bowl of white rice flour. “Can I make the kolam today?” asks Nila. Grandma smiles. “Let’s start with dots.”",
+      },
+      {
+        image: 130,
+        text: "Nila draws a row of dots. Then she joins two with a line. It comes out crooked. She tries to rub it away. “Wait,” says Grandma. “Look at it from here.”",
+      },
+      {
+        image: 131,
+        text: "Nila moves beside Grandma. The line looks like the side of a leaf. “Can you draw a curve on the other side?” Grandma asks. Nila does. Now the leaf has a tip.",
+      },
+      {
+        image: 132,
+        text: "They add a flower in the middle and more leaves around it. Dad stops at the door. “Which part did you draw first?” Nila points proudly to the little leaf that started as a crooked line.",
+      },
+    ],
+    words: [
+      ["row", "Things placed in a line", "We planted a ___ of beans."],
+      ["crooked", "Not straight", "The picture on the wall is ___."],
+      ["curve", "A smooth bend in a line", "Draw a ___ around the dot."],
+    ],
+    lesson: "A different view can help you see a new idea.",
+    why: "When Nila sat beside Grandma, the line she wanted to erase looked like a leaf.",
+    advice: "Before you start over, ask someone what they see in your work.",
+  },
+  {
+    title: "The journey of a grain",
+    pages: [
+      {
+        image: 133,
+        text: "Nila stands beside a golden field. The plants move in the wind. “Where is the rice?” she asks Grandma. “I can see only grass!”",
+      },
+      {
+        image: 134,
+        text: "A farmer bends a stalk so Nila can see the little grains at the top. He opens one. Inside its dry coat is a grain of rice. “So small!” says Nila.",
+      },
+      {
+        image: 135,
+        text: "At home, Grandma stirs a pot of sweet pongal. Nila looks at the rice. “How many hands helped make this?” Together they count the people who grew it, carried it, sold it and cooked it.",
+      },
+      {
+        image: 136,
+        text: "The family sits down to eat. Nila asks for a small serving first. “I can always ask for more,” she says. Before she takes a bite, she thinks of the farmer and the golden field.",
+      },
+    ],
+    words: [
+      [
+        "field",
+        "An open area of land where crops can grow",
+        "We walked past a rice ___.",
+      ],
+      [
+        "grain",
+        "One small seed of rice or wheat",
+        "A ___ of rice fell on the table.",
+      ],
+      [
+        "serving",
+        "The amount of food given to one person",
+        "May I have a small ___?",
+      ],
+    ],
+    lesson: "Remember the work behind an ordinary meal.",
+    why: "Seeing where rice grows helped Nila understand why every spoonful matters.",
+    advice: "At your next meal, thank someone who helped make it.",
+  },
 ] as const;
 
 // Start the winter reading calendar on 22 December, after The shop with no sign.
