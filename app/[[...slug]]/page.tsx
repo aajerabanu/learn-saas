@@ -33,16 +33,19 @@ export default async function Page({
     ].includes(page)
   )
     notFound();
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    (!publicPages.includes(page) || page === 'onboarding')
-  ) {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
     const jar = await cookies();
-    accountId = jar.get('cp_demo')?.value || '';
-    if (!signedIn(accountId, jar.get('cp_login')?.value)) redirect('/login');
-    startStory = jar.get('english_' + accountId)?.value !== String(dayEnd);
-    // Bookmarked lessons must follow the same first-visit flow as the dashboard.
-    if (startStory && page !== 'dashboard') redirect('/');
+    const id = jar.get('cp_demo')?.value || '';
+    const authenticated = signedIn(id, jar.get('cp_login')?.value);
+    if (page === 'welcome') redirect(authenticated ? '/' : '/login');
+    if (page === 'login' && authenticated) redirect('/');
+    if (page !== 'login') {
+      if (!authenticated) redirect('/login');
+      accountId = id;
+      startStory = jar.get('english_' + accountId)?.value !== String(dayEnd);
+      // Bookmarked lessons must follow the same first-visit flow as the dashboard.
+      if (startStory && page !== 'dashboard') redirect('/');
+    }
   }
   return (
     <Workspace
