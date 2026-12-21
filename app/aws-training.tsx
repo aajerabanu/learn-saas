@@ -169,7 +169,7 @@ export function TrainingMap({
     <section className="card stack aws-map">
       <h2>Official AWS training by study day</h2>
       <p>
-        Find the AWS course, lab or exam practice that goes with each CloudPath
+        Find the AWS course, lab or exam practice that goes with each
         lesson. Sign in on AWS to enroll. Progress here is self-reported and
         shared across days that use the same course.
       </p>

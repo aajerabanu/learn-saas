@@ -437,7 +437,7 @@ export function enrich(rows, owner, examId) {
         questions: ids.join('\n'),
         unscored: ids.slice(50).join('\n'),
         instructions:
-          'Mixed review of all 19 objectives using CloudPath practice scenarios. 50 scored and 15 unscored questions. Practice percentages are independent of AWS scaled scores.',
+          'Mixed review of all 19 objectives using Aajera Space’s practice scenarios. 50 scored and 15 unscored questions. Practice percentages are independent of AWS scaled scores.',
       },
     });
   }

@@ -316,7 +316,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
           <section className="card stack">
             <h2>AWS DevOps Engineer</h2>
             <p>
-              CloudPath’s suggested order. The foundational exam is optional.
+              Aajera Space’s suggested order. The foundational exam is optional.
               Build hands-on experience before professional certification.
             </p>
             <strong>
@@ -463,7 +463,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
             </div>
             <p>
               Valid for three years. Local taxes and exchange rates can affect
-              the fee. CloudPath practice percentages use a different scale from
+              the fee. Aajera Space’s practice percentages use a different scale from
               AWS exam scores.
             </p>
             <div className="actions">
@@ -558,7 +558,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
                 </b>
               </header>
               <p>
-                CloudPath study outline based on the AWS exam guide. Percentages
+                Aajera Space’s study outline based on the AWS exam guide. Percentages
                 show exam weight. Select a day to open its lesson. A check marks
                 a completed day.
               </p>
@@ -603,7 +603,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
               ))}
               <small>
                 Source · AWS Certified Cloud Practitioner Exam Guide (CLF-C02).
-                Lesson order and day numbers are specific to CloudPath.
+                Lesson order and day numbers are specific to Aajera Space’s.
               </small>
             </article>
           )}
@@ -1950,7 +1950,7 @@ export function Guide({ page, store, profile, save, request, refresh }: Props) {
         ) : (
           <section className="card stack">
             <h2>{readiness}% · Exam readiness</h2>
-            <p>CloudPath study indicator. AWS uses a separate scaled score.</p>
+            <p>Aajera Space’s study indicator. AWS uses a separate scaled score.</p>
             {factors.map(([label, value, w]) => (
               <Meter
                 key={label}

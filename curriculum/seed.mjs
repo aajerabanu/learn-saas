@@ -83,7 +83,7 @@ export function seed(owner) {
       random: 'yes',
       difficulty: mock ? 'Intermediate' : 'Beginner',
       instructions: mock
-        ? 'Original CloudPath practice. 50 scored and 15 unscored items. Percentages are independent of AWS scaled scores.'
+        ? 'Original Aajera Space’s practice. 50 scored and 15 unscored items. Percentages are independent of AWS scaled scores.'
         : 'Choose one answer unless the question requests two. Select both correct answers to receive credit.',
       unscored: mock ? ids.slice(50).join('\n') : '',
     });

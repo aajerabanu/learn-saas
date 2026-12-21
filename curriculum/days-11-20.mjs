@@ -1,4 +1,4 @@
-// CloudPath original exercises. Each lab extends the existing numbered worksheet.
+// Aajera Space’s original exercises. Each lab extends the existing numbered worksheet.
 export const secondTen = [
   {
     focus: '3.2 · Regions, zones and edge locations',

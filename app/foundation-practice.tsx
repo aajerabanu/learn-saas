@@ -213,7 +213,7 @@ export function ExamSource({
   if (!item) return null;
   return (
     <div className="exam-origin">
-      <span>CloudPath practice</span>
+      <span>Aajera Space’s practice</span>
       <strong>Exam year unverified</strong>
       {!compact && (
         <details>

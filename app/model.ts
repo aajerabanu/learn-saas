@@ -26,23 +26,23 @@ import {
 
 // The first destination in each section is its sidebar entry point.
 export const sections = [
-  { group: 'CloudPath', label: 'Dashboard', pages: ['dashboard'] },
+  { group: 'Aajera Space’s', label: 'Dashboard', pages: ['dashboard'] },
   {
-    group: 'CloudPath',
+    group: 'Aajera Space’s',
     label: 'Certifications',
     pages: ['certifications', 'career-path', 'certifications/clf-c02'],
   },
   {
-    group: 'CloudPath',
+    group: 'Aajera Space’s',
     label: 'Official syllabus',
     pages: ['certifications/clf-c02/syllabus'],
   },
   {
-    group: 'CloudPath',
+    group: 'Aajera Space’s',
     label: 'Study plan',
     pages: ['roadmap', 'goals', 'calendar'],
   },
-  { group: 'CloudPath', label: 'Daily lesson', pages: ['daily'] },
+  { group: 'Aajera Space’s', label: 'Daily lesson', pages: ['daily'] },
   {
     group: 'Practice',
     label: 'Exam practice',
@@ -148,7 +148,7 @@ export const paths = [
   {
     id: 'devops',
     name: 'DevOps Foundations',
-    provider: 'CloudPath',
+    provider: 'Aajera Space’s',
     level: 'Foundational',
     stages: [
       'DevOps Foundations',

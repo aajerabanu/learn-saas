@@ -265,7 +265,7 @@ export const sixthTen = [
   {
     focus: '1.1 · First timed simulation',
     theory:
-      'Mock 1 contains 65 items in 90 minutes. Treat each as scored. Separate hard constraints from preferences and check how many answers are requested. CloudPath percentages measure practice performance and cannot predict a scaled AWS result.',
+      'Mock 1 contains 65 items in 90 minutes. Treat each as scored. Separate hard constraints from preferences and check how many answers are requested. Aajera Space’s percentages measure practice performance and cannot predict a scaled AWS result.',
     architect:
       'Eliminate designs that violate required availability or recovery constraints before comparing price.',
     developer:

@@ -208,7 +208,7 @@ export function Tutor({
           <small>
             {result.model
               ? 'AI response · Check linked references'
-              : 'Offline lesson search · CloudPath practice'}
+              : 'Offline lesson search · Aajera Space’s practice'}
           </small>
           <p>{result.body}</p>
           {result.answer && (

@@ -1,7 +1,7 @@
 {
   "name": "cloudpath",
   "version": "1.0.0",
-  "description": "CloudPath learning workspace",
+  "description": "Aajera Space’s learning workspace",
   "scripts": {
     "whiteboard": "node scripts/build-whiteboard.mjs",
     "predev": "npm run whiteboard",

@@ -152,7 +152,7 @@ export default function Login({
       {newYear && <div className="fireworks" aria-hidden="true"><i/><i/><i/></div>}
       <PageCat page="login" />
       <div className="cat-brand">
-        <CatMark /> AajeraSpace
+        <CatMark /> Aajera Space’s
       </div>
       <div className="holiday-lights" aria-hidden="true">
         {Array.from({ length: 13 }, (_, i) => <i key={i} />)}
@@ -197,7 +197,7 @@ export default function Login({
           look={focus === 'username' ? look : 0}
         />
         <h1>{newYear ? 'Happy New Year 2027!' : 'Merry Christmas!'}</h1>
-        <p>Sign in to CloudPath</p>
+        <p>Sign in to Aajera Space’s</p>
         <form onSubmit={submit}>
           <label>
             {hosted ? 'Email' : 'Username'}

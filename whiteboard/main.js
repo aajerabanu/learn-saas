@@ -6,7 +6,7 @@ const box = document.querySelector('#boards');
 if (!frame?.dataset.owner) {
   const link=document.createElement('a');
   link.href='/notes?tab=whiteboard';
-  link.textContent='Open your CloudPath Notebook';
+  link.textContent='Open Aajera Space’s Notebook';
   box.append(link);
 } else {
   const owner=frame.dataset.owner;
