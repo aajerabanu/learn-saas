@@ -615,11 +615,6 @@ export default function Workspace({
     );
   }
 
-  if (story && page === 'dashboard') return <English dayEnd={dayEnd} finish={()=>{
-    document.cookie = 'english_' + accountId + '=' + dayEnd + '; Path=/; SameSite=Lax; Expires=' + new Date(dayEnd).toUTCString();
-    setStory(false);
-    window.scrollTo(0,0);
-  }}/>;
   if (loadError)
     return (
       <div className="public">
@@ -637,6 +632,49 @@ export default function Workspace({
     );
   const pending = !ready || (!store && !dbError);
   const live = store?.entries.filter((e) => e.status === 'published') || [];
+  const readingStory = story && page === 'dashboard';
+  const clock = ready && store && (
+    <StudyClock
+      owner={store.user}
+      page={readingStory ? 'english' : page}
+      path={readingStory ? 'general' :
+        page.startsWith('learning/') ||
+        page.startsWith('certifications/clf-c02/') ||
+        page === 'knowledge-base'
+          ? live.find(
+              (e) =>
+                e.kind === 'certifications' &&
+                e.id.endsWith(':clf:path'),
+            )?.id || profile.path
+          : profile.path
+      }
+      sessions={profile.sessions}
+      blocked={!!panel}
+      sync={async (row) => {
+        if (!mongo)
+          return save({
+            ...profile,
+            sessions: mergeTime(profile.sessions, [row]),
+          });
+        const result = await request({ op: 'studyTime', ...row });
+        if (!result.session) return false;
+        setProfile((prev) => ({
+          ...prev,
+          sessions: mergeTime(prev.sessions, [result.session]),
+        }));
+        celebrateStudy({
+          ...profile,
+          sessions: mergeTime(profile.sessions, [result.session]),
+        });
+        return true;
+      }}
+    />
+  );
+  if (readingStory) return <English clock={clock} dayEnd={dayEnd} finish={()=>{
+    document.cookie = 'english_' + accountId + '=' + dayEnd + '; Path=/; SameSite=Lax; Expires=' + new Date(dayEnd).toUTCString();
+    setStory(false);
+    window.scrollTo(0,0);
+  }}/>;
   const roadmap = (id: string) =>
     live
       .filter((e) => e.kind === 'roadmaps' && e.data.path === id)
@@ -1562,43 +1600,7 @@ export default function Workspace({
             <span>{pageTitle}</span>
           </div>
           <div className="header-actions">
-            {ready && store && (
-              <StudyClock
-                owner={store.user}
-                page={page}
-                path={
-                  page.startsWith('learning/') ||
-                  page.startsWith('certifications/clf-c02/') ||
-                  page === 'knowledge-base'
-                    ? live.find(
-                        (e) =>
-                          e.kind === 'certifications' &&
-                          e.id.endsWith(':clf:path'),
-                      )?.id || profile.path
-                    : profile.path
-                }
-                sessions={profile.sessions}
-                blocked={!!panel}
-                sync={async (row) => {
-                  if (!mongo)
-                    return save({
-                      ...profile,
-                      sessions: mergeTime(profile.sessions, [row]),
-                    });
-                  const result = await request({ op: 'studyTime', ...row });
-                  if (!result.session) return false;
-                  setProfile((prev) => ({
-                    ...prev,
-                    sessions: mergeTime(prev.sessions, [result.session]),
-                  }));
-                  celebrateStudy({
-                    ...profile,
-                    sessions: mergeTime(profile.sessions, [result.session]),
-                  });
-                  return true;
-                }}
-              />
-            )}
+            {clock}
             <button
               className="search-button"
               onClick={() => setPanel('search')}

@@ -17,8 +17,9 @@ type Props = {
 };
 
 export function StudyClock(props: Props) {
-  const { owner, page, path, blocked } = props;
-  const eligible = !!path && tracksStudy(page);
+  const { owner, page, blocked } = props;
+  const path = props.path || 'general';
+  const eligible = tracksStudy(page);
   const latest = useRef(props);
   useEffect(() => {
     latest.current = props;
@@ -141,9 +142,7 @@ export function StudyClock(props: Props) {
         eligible &&
         visible &&
         !idle &&
-        !blocked &&
-        !paused &&
-        !document.querySelector('dialog[open], [aria-modal="true"]');
+        !paused;
       status(
         paused
           ? 'Paused'
@@ -231,7 +230,7 @@ export function StudyClock(props: Props) {
       document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('storage', changed);
     };
-  }, [key, eligible, path, blocked, paused]);
+  }, [key, eligible, path, paused]);
   const clock = [
     Math.floor(seconds / 3600),
     Math.floor(seconds / 60) % 60,
@@ -241,7 +240,7 @@ export function StudyClock(props: Props) {
     .join(':');
   return (
     <>
-    <StoryCat key={owner} owner={owner} page={page} minutes={minutes} running={state === 'Studying'} blocked={blocked || open}/>
+    <StoryCat key={owner} owner={owner} page={page} minutes={minutes} running={state === 'Studying'} blocked={blocked || open || page === 'english'}/>
     <div
       className="study-clock"
       onKeyDown={(e) => {
@@ -268,7 +267,7 @@ export function StudyClock(props: Props) {
             {clock} studied today · {state}
           </strong>
           <p>
-            The dashboard, lessons, labs and practice count while this tab is in focus. After 3
+            All workspace pages count while this tab is in focus. After 3
             quiet minutes, scroll, tap or type to resume.
           </p>
           <p>

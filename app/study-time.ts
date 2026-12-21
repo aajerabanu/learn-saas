@@ -25,21 +25,11 @@ export function mergeTime(sessions: Session[], incoming: Session[]) {
   return merged.concat([...rows.values()]);
 }
 
-const studyPages = new Set([
-  'dashboard',
-  'daily',
-  'labs',
-  'projects',
-  'assessments',
-  'mock-exams',
-  'revision',
-  'notes',
-  'ai-assistant',
-  'knowledge-base',
-  'learning-hub',
-  'resources',
-  'certifications/clf-c02/syllabus',
+// Default new workspace routes to tracked, even without an enrollment.
+const publicRoutes = new Set([
+  'welcome', 'login', 'register', 'forgot-password', 'reset-password',
 ]);
+
 export function tracksStudy(page: string) {
-  return studyPages.has(page) || page.startsWith('learning/');
+  return !!page && !publicRoutes.has(page);
 }

@@ -109,3 +109,6 @@
 .english-day header button {
   text-decoration: underline;
 }
+.english-clock {display:flex;justify-content:center;min-height:40px;color:var(--text)}
+.english-clock .study-clock .card {text-align:left}
+@media(min-width:661px){.english-clock .study-clock .card {left:50%;right:auto;transform:translateX(-50%)}}

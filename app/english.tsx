@@ -16,9 +16,11 @@ const friends = [
 ] as const;
 
 export function English({
+  clock,
   dayEnd,
   finish,
 }: {
+  clock: React.ReactNode;
   dayEnd: number;
   finish: () => void;
 }) {
@@ -48,6 +50,7 @@ export function English({
   return (
     <main className="english-day">
       <article>
+        <div className="english-clock">{clock}</div>
         <header>
           <span>Daily English · 2–3 min</span>
           <button onClick={finish}>

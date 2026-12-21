@@ -4,7 +4,12 @@ import { rewards } from '../app/streaks.ts';
 
 assert.equal(tracksStudy('dashboard'), true);
 assert.equal(tracksStudy('learning/clf-c02/day/1'), true);
-assert.equal(tracksStudy('settings'), false);
+for (const page of ['settings', 'admin/users', 'calendar', 'roadmap', 'certifications', 'english', 'notes', 'analytics', 'mock-exams']) {
+  assert.equal(tracksStudy(page), true, page);
+}
+for (const page of ['login', 'welcome', 'register', 'forgot-password', 'reset-password']) {
+  assert.equal(tracksStudy(page), false, page);
+}
 assert.equal(activeDelta(0, 1000, 0), 1000);
 assert.equal(activeDelta(idleMs - 500, idleMs + 500, 0), 500);
 assert.equal(activeDelta(idleMs, idleMs + 1000, 0), 0);
