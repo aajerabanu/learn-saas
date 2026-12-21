@@ -1712,7 +1712,15 @@ export default function Workspace({
               entries={store?.entries || []}
             />
           )}
-          {page === 'dashboard' && <button className="secondary" style={{marginBottom:16}} onClick={()=>setStory(true)}>Read today’s English story</button>}
+          {page === 'dashboard' && (
+            <div style={{display:'flex', flexWrap:'wrap', gap:12, marginBottom:16}}>
+              <button className="secondary" onClick={()=>setStory(true)}>Read today’s English story</button>
+              <button className="secondary" onClick={()=>{
+                document.cookie = 'english_' + accountId + '=; Path=/; SameSite=Lax; Max-Age=0';
+                window.location.reload();
+              }}>Mark story unread</button>
+            </div>
+          )}
           {pending && page !== 'dashboard' ? (
             <div className="workspace-sync" role="status">
               <PawPrint size={18} /> Opening {pageTitle}…
