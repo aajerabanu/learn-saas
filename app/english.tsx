@@ -371,7 +371,7 @@ export function English({
                 <p className="passage">{advice}</p>
                 <small className="word-tip">
                   Mark this story complete to finish for today. If you skip,
-                  it will open again on your next visit.
+                  it will open again in a new tab.
                 </small>
               </>
             )}

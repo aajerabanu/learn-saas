@@ -43,8 +43,6 @@ export default async function Page({
       if (!authenticated) redirect('/login');
       accountId = id;
       startStory = jar.get('english_' + accountId)?.value !== String(dayEnd);
-      // Bookmarked lessons must follow the same first-visit flow as the dashboard.
-      if (startStory && page !== 'dashboard') redirect('/');
     }
   }
   return (

@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type FormEvent,
@@ -134,19 +135,22 @@ export default function Workspace({
       document.removeEventListener('visibilitychange', checkDay);
     };
   }, [accountId, initialPage, dayEnd]);
-  const [story, setStory] = useState(startStory);
+  const [story, setStory] = useState(false);
   const storyKey = 'english_' + accountId;
   const pathname = usePathname();
   const page =
     pathname && !publicPages.includes(initialPage)
       ? pathname.slice(1) || 'dashboard'
       : initialPage;
-  // In-app navigation uses pushState and does not run the server page again.
-  useEffect(() => {
-    if (!accountId || publicPages.includes(page)) return;
-    const done = document.cookie.split('; ').includes(storyKey + '=' + dayEnd);
-    setStory(!done);
-  }, [accountId, dayEnd, page, storyKey]);
+  // Check once per workspace mount. A skip belongs to this tab and learner only.
+  const skipKey = 'aajera:story-skip:' + accountId;
+  useLayoutEffect(() => {
+    if (!startStory) return;
+    try {
+      if (sessionStorage.getItem(skipKey) === String(dayEnd)) return;
+    } catch { /* In-memory dismissal still works during navigation. */ }
+    setStory(true);
+  }, [startStory, skipKey, dayEnd]);
   useEffect(() => {
     if (!accountId) return;
     function syncSession(event: StorageEvent) {
@@ -688,6 +692,9 @@ export default function Workspace({
         clock={clock}
         dayEnd={dayEnd}
         finish={(completed) => {
+          if (!completed) {
+            try { sessionStorage.setItem(skipKey, String(dayEnd)); } catch {}
+          }
           if (completed) {
             document.cookie = storyKey + '=' + dayEnd +
               '; Path=/; SameSite=Lax; Expires=' + new Date(dayEnd).toUTCString();
@@ -1740,6 +1747,7 @@ export default function Workspace({
             <div style={{display:'flex', flexWrap:'wrap', gap:12, marginBottom:16}}>
               <button className="secondary" onClick={()=>setStory(true)}>Read today’s English story</button>
               <button className="secondary" onClick={()=>{
+                try { sessionStorage.removeItem(skipKey); } catch {}
                 document.cookie = storyKey + '=; Path=/; SameSite=Lax; Max-Age=0';
                 window.location.reload();
               }}>Mark story unread</button>
