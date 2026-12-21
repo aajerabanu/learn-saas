@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useState, useRef, useEffect } from "react";
 import { LittleCat } from "./little-cat";
-import { stories } from "./english-stories";
+import { storyForDay } from "./english-stories";
 import "./english.css";
 import { Volume2, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 
@@ -109,8 +109,7 @@ export function English({
   finish: () => void;
 }) {
   const day = Math.floor(dayEnd / 86400000);
-  const { title, pages, words, lesson, why, advice } =
-    stories[day % stories.length];
+  const { title, pages, words, lesson, why, advice } = storyForDay(day);
   const [spot, name] = friends[day % friends.length];
   const [page, turn] = useState(0);
   const book = useRef<HTMLDivElement>(null);
