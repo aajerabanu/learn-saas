@@ -30,16 +30,48 @@ export function StoryCat({
     setEnd(date);
   }, [safe]);
   useEffect(() => {
+    if (!safe) return;
+    const key = 'aajera:water:' + owner;
+    let timer: number;
+    let seen = '';
+    function checkClock() {
+      window.clearTimeout(timer);
+      const now = new Date();
+      const minutes = now.getMinutes() % 30;
+      const slot = String(Math.floor(now.getTime() / 60000));
+      const delay = ((30 - minutes) * 60 - now.getSeconds()) * 1000 - now.getMilliseconds();
+      timer = window.setTimeout(checkClock, delay);
+      if (minutes || document.hidden || !document.hasFocus() || seen === slot) return;
+      seen = slot;
+      try {
+        if (localStorage.getItem(key) === slot) return;
+        localStorage.setItem(key, slot);
+      } catch {
+        // Still remind in this tab if browser storage is disabled.
+      }
+      show('water');
+    }
+    checkClock();
+    window.addEventListener('focus', checkClock);
+    document.addEventListener('visibilitychange', checkClock);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('focus', checkClock);
+      document.removeEventListener('visibilitychange', checkClock);
+    };
+  }, [owner, safe]);
+  useEffect(() => {
     if (
       !safe ||
       !running ||
       visit ||
       !end ||
-      minutes < 20 ||
+      minutes < 40 ||
       !document.hasFocus()
     )
       return;
     const round = Math.floor(minutes / 20);
+    if (round % 2 || new Date().getMinutes() % 30 === 0) return;
     const key = 'aajera:care:' + owner;
     try {
       if (localStorage.getItem(key) === end + ':' + round) return;
@@ -47,7 +79,7 @@ export function StoryCat({
     } catch {
       return;
     }
-    show(round % 2 ? 'water' : 'stretch');
+    show('stretch');
   }, [owner, safe, running, minutes, visit, end]);
   if (!safe || !visit || !end) return null;
   const water = visit === 'water';
@@ -71,9 +103,9 @@ export function StoryCat({
         </button>
         <div role="status">
           <strong>
-            <Icon size={16} /> Mochi · {'Study break'}
+            <Icon size={16} /> Mochi · {water ? 'Water break' : 'Study break'}
           </strong>
-          <h2>{water ? 'Time for a sip!' : 'Take a little break'}</h2>
+          <h2>{water ? 'Time to drink water!' : 'Take a little break'}</h2>
           <p>
             {water
               ? 'I’m heading to my water bowl. Grab your glass and have a sip with me!'
