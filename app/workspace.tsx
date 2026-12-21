@@ -24,6 +24,7 @@ import { base } from './insights';
 import { LMS } from './lms';
 import { title, type Store } from './catalog';
 import Markdown from 'react-markdown';
+import { English } from './english';
 import Login, { Kitten } from './login';
 import { KnowledgeBase } from './learning-dashboard';
 import { TopicFocus, Week } from './study-view';
@@ -102,12 +103,14 @@ function Card({
 export default function Workspace({
   page: initialPage,
   initialDay,
+  startStory,
   dayEnd,
   accountId,
   mongo,
 }: {
   page: string;
   initialDay: number;
+  startStory: boolean;
   dayEnd: number;
   mongo: boolean;
   accountId: string;
@@ -127,6 +130,7 @@ export default function Workspace({
       document.removeEventListener('visibilitychange', checkDay);
     };
   }, [accountId, initialPage, dayEnd]);
+  const [story, setStory] = useState(startStory);
   const pathname = usePathname();
   const page =
     pathname && !publicPages.includes(initialPage)
@@ -611,6 +615,11 @@ export default function Workspace({
     );
   }
 
+  if (story && page === 'dashboard') return <English dayEnd={dayEnd} finish={()=>{
+    document.cookie = 'english_' + accountId + '=' + dayEnd + '; Path=/; SameSite=Lax; Expires=' + new Date(dayEnd).toUTCString();
+    setStory(false);
+    window.scrollTo(0,0);
+  }}/>;
   if (loadError)
     return (
       <div className="public">
@@ -1701,6 +1710,7 @@ export default function Workspace({
               entries={store?.entries || []}
             />
           )}
+          {page === 'dashboard' && <button className="secondary" style={{marginBottom:16}} onClick={()=>setStory(true)}>Read today’s English story</button>}
           {pending && page !== 'dashboard' ? (
             <div className="workspace-sync" role="status">
               <PawPrint size={18} /> Opening {pageTitle}…

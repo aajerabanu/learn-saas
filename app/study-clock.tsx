@@ -24,7 +24,7 @@ export function StudyClock(props: Props) {
     latest.current = props;
   });
   const [minutes, activeMinutes] = useState(0);
-  const [replay, readStory] = useState(0);
+
   const [seconds, display] = useState(0);
   const [state, status] = useState('Ready');
   const [paused, pause] = useState(false);
@@ -241,7 +241,7 @@ export function StudyClock(props: Props) {
     .join(':');
   return (
     <>
-    <StoryCat key={owner} owner={owner} page={page} minutes={minutes} running={state === 'Studying'} blocked={blocked || open} replay={replay}/>
+    <StoryCat key={owner} owner={owner} page={page} minutes={minutes} running={state === 'Studying'} blocked={blocked || open}/>
     <div
       className="study-clock"
       onKeyDown={(e) => {
@@ -264,10 +264,6 @@ export function StudyClock(props: Props) {
       </button>
       {open && (
         <div className="card stack">
-          {page === 'dashboard' && <button type="button" className="secondary" onClick={() => {
-            toggle(false);
-            readStory(n => n + 1);
-          }}>Read today’s story</button>}
           <strong>
             {clock} studied today · {state}
           </strong>

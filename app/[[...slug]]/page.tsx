@@ -11,6 +11,8 @@ export default async function Page({
   params: Promise<{ slug?: string[] }>;
 }) {
   let accountId = '';
+  const dayEnd = midnight();
+  let startStory = false;
   const { slug = [] } = await params;
   const page = slug.join('/') || 'dashboard';
   if (slug.length === 1 && page === 'dashboard') redirect('/');
@@ -37,12 +39,13 @@ export default async function Page({
   ) {
     const jar = await cookies();
     accountId = jar.get('cp_demo')?.value || '';
+    startStory = page === 'dashboard' && jar.get('english_' + accountId)?.value !== String(dayEnd);
     if (!signedIn(jar.get('cp_demo')?.value, jar.get('cp_login')?.value))
       redirect('/login');
   }
   return (
     <Workspace
-      dayEnd={midnight()}
+      dayEnd={dayEnd} startStory={startStory}
       initialDay={Math.floor(Date.now() / 86400000)}
       accountId={accountId}
       mongo={!!process.env.MONGODB_URI}
