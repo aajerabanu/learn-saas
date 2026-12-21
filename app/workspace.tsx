@@ -135,11 +135,18 @@ export default function Workspace({
     };
   }, [accountId, initialPage, dayEnd]);
   const [story, setStory] = useState(startStory);
+  const storyKey = 'english_' + accountId;
   const pathname = usePathname();
   const page =
     pathname && !publicPages.includes(initialPage)
       ? pathname.slice(1) || 'dashboard'
       : initialPage;
+  // In-app navigation uses pushState and does not run the server page again.
+  useEffect(() => {
+    if (!accountId || publicPages.includes(page)) return;
+    const done = document.cookie.split('; ').includes(storyKey + '=' + dayEnd);
+    setStory(!done);
+  }, [accountId, dayEnd, page, storyKey]);
   useEffect(() => {
     if (!accountId) return;
     function syncSession(event: StorageEvent) {
@@ -636,7 +643,7 @@ export default function Workspace({
     );
   const pending = !ready || (!store && !dbError);
   const live = store?.entries.filter((e) => e.status === 'published') || [];
-  const readingStory = story && page === 'dashboard';
+  const readingStory = story;
   const clock = ready && store && (
     <StudyClock
       owner={store.user}
@@ -674,11 +681,23 @@ export default function Workspace({
       }}
     />
   );
-  if (readingStory) return <English clock={clock} dayEnd={dayEnd} finish={()=>{
-    document.cookie = 'english_' + accountId + '=' + dayEnd + '; Path=/; SameSite=Lax; Expires=' + new Date(dayEnd).toUTCString();
-    setStory(false);
-    window.scrollTo(0,0);
-  }}/>;
+  if (readingStory) {
+    return (
+      <English
+        clock={clock}
+        dayEnd={dayEnd}
+        finish={(completed) => {
+          if (completed) {
+            document.cookie = storyKey + '=' + dayEnd +
+              '; Path=/; SameSite=Lax; Expires=' + new Date(dayEnd).toUTCString();
+            if (page !== 'dashboard') navigateView('/');
+          }
+          setStory(false);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
+  }
   const roadmap = (id: string) =>
     live
       .filter((e) => e.kind === 'roadmaps' && e.data.path === id)
@@ -1720,7 +1739,7 @@ export default function Workspace({
             <div style={{display:'flex', flexWrap:'wrap', gap:12, marginBottom:16}}>
               <button className="secondary" onClick={()=>setStory(true)}>Read today’s English story</button>
               <button className="secondary" onClick={()=>{
-                document.cookie = 'english_' + accountId + '=; Path=/; SameSite=Lax; Max-Age=0';
+                document.cookie = storyKey + '=; Path=/; SameSite=Lax; Max-Age=0';
                 window.location.reload();
               }}>Mark story unread</button>
             </div>

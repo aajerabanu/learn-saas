@@ -106,7 +106,7 @@ export function English({
 }: {
   clock: React.ReactNode;
   dayEnd: number;
-  finish: () => void;
+  finish: (completed: boolean) => void;
 }) {
   const day = Math.floor(dayEnd / 86400000);
   const { title, pages, words, lesson, why, advice } = storyForDay(day);
@@ -204,9 +204,7 @@ export function English({
         <header>
           <span>Daily English · 2–3 min</span>
           <div className="english-clock">{clock}</div>
-          <button onClick={finish}>
-            {step === 4 ? "Close" : "Skip for today"}
-          </button>
+          <button onClick={() => finish(false)}>Skip for now</button>
         </header>
         <div ref={book} className="spread" data-reading={reading}>
           <div className="painting">
@@ -371,6 +369,10 @@ export function English({
               <>
                 <p className="sentence">{lesson}</p>
                 <p className="passage">{advice}</p>
+                <small className="word-tip">
+                  Mark this story complete to finish for today. If you skip,
+                  it will open again on your next visit.
+                </small>
               </>
             )}
             <footer>
@@ -394,7 +396,7 @@ export function English({
               <button
                 className="next"
                 disabled={!!question && !correct}
-                onClick={() => (step === 4 ? finish() : move(1))}
+                onClick={() => (step === 4 ? finish(true) : move(1))}
               >
                 {reading
                   ? page === pages.length - 1
@@ -407,7 +409,7 @@ export function English({
                         "Next word",
                         "Next word",
                         "Takeaway",
-                        "Dashboard",
+                        "Mark as complete",
                       ][step]}{" "}
                 <ArrowRight size={17} />
               </button>
