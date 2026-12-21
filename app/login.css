@@ -226,3 +226,50 @@ body main.cat-login {
   .cat-login .kitten {max-width:240px}
   body main.cat-login {padding-top:225px}
 }
+
+body main.cat-login {
+  background-image: radial-gradient(circle,#ffffff40 1px,transparent 1.6px),
+    radial-gradient(circle,#ffdf9844 1.5px,transparent 2px),
+    linear-gradient(120deg,#00162680,transparent 68%,#ffffff12);
+  background-size:47px 53px,83px 79px,cover;
+  background-repeat:repeat;
+}
+.party-cap, .midnight .santa-cap, .midnight .sky {display:none}
+.midnight .party-cap {display:block}
+body main.midnight {--day-ink:#24234f;--day-mid:#474875;--day-glow:#cecffa}
+.midnight .cat-panel {background:#fffaf2}
+.midnight .cat-panel h1 {font-size:clamp(22px,5vw,30px)}
+main.midnight .cat-submit {background:#49439b;border-color:#28255b;box-shadow:0 4px #28255b}
+main.midnight .cat-submit:hover {background:#322e75}
+.fireworks {position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fireworks i {
+  position:absolute;left:6%;top:22%;width:20vw;aspect-ratio:1;border-radius:50%;
+  background:repeating-conic-gradient(#ffdc83 0deg 2deg,transparent 2deg 15deg);
+  mask-image:radial-gradient(circle,transparent 24%,black 40%,transparent 69%);
+}
+.fireworks i:nth-child(2){left:73%;top:48%;filter:hue-rotate(145deg);animation-delay:-2s}
+.fireworks i:last-child{left:81%;top:15%;width:12vw;animation-delay:-3s}
+.peek {position:absolute;bottom:12%;z-index:1}
+.left-cat {left:9%}
+.right-cat {right:9%;bottom:42%}
+@media(max-width:780px){
+  .peek {bottom:6px}
+  .peek button.little-cat {width:50px;height:38px}
+  body main.cat-login {padding-bottom:62px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .peek {animation:peek-out 7s ease-in-out infinite}
+  .right-cat {animation-delay:-3.5s}
+  .peek:is(:hover,:focus-within){animation:none}
+  .fireworks i {animation:burst 5s ease-out infinite}
+}
+@keyframes peek-out {
+  0%,45%,100% {opacity:1;transform:translateY(0)}
+  53%,87% {opacity:0;transform:translateY(22px) scale(.7);visibility:hidden}
+  96% {transform:translateY(-7px) rotate(-7deg)}
+}
+@keyframes burst {
+  0%,100% {opacity:0;transform:scale(.3)}
+  35% {opacity:.9}
+  85% {opacity:0;transform:scale(1.15)}
+}

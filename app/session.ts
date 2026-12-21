@@ -1,3 +1,4 @@
+import { midnight } from './festival';
 import { createHmac } from 'node:crypto';
 export const production = process.env.VERCEL_ENV === 'production';
 export const ownerId = '115bef18-f1cf-47f6-86a7-732a3d6b5e01';
@@ -31,6 +32,7 @@ export function signedIn(id?: string, session?: string) {
     secret &&
     /^[a-f0-9-]{36}$/.test(id) &&
     Number(expires) > Date.now() &&
+    Number(expires) <= midnight() &&
     token === signature(id, expires)
   );
 }

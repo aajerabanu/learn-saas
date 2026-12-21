@@ -1,4 +1,5 @@
-import { PageCat } from './little-cat';
+import { festival } from './festival';
+import { PageCat, LittleCat } from './little-cat';
 import { useDailyCat } from './daily';
 import { useState, type FormEvent } from 'react';
 import { Eye, EyeOff, LockKeyhole, UserRound, PawPrint } from 'lucide-react';
@@ -64,6 +65,11 @@ export function Kitten({ hide, look }: { hide: boolean; look: number }) {
           fill="none"
           d="M160 120Q149 137 140 124M160 120Q171 137 180 124M69 125L27 118M71 136L32 144M251 125L293 118M249 136L288 144"
         />
+        <g className="party-cap">
+          <path d="M112 46L153-32L203 45Z" fill="#6964ce"/>
+          <path d="M129 19L165-9M150 43L183 16" stroke="#ffdb86" strokeWidth="9"/>
+          <circle cx="153" cy="-32" r="11" fill="#ffda77"/>
+        </g>
         <g className="santa-cap">
           <path fill="#c52640" d="M98 44Q119-34 181-25Q220-20 231 11L212 16L190 2L219 49Z"/>
           <path fill="#fffaf0" d="M99 37Q156 22 216 38C236 42 227 68 211 62Q153 49 104 62C85 67 80 42 99 37Z"/>
@@ -92,16 +98,19 @@ export function Kitten({ hide, look }: { hide: boolean; look: number }) {
   );
 }
 export default function Login({
+  dayEnd,
   hosted,
   authenticate,
   busy,
   message,
 }: {
+  dayEnd: number;
   hosted: boolean;
   authenticate: (e: FormEvent<HTMLFormElement>) => void;
   busy: boolean;
   message: string;
 }) {
+  const { newYear, hue } = festival(dayEnd);
   const [focus, focusField] = useState('');
   const [show, reveal] = useState(false);
   const [look, move] = useState(0);
@@ -136,7 +145,11 @@ export default function Login({
     wait(false);
   }
   return (
-    <main className="cat-login">
+    <main className={newYear ? 'cat-login midnight' : 'cat-login evergreen'}
+      style={{ backgroundColor: `hsl(${hue} 58% 19%)` }}>
+      <div className="peek left-cat"><LittleCat spot="reader" /></div>
+      <div className="peek right-cat"><LittleCat spot="calico" /></div>
+      {newYear && <div className="fireworks" aria-hidden="true"><i/><i/><i/></div>}
       <PageCat page="login" />
       <div className="cat-brand">
         <CatMark /> AajeraSpace
@@ -183,7 +196,7 @@ export default function Login({
           hide={focus === 'password' && !show}
           look={focus === 'username' ? look : 0}
         />
-        <h1>Happy holidays!</h1>
+        <h1>{newYear ? 'Happy New Year 2027!' : 'Merry Christmas!'}</h1>
         <p>Sign in to CloudPath</p>
         <form onSubmit={submit}>
           <label>

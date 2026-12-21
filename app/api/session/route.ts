@@ -1,3 +1,4 @@
+import { midnight } from '../../festival';
 import { NextRequest, NextResponse } from 'next/server';
 import { learnerCredential, learnerName } from '../lms/storage';
 import { promisify } from 'node:util';
@@ -64,7 +65,7 @@ export async function POST(req: NextRequest) {
       return new Response(null, { status: 401 });
     id = record._id;
   }
-  const expires = String(Date.now() + 86400000);
+  const expires = String(midnight());
   const response = NextResponse.json({ ok: true });
   if (owner && !production)
     response.cookies.set(
@@ -86,7 +87,7 @@ export async function POST(req: NextRequest) {
     httpOnly: true,
     secure: production,
     sameSite: 'strict',
-    maxAge: 86400,
+    expires: new Date(Number(expires)),
   });
   return response;
 }

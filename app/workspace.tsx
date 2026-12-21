@@ -102,14 +102,31 @@ function Card({
 export default function Workspace({
   page: initialPage,
   initialDay,
+  dayEnd,
   accountId,
   mongo,
 }: {
   page: string;
   initialDay: number;
+  dayEnd: number;
   mongo: boolean;
   accountId: string;
 }) {
+  useEffect(() => {
+    if (!accountId && initialPage !== 'login') return;
+    // Revalidate overnight tabs on the server, including after laptop sleep.
+    const deadline = dayEnd;
+    if (deadline <= Date.now()) return;
+    function checkDay() {
+      if (!document.hidden && Date.now() >= deadline) location.reload();
+    }
+    const timer = window.setTimeout(checkDay, deadline - Date.now() + 50);
+    document.addEventListener('visibilitychange', checkDay);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', checkDay);
+    };
+  }, [accountId, initialPage, dayEnd]);
   const pathname = usePathname();
   const page =
     pathname && !publicPages.includes(initialPage)
@@ -481,6 +498,7 @@ export default function Workspace({
   if (page === 'login')
     return (
       <Login
+        dayEnd={dayEnd}
         hosted={!!supabase}
         authenticate={authenticate}
         busy={busy}

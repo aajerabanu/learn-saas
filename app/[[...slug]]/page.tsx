@@ -1,3 +1,4 @@
+import { midnight } from '../festival';
 import { cookies } from 'next/headers';
 import { signedIn } from '../session';
 import { notFound, redirect } from 'next/navigation';
@@ -41,6 +42,7 @@ export default async function Page({
   }
   return (
     <Workspace
+      dayEnd={midnight()}
       initialDay={Math.floor(Date.now() / 86400000)}
       accountId={accountId}
       mongo={!!process.env.MONGODB_URI}
