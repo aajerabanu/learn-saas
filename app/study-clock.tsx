@@ -1,3 +1,4 @@
+import { StoryCat } from './story-cat';
 import { useEffect, useRef, useState } from 'react';
 import { Timer, Pause, Play } from 'lucide-react';
 import { day, type Session } from './model';
@@ -22,6 +23,8 @@ export function StudyClock(props: Props) {
   useEffect(() => {
     latest.current = props;
   });
+  const [minutes, activeMinutes] = useState(0);
+  const [replay, readStory] = useState(0);
   const [seconds, display] = useState(0);
   const [state, status] = useState('Ready');
   const [paused, pause] = useState(false);
@@ -55,10 +58,14 @@ export function StudyClock(props: Props) {
       const today = day();
       const rows = latest.current.sessions;
       let ms = 0;
+      let manual = 0;
       const saved = new Map<string, number>();
       for (const row of rows) {
         if (row.id?.startsWith('sample-')) continue;
-        if (row.date === today) ms += row.minutes * 60000;
+        if (row.date === today) {
+          ms += row.minutes * 60000;
+          if (!row.id?.startsWith('auto:')) manual += row.minutes;
+        }
         if (row.id?.startsWith('auto:')) saved.set(row.id, row.minutes);
       }
       let pending: Session | undefined;
@@ -70,6 +77,7 @@ export function StudyClock(props: Props) {
           pending = { id, date: b.date, path: b.path, minutes };
         else if (b.date < today && stored >= minutes) delete ledger[id];
       }
+      activeMinutes(Math.floor(ms / 60000) - manual);
       display(Math.floor(ms / 1000));
       if (
         pending &&
@@ -232,6 +240,8 @@ export function StudyClock(props: Props) {
     .map((v) => String(v).padStart(2, '0'))
     .join(':');
   return (
+    <>
+    <StoryCat key={owner} owner={owner} page={page} minutes={minutes} running={state === 'Studying'} blocked={blocked || open} replay={replay}/>
     <div
       className="study-clock"
       onKeyDown={(e) => {
@@ -254,6 +264,10 @@ export function StudyClock(props: Props) {
       </button>
       {open && (
         <div className="card stack">
+          {page === 'dashboard' && <button type="button" className="secondary" onClick={() => {
+            toggle(false);
+            readStory(n => n + 1);
+          }}>Read today’s story</button>}
           <strong>
             {clock} studied today · {state}
           </strong>
@@ -282,5 +296,6 @@ export function StudyClock(props: Props) {
         </div>
       )}
     </div>
+    </>
   );
 }
