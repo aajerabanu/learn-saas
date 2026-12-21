@@ -13,9 +13,12 @@ export function DailyWisdom({ day }: { day: number }) {
   if (!day) return null;
   // Start with the chapter on learning. Both strides are coprime to their collection sizes.
   const offset = day - Date.UTC(2026, 11, 18) / 86400000;
-  const index =
+  const featured = day === Date.UTC(2026, 11, 21) / 86400000;
+  const index = featured ? 395 :
     (((390 + offset * 37) % kurals.length) + kurals.length) % kurals.length;
-  const saying = sayings[(day * 137) % sayings.length];
+  const saying = featured
+    ? 'Every question you follow a little further makes the next lesson easier to understand.'
+    : sayings[(day * 137) % sayings.length];
   return (
     <section className="wisdom" aria-label="Daily wisdom">
       <article className="card">
