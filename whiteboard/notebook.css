@@ -23,18 +23,31 @@ h1 {font-size:22px;letter-spacing:-.5px}
  .classroom--editor>header {justify-content:space-between}
  .classroom-toolbar input,.classroom--editor>header input {font-size:16px}
 }
-.classroom-toolbar {display:grid;grid-template-columns:minmax(140px,1fr) auto auto auto;gap:10px}
-.classroom-toolbar :is(input,select,summary),.classroom--library .btn {height:42px}
-.classroom-toolbar summary {text-align:center}
-.classroom--library header .btn--primary {background:var(--accent);color:var(--paper)}
-.classroom-board-detail a {overflow-wrap:anywhere}
-@media(max-width:680px){
- .classroom-toolbar {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .classroom-toolbar :is(input,.classroom-menu) {grid-column:1/-1}
- .classroom--library>header div {flex:1 1 130px}
- .classroom--library>header p {font-size:12px}
+.classroom--library > header {border-bottom:1px solid var(--line);margin-bottom:20px}
+.classroom--library > header > div {flex:1 1 160px;min-width:0}
+.classroom--library header p {font-size:13px;overflow-wrap:anywhere}
+.classroom--library .btn--primary {background:var(--ink);color:var(--paper);border-color:transparent;padding-inline:20px}
+.classroom--library .btn--primary:hover {background:var(--accent)}
+.classroom--library :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.classroom--library .classroom-menu summary {display:flex;align-items:center;justify-content:center;gap:12px;list-style:none;color:var(--ink)}
+.classroom-menu summary::-webkit-details-marker {display:none}
+header .classroom-menu summary:after {content:'';width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+header .classroom-menu[open] summary:after {transform:rotate(225deg)}
+.classroom-toolbar:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:0;background:none;margin-bottom:14px}
+.classroom-toolbar select {appearance:none;padding-right:36px!important;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-size:5px 5px!important;background-position:right 18px center,right 13px center!important;background-repeat:no-repeat!important}
+.classroom--library :is(.btn,summary,input,select) {min-height:42px}
+.classroom .classroom-board-list > .classroom-empty {background:radial-gradient(color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px) center/20px 20px,var(--card);padding:clamp(24px,6vh,56px) 14px;border:0;border-radius:16px}
+.classroom-empty img {width:min(210px,90%);margin-bottom:12px}
+.classroom-empty strong {display:block;font-size:21px;letter-spacing:-.5px}
+.classroom-empty p {max-width:360px;margin:6px auto 0}
+.classroom-empty .btn {display:block;margin:18px auto 0}
+.classroom-empty .restore-link {margin-top:4px;background:none;border:0;font-size:13px}
+@media(max-width:560px){
+ .classroom-toolbar:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .classroom-toolbar input {grid-column:1/-1}
+ .classroom--library > header > div {flex-basis:100%}
+ .classroom--library > header .classroom-menu > div {left:0;right:auto}
+ .classroom--library > header {gap:8px;font-size:13px}
+ .classroom--library header .btn--primary {padding-inline:10px}
 }
-@media(max-width:680px){
- .classroom-toolbar .classroom-menu {margin-inline-start:0}
- .classroom-toolbar .classroom-menu summary {width:100%;justify-content:center}
-}
+.classroom-toolbar[hidden], .classroom-menu[hidden] {display:none}

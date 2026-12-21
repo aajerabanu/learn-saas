@@ -39,17 +39,19 @@ export function mountClassroom(box, { id, loadEditor, courseId = 'cloudpath' }) 
   if (!id) {
     panel.classList.add('classroom--library');
     const intro = node('div', '', header);
-    node('h1', 'Whiteboard', intro);
+    const heading = node('h1', 'My boards', intro);
     const hint = node('p', 'Syncing boards…', intro);
     const createBoard = safely(async () => {
       const board = newBoard();
       await addBoards([board]);
       location.hash = root + '/' + board.id;
     });
-    button(header, '+ New board', createBoard).classList.add('btn--primary');
+    const create = button(header, '+ New board', createBoard);
+    create.classList.add('btn--primary');
     body.append(status);
     const toolbar = node('div', '', body);
     toolbar.className = 'classroom-toolbar';
+    toolbar.hidden = true;
     const search = node('input', '', toolbar);
     search.type = 'search';
     search.placeholder = 'Search boards';
@@ -60,9 +62,18 @@ export function mountClassroom(box, { id, loadEditor, courseId = 'cloudpath' }) 
     const sort = node('select', '', toolbar);
     sort.setAttribute('aria-label', 'Sort boards');
     for (const label of ['Last edited', 'Name A–Z']) node('option', label, sort);
-    const storage = node('details', '', toolbar);
+    const storage = node('details', '', header);
     storage.className = 'classroom-menu';
-    node('summary', 'Backup & restore', storage);
+    const toggle = node('summary', 'Backup & restore', storage);
+    storage.onkeydown = event => {
+      if (event.key === 'Escape') {
+        storage.open = false;
+        toggle.focus();
+      }
+    };
+    storage.onfocusout = event => {
+      if (!storage.contains(event.relatedTarget)) storage.open = false;
+    };
     const storageActions = node('div', '', storage);
     button(storageActions, 'Back up all boards', safely(async () => downloadBackup(await listBoards())));
     const file = node('input', '', toolbar);
@@ -72,6 +83,8 @@ export function mountClassroom(box, { id, loadEditor, courseId = 'cloudpath' }) 
     button(storageActions, 'Restore backup', () => file.click());
     const count = node('h2', 'Your boards', body);
     count.className = 'classroom-board-count';
+    count.hidden = true;
+    count.setAttribute('aria-live', 'polite');
     const list = node('ul', '', body);
     list.className = 'classroom-board-list';
     const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
@@ -103,7 +116,12 @@ export function mountClassroom(box, { id, loadEditor, courseId = 'cloudpath' }) 
       page = Math.min(page, lastPage);
       const start = page * pageSize;
       const end = Math.min(start + pageSize, shown.length);
-      count.textContent = 'Your boards · ' + shown.length;
+      heading.textContent = boards.length ? 'My boards (' + boards.length + ')' : 'My boards';
+      toolbar.hidden = !boards.length;
+      storage.hidden = !boards.length;
+      count.hidden = shown.length === boards.length;
+      count.textContent = shown.length + ' of ' + boards.length + ' boards';
+      if (boards.length) header.append(create);
       navigator.hidden = shown.length <= pageSize;
       range.textContent = shown.length ? `${start + 1}–${end} of ${shown.length}` : '0 boards';
       previous.disabled = page === 0;
@@ -111,8 +129,23 @@ export function mountClassroom(box, { id, loadEditor, courseId = 'cloudpath' }) 
       if (!shown.length) {
         const empty = node('li', '', list);
         empty.className = 'classroom-empty';
-        node('strong', boards.length ? 'No matching boards' : 'No boards yet', empty);
-        node('p', boards.length ? 'Try another search or filter.' : 'Create a board to sketch a network, diagram an AWS architecture or work through a lab.', empty);
+        if (boards.length) {
+          node('strong', 'No matching boards', empty);
+          button(empty, 'Clear filters', () => {
+            search.value = '';
+            filter.selectedIndex = 0;
+            resetPage();
+            search.focus();
+          });
+        } else {
+          const art = node('img', '', empty);
+          art.alt = '';
+          art.src = new URL('./sketch.svg', import.meta.url).href;
+          node('strong', 'Start your first whiteboard', empty);
+          node('p', 'Map an AWS architecture, sketch a network or plan your next lab.', empty);
+          empty.append(create);
+          button(empty, 'Restore from backup', () => file.click()).classList.add('restore-link');
+        }
       }
       for (const board of shown.slice(start, end)) {
         const row = node('li', '', list);
