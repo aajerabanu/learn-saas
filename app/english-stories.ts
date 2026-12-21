@@ -168,27 +168,27 @@ export const stories = [
     pages: [
       {
         image: 22,
-        text: "Dad gives Nila five coins. “Please buy four lemons for lunch,” he says. “The fruit shop is near the bridge.” I go with her. I hope there is a fish shop too!",
+        text: "Dad gives Nila five coins. “Please buy four lemons for lunch,” he says. “The fruit shop is near the bridge.” Nila’s kitten runs to the door. “Come along,” says Nila.",
       },
       {
         image: 23,
-        text: "We see three shops by the bridge. Where are the signs? A man is painting them blue. How will we find the fruit shop now?",
+        text: "Nila and her kitten reach the bridge. They see three shops, but none of them have signs. A man is painting the signs blue.",
       },
       {
         image: 24,
-        text: "“Which shop sells lemons?” Nila asks the man. “The one beside the bakery,” he says. He speaks fast. Nila takes a breath. “Please could you repeat that slowly?”",
+        text: "“Which shop sells lemons?” Nila asks. The man answers so fast that Nila misses a few words. “Could you repeat that slowly, please?” she asks.",
       },
       {
         image: 25,
-        text: "“Beside the bakery,” he says slowly. He points to a window full of bread. “See that shop? The fruit shop is right next to it.” Now we know where to go!",
+        text: "“The fruit shop is beside the bakery,” the man says slowly. He points to a window full of bread. “See the lemons next door?” Nila smiles. “Now I see them!”",
       },
       {
         image: 40,
-        text: "The fruit seller gives Nila four lemons. She pays with her five coins. He gives her one coin back as change. Nila puts it safely in her pocket.",
+        text: "Nila buys four lemons and gets one coin back as change. As she steps outside, a boy looks up at the space where the sign should be. “Excuse me,” he says. “Where can I buy bread?”",
       },
       {
         image: 26,
-        text: "A boy asks us where to buy bread. “Right beside the fruit shop,” says Nila. She points to the bakery, just as the man showed her. And look! I found the fish shop. Oh no. It is closed!",
+        text: "Nila remembers how the man helped her. “Look beside the fruit shop,” she says slowly. She points to the same window. “I see the bread!” says the boy. “Thank you!” Nila smiles. A moment ago, she needed help. Now she has helped someone else.",
       },
     ],
     words: [

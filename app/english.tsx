@@ -140,8 +140,12 @@ export function English({
   );
   const passage = pages[page]?.text;
   const reading = step === 0 && page < pages.length;
-  const lastPage = reading && page === pages.length - 1;
-  const picture = reading ? pages[page].image : step === 4 ? 44 : 43;
+  const moral = step === 0 && page === pages.length;
+  useEffect(() => {
+    const next = pages[page + 1];
+    if (next) new Image().src = "/english/" + next.image + ".webp";
+  }, [pages, page]);
+  const picture = reading ? pages[page].image : moral || step === 4 ? 44 : 43;
   const move = (direction: number) => {
     const spread = book.current;
     if (
@@ -177,7 +181,8 @@ export function English({
     }
     play(false);
     pick("");
-    if (step === 0 && page + direction <= pages.length) turn(page + direction);
+    if (step === 0 && page + direction <= pages.length + 1)
+      turn(page + direction);
     else go(step + direction);
   };
   return (
@@ -197,7 +202,7 @@ export function English({
               aria-label={
                 reading
                   ? title + ", scene " + (page + 1)
-                  : step === 4
+                  : moral || step === 4
                     ? "Nila hugs the kitten at sunset"
                     : "Nila and the kitten read together"
               }
@@ -220,7 +225,7 @@ export function English({
             <div className="narrator">
               <LittleCat spot={spot} />
               <b>
-                {reading
+                {reading || moral
                   ? "Story time with " + name
                   : step === 4
                     ? "Well done! · " + name
@@ -230,32 +235,36 @@ export function English({
               </b>
             </div>
             <h1 tabIndex={-1} ref={heading}>
-              {reading
-                ? title
-                : step === 0
-                  ? "Three everyday words"
-                  : step === 4
-                    ? "One thing to remember"
-                    : "Fill in the blank"}
+              {moral
+                ? "What can we learn?"
+                : reading
+                  ? title
+                  : step === 0
+                    ? "Three everyday words"
+                    : step === 4
+                      ? "One thing to remember"
+                      : "Fill in the blank"}
             </h1>
-            {reading && (
+            {(reading || moral) && (
               <>
-                <p className="passage">
-                  {passage
-                    .split(pattern)
-                    .map((part, i) =>
-                      i % 2 ? (
-                        <Word
-                          key={i}
-                          word={part}
-                          meaning={meanings[part.toLowerCase()]}
-                        />
-                      ) : (
-                        part
-                      ),
-                    )}
-                </p>
-                {lastPage && (
+                {reading && (
+                  <p className="passage">
+                    {passage
+                      .split(pattern)
+                      .map((part, i) =>
+                        i % 2 ? (
+                          <Word
+                            key={i}
+                            word={part}
+                            meaning={meanings[part.toLowerCase()]}
+                          />
+                        ) : (
+                          part
+                        ),
+                      )}
+                  </p>
+                )}
+                {moral && (
                   <aside className="story-moral">
                     <b>A life lesson from {name}</b>
                     <strong>{lesson}</strong>
@@ -280,9 +289,8 @@ export function English({
                         return;
                       }
                       const voice = new SpeechSynthesisUtterance(
-                        lastPage
+                        moral
                           ? [
-                              passage,
                               "A life lesson from " + name + ".",
                               lesson,
                               why,
@@ -306,6 +314,7 @@ export function English({
               </>
             )}
             {!reading &&
+              !moral &&
               !step &&
               words.map(([word, meaning, example]) => (
                 <div className="definition" key={word}>
@@ -367,15 +376,17 @@ export function English({
               >
                 {reading
                   ? page === pages.length - 1
-                    ? "New words"
+                    ? "Life lesson"
                     : "Turn page"
-                  : [
-                      "Play word game",
-                      "Next word",
-                      "Next word",
-                      "Takeaway",
-                      "Dashboard",
-                    ][step]}{" "}
+                  : moral
+                    ? "New words"
+                    : [
+                        "Play word game",
+                        "Next word",
+                        "Next word",
+                        "Takeaway",
+                        "Dashboard",
+                      ][step]}{" "}
                 <ArrowRight size={17} />
               </button>
             </footer>
