@@ -4,7 +4,7 @@ import '@fontsource-variable/nunito/index.css';
 import './style.css';
 
 export const metadata: Metadata = {
-  title: 'CloudPath — Your learning workspace',
+  title: 'AajeraSpace — CloudPath',
   description:
     'Plan your cloud learning, build a study roadmap, and track your progress.',
 };

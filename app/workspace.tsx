@@ -84,7 +84,7 @@ function Brand() {
       <span>
         <CatMark />
       </span>
-      CloudPath
+      AajeraSpace
     </Link>
   );
 }
@@ -149,7 +149,7 @@ export default function Workspace({
     });
     if (!response.headers.get('content-type')?.includes('application/json')) {
       throw Error(
-        'The workspace server did not respond as expected. Please retry.',
+        'The CloudPath server did not respond as expected. Please retry.',
       );
     }
     const data = await response.json();
@@ -158,7 +158,7 @@ export default function Workspace({
         location.reload();
       if (!supabase && data.error === 'Sign in again to continue.')
         location.replace('/login');
-      throw Error(data.error || 'Could not load workspace data.');
+      throw Error(data.error || 'Could not load CloudPath data.');
     }
     return data;
   }
@@ -506,7 +506,7 @@ export default function Workspace({
               </p>
               <div className="row">
                 <Link className="primary" href={supabase ? '/register' : '/'}>
-                  {supabase ? 'Get started' : 'Open workspace'}{' '}
+                  {supabase ? 'Get started' : 'Open CloudPath'}{' '}
                   <ArrowRight size={17} />
                 </Link>
                 <Link className="secondary" href="/login">
@@ -569,7 +569,7 @@ export default function Workspace({
                 <>
                   <p>
                     Account access requires a Supabase connection. You can
-                    explore the workspace in demo mode.
+                    explore CloudPath in demo mode.
                   </p>
                   <Link className="primary" href="/">
                     Open demo <ArrowRight size={16} />
@@ -600,7 +600,7 @@ export default function Workspace({
         <Card className="auth">
           <Kitten hide={false} look={0} />
           <PageCat page={page} />
-          <h1>Workspace unavailable</h1>
+          <h1>CloudPath unavailable</h1>
           <p role="alert">{loadError}</p>
           <button className="primary" onClick={() => location.reload()}>
             Try again
@@ -692,7 +692,7 @@ export default function Workspace({
       ? 'Cloud Practitioner study plan'
       : page.startsWith('learning/')
         ? 'Study day ' + page.split('/').at(-1)
-        : nav?.label || 'Set up your workspace';
+        : nav?.label || 'Set up CloudPath';
   const activities = Array.from({ length: period }, (_, index) => {
     const date = day(index - period + 1);
     return {
@@ -1446,7 +1446,7 @@ export default function Workspace({
             <X size={19} />
           </button>
         </div>
-        <nav aria-label="Workspace navigation">
+        <nav aria-label="CloudPath navigation">
           {[...new Set(menu.map((item) => item.group))].map((group) => (
             <div className="nav-group" key={group}>
               <p>{group}</p>
@@ -1501,7 +1501,7 @@ export default function Workspace({
             </span>
             <div>
               <strong>{profile.name || 'Learner'}</strong>
-              <small>Personal workspace</small>
+              <small>My CloudPath</small>
             </div>
             <ChevronDown size={15} />
           </Link>
@@ -1529,7 +1529,7 @@ export default function Workspace({
             >
               {section && section.pages.length > 1
                 ? section.label
-                : 'Workspace'}
+                : 'CloudPath'}
             </Link>
             <ChevronRight size={14} />
             <span>{pageTitle}</span>
@@ -1741,7 +1741,7 @@ export default function Workspace({
             className="search-dialog card"
             role="dialog"
             aria-modal="true"
-            aria-label="Search workspace"
+            aria-label="Search CloudPath"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="row">
@@ -1749,7 +1749,7 @@ export default function Workspace({
               <input
                 ref={search}
                 aria-label="Search pages"
-                placeholder="Search workspace pages…"
+                placeholder="Search CloudPath pages…"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
@@ -1819,7 +1819,7 @@ export default function Workspace({
           <h2>{profile.name || 'Learner'}</h2>
           <Link href="/settings">Profile & Settings</Link>
           <Link href="/career-path">Career path</Link>
-          <Link href="/welcome">CloudPath home</Link>
+          <Link href="/welcome">AajeraSpace home</Link>
           {(user || !supabase) && (
             <button
               className="secondary"

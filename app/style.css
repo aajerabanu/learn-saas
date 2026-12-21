@@ -2199,3 +2199,4 @@ main.cat-login .cat-submit {background:#ac2036;color:white}
  body .studio header.home-title {padding:18px 16px 78px;background-size:158px auto,47px 53px,83px 79px,cover;align-items:flex-start}
 }
 main.cat-login .cat-submit:hover {background:#87172c;color:white}
+.shell .sidebar .brand { font-size: 20px; gap: 6px; }

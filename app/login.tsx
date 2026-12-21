@@ -139,7 +139,7 @@ export default function Login({
     <main className="cat-login">
       <PageCat page="login" />
       <div className="cat-brand">
-        <CatMark /> CloudPath
+        <CatMark /> AajeraSpace
       </div>
       <div className="holiday-lights" aria-hidden="true">
         {Array.from({ length: 13 }, (_, i) => <i key={i} />)}
@@ -184,7 +184,7 @@ export default function Login({
           look={focus === 'username' ? look : 0}
         />
         <h1>Happy holidays!</h1>
-        <p>Sign in to your learning workspace</p>
+        <p>Sign in to CloudPath</p>
         <form onSubmit={submit}>
           <label>
             {hosted ? 'Email' : 'Username'}

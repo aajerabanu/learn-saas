@@ -26,23 +26,23 @@ import {
 
 // The first destination in each section is its sidebar entry point.
 export const sections = [
-  { group: 'Workspace', label: 'Dashboard', pages: ['dashboard'] },
+  { group: 'CloudPath', label: 'Dashboard', pages: ['dashboard'] },
   {
-    group: 'Workspace',
+    group: 'CloudPath',
     label: 'Certifications',
     pages: ['certifications', 'career-path', 'certifications/clf-c02'],
   },
   {
-    group: 'Workspace',
+    group: 'CloudPath',
     label: 'Official syllabus',
     pages: ['certifications/clf-c02/syllabus'],
   },
   {
-    group: 'Workspace',
+    group: 'CloudPath',
     label: 'Study plan',
     pages: ['roadmap', 'goals', 'calendar'],
   },
-  { group: 'Workspace', label: 'Daily lesson', pages: ['daily'] },
+  { group: 'CloudPath', label: 'Daily lesson', pages: ['daily'] },
   {
     group: 'Practice',
     label: 'Exam practice',
