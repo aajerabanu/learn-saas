@@ -1,3 +1,4 @@
+import { SantaHat } from './santa-hat';
 import { useToday } from './daily';
 import { useState } from 'react';
 import './little-cat.css';
@@ -37,7 +38,7 @@ export function LittleCat({ spot }: { spot: keyof typeof kittens }) {
       onClick={() => pet((n) => n + 1)}
     >
       <svg
-        viewBox="0 0 100 72"
+        viewBox="0 -15 100 86"
         aria-hidden="true"
         stroke="#452f36"
         strokeWidth="2.4"
@@ -168,6 +169,7 @@ export function LittleCat({ spot }: { spot: keyof typeof kittens }) {
                 d="M50 46q-4 7-8 2m8-2q4 7 8 2M20 43L7 41M20 48L8 51M80 43L93 41M80 48L92 51"
                 fill="none"
               />
+              <SantaHat color={['tuxedo', 'cloud', 'point'].includes(spot) ? '#218064' : '#cd3047'} />
             </g>
           </g>
         </g>
@@ -193,7 +195,7 @@ export function LittleCat({ spot }: { spot: keyof typeof kittens }) {
           </g>
         )}
         {pose === 'sleep' && (
-          <path d="M65 10h7l-7 7h7M80 1h10L80 11h10" fill="none" />
+          <path d="M81 0h6l-6 6h6M88-12h9l-9 9h9" fill="none" />
         )}
         {pets > 0 && (
           <path

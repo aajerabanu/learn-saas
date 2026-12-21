@@ -5,6 +5,7 @@ import { LittleCat } from './little-cat';
 
 
 const themes = [
+  ['Christmas', 'reader', 'nap'],
   ['Peach', 'reader', 'calico'],
   ['Lilac', 'cloud', 'snow'],
   ['Mint', 'tuxedo', 'nap'],
@@ -54,15 +55,15 @@ export function CatCalendar({
   dates?: Record<string, string>;
 }) {
   const [month, move] = useState<number | null>(null);
-  const [choice, pick] = useState('Daily');
-  const key = 'cloudpath-calendar-' + user;
+  const [choice, pick] = useState('Christmas');
+  const key = 'holiday-calendar-' + user;
   useEffect(() => {
     try {
-      pick(localStorage.getItem(key) || 'Daily');
+      pick(localStorage.getItem(key) || 'Christmas');
     } catch {}
   }, [key]);
   const [name, left, right] =
-    themes.find((t) => t[0] === choice) ?? themes[today % themes.length];
+    themes.find((t) => t[0] === choice) ?? themes[1 + today % (themes.length - 1)];
   const current = new Date(today * 86400000);
   const base = month ?? current.getUTCFullYear() * 12 + current.getUTCMonth();
   const first = new Date(Math.floor(base / 12), base % 12, 1);
@@ -110,10 +111,12 @@ export function CatCalendar({
           const iso = prefix + String(i + 1).padStart(2, '0');
           const label =
             new Date(iso + 'T12:00:00').toDateString() +
+            (iso.endsWith('-12-25') ? ' · Christmas Day' : '') +
             (scheduled.has(iso) ? ' · Lesson scheduled' : '');
           return (
             <Link
               key={iso}
+              data-christmas={iso.endsWith('-12-25')}
               href={'/calendar?date=' + iso}
               aria-label={label}
               title={label}

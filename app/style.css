@@ -2205,3 +2205,18 @@ main.cat-login .cat-submit:hover {background:#87172c;color:white}
   main.cat-login .cat-brand {font-size:16px}
   main.cat-login > .page-buddy .cat-name:nth-child(n+3) {display:none}
 }
+
+/* Shared seasonal trim, independent of the dashboard layout. */
+.shell .topbar {
+  border-bottom: 2px solid transparent;
+  border-image: repeating-linear-gradient(115deg,#b93343 0 10px,#fff6e4 10px 17px,#18634f 17px 27px,#fff6e4 27px 34px) 2;
+}
+.shell .sidebar .nav-group a[aria-current] {
+  color:#fffcef;
+  background:#175541;
+  box-shadow:inset 4px 0 #dfb35b;
+}
+.shell .sidebar .nav-group a[aria-current] svg {color:#ffdf99}
+.shell .sidebar-brand {background:radial-gradient(circle at 88% 95%,#eac277 2px,transparent 3px)}
+.shell .study-clock > button[data-running='true'] {background:var(--soft);border-color:#c99945}
+.shell .page-heading h1::after {margin-inline-start:10px}

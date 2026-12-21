@@ -1,3 +1,4 @@
+import { SantaHat } from './santa-hat';
 import { useDailyCat } from './daily';
 import { PawPrint } from 'lucide-react';
 
@@ -57,6 +58,7 @@ export function Tabby({ reading = false }: { reading?: boolean }) {
       {reading && (
         <path fill="none" d="M78 83Q90 76 102 83M30 81L15 74M150 81L165 74" />
       )}
+      <g transform="translate(2 2) scale(1.8)"><SantaHat /></g>
       <path fill="#704134" d="M85 99H95L90 104Z" />
       <path
         fill="none"
@@ -68,7 +70,7 @@ export function Tabby({ reading = false }: { reading?: boolean }) {
 export function CatMark() {
   const { tilt } = useDailyCat();
   return (
-    <svg className="cat-mark" viewBox="-7 0 194 150" aria-hidden="true">
+    <svg className="cat-mark" viewBox="-7 -25 194 180" aria-hidden="true">
       <g transform={`rotate(${tilt} 90 75)`}>
         <Tabby />
       </g>

@@ -414,33 +414,16 @@
 }
 
 .shell:has(.study-home) {
-  --paper: #fff;
-  --rail: #eff3fd;
-  --text: #192849;
-  --muted: #546383;
-  --edge: #e1e6f1;
-  --border: #c9d3ea;
-  --accent: #304eb8;
-  --soft: #e7edff;
+  --edge: var(--border);
+  --blue: #18715a;
+  --mint: #cb4557;
   --line: var(--edge);
-  --blue: #4966df;
-  --mint: #37baa7;
-  --track: #e3e9f5;
   color: var(--text);
-  background: #f6f8fd;
+  background: var(--canvas);
 }
 [data-theme='dark'] .shell:has(.study-home) {
-  --paper: #192339;
-  --rail: #232f4a;
-  --text: #f5f7ff;
-  --muted: #bac6e1;
-  --edge: #303e59;
-  --border: #435373;
-  --accent: #b3c6ff;
-  --soft: #293b5e;
-  --blue: #8ca4ff;
-  --track: #40506b;
-  background: #10182b;
+  --blue: #72d8b5;
+  --mint: #ff8994;
 }
 .studio .home-title h1 {
   overflow-wrap: anywhere;
@@ -489,13 +472,13 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: #304eb8;
+  background: #a8243b;
   color: white;
   padding: 13px 18px;
   border-radius: 12px;
 }
 .brief-action:hover {
-  background: #223991;
+  background: #841e31;
 }
 .brief-progress {
   display: grid;
@@ -639,10 +622,10 @@
   );
 }
 .report-stats article:nth-child(2) {
-  --tone: #29bfa6;
+  --tone: #19795b;
 }
 .report-stats article:nth-child(3) {
-  --tone: #996ae5;
+  --tone: #c6364a;
 }
 .report-stats article:nth-child(4) {
   --tone: #ffae39;
@@ -902,3 +885,32 @@
   white-space: nowrap;
   overflow-wrap: normal;
 }
+
+.kit-calendar[data-coat='Christmas'] .kit-sky {
+  background: radial-gradient(circle, #fff5 1px, transparent 1.6px) 0 0/28px 31px,
+    linear-gradient(115deg,#134539,#226556);
+  color: #fffcf0;
+  border-bottom: 3px solid #e2b961;
+}
+.kit-calendar[data-coat='Christmas'] .kit-time small {color:#ffdf97}
+.kit-calendar[data-coat='Christmas'] .kit-days a[aria-current='date'] {
+  background:#af243c;
+  color:white;
+  border-radius:50%;
+}
+.kit-days a[data-christmas='true'] {
+  outline:2px solid #d6a545;
+  outline-offset:-2px;
+  background:var(--soft);
+  color:var(--accent);
+  font-weight:900;
+}
+.kit-days a[data-christmas='true']::before {
+  content:'✦';
+  color:#b77e14;
+  position:absolute;
+  right:-2px;
+  top:-7px;
+}
+.studio .report-stats article {border-top:3px solid var(--tone)}
+.studio .study-brief {border-left:5px solid #ce9f49}
