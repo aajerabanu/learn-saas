@@ -28,7 +28,10 @@ export const stories = [
       ["share", "Use something together", "Let’s ___ this umbrella."],
       ["empty", "With nothing inside", "My water bottle is ___."],
     ],
-    lesson: "Ask someone new to join you. It can help them feel at home.",
+    lesson: "A small act of kindness can help someone feel less alone.",
+    why: "Meera was new. When Nila made room for her, they both found a friend.",
+    advice:
+      "If you see someone sitting alone, ask, “Would you like to sit with me?”",
   },
   {
     title: "One more dosa",
@@ -71,7 +74,10 @@ export const stories = [
       ],
       ["gently", "Softly and with care", "Close the door ___, please."],
     ],
-    lesson: "Give yourself another try while you are still learning.",
+    lesson: "You can laugh at a mistake and still feel proud of trying.",
+    why: "Even Grandma’s first dosa looked like a fish. She got better with practice.",
+    advice:
+      "When something goes wrong, say, “I’m still learning.” Then try once more.",
   },
   {
     title: "The missing library book",
@@ -110,7 +116,10 @@ export const stories = [
       ],
       ["borrow", "Use something and give it back later", "May I ___ your pen?"],
     ],
-    lesson: "When you lose something, think about where you last used it.",
+    lesson: "When you feel worried, slow down and think back.",
+    why: "Nila found the book when she remembered the rain and the cushions.",
+    advice:
+      "Next time you lose something, take a breath. Ask yourself, “Where did I last use it?”",
   },
   {
     title: "A quiet kind of music",
@@ -149,7 +158,10 @@ export const stories = [
       ["listen", "Pay attention to a sound", "Please ___ to this song."],
       ["familiar", "Something you know already", "That voice sounds ___."],
     ],
-    lesson: "You can feel nervous and still take the first step.",
+    lesson: "Being brave means trying even when you feel scared.",
+    why: "Nila was still nervous when she sang her first word. Her brother’s hum helped her start.",
+    advice:
+      "When something feels scary, ask a friend to take the first step with you.",
   },
   {
     title: "The shop with no sign",
@@ -188,7 +200,10 @@ export const stories = [
         "Here is your receipt and your ___.",
       ],
     ],
-    lesson: "Ask someone to repeat a word when you need to hear it again.",
+    lesson: "It’s okay to say, “I don’t understand.”",
+    why: "Nila asked the man to say it again. That helped her find the shop. Then she could help the boy, too.",
+    advice:
+      "When someone speaks too fast, try saying, “Could you say that slowly, please?”",
   },
   {
     title: "A letter for tomorrow",
@@ -223,7 +238,10 @@ export const stories = [
       ["begin", "Start", "Let’s ___ with a short story."],
       ["remind", "Help someone remember", "Please ___ me to call Grandma."],
     ],
-    lesson: "Choose one small thing you can finish today.",
+    lesson: "A big goal can start with one small step.",
+    why: "Ninety pages felt like too much for Nila. One page felt possible, and soon she wanted to read more.",
+    advice:
+      "Pick something you want to learn. What can you do in five minutes today?",
   },
   {
     title: "The long way home",
@@ -262,6 +280,9 @@ export const stories = [
         "We took a ___ through the park.",
       ],
     ],
-    lesson: "Ask what someone needs before you try to help.",
+    lesson: "Good helpers listen first.",
+    why: "Nila thought the bike had a flat tyre. Asking the boy helped her find out what he really needed.",
+    advice:
+      "Before you jump in, ask, “How can I help?” Give the other person time to answer.",
   },
 ] as const;

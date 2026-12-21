@@ -109,7 +109,8 @@ export function English({
   finish: () => void;
 }) {
   const day = Math.floor(dayEnd / 86400000);
-  const { title, pages, words, lesson } = stories[day % stories.length];
+  const { title, pages, words, lesson, why, advice } =
+    stories[day % stories.length];
   const [spot, name] = friends[day % friends.length];
   const [page, turn] = useState(0);
   const book = useRef<HTMLDivElement>(null);
@@ -139,6 +140,7 @@ export function English({
   );
   const passage = pages[page]?.text;
   const reading = step === 0 && page < pages.length;
+  const lastPage = reading && page === pages.length - 1;
   const picture = reading ? pages[page].image : step === 4 ? 44 : 43;
   const move = (direction: number) => {
     const spread = book.current;
@@ -253,6 +255,16 @@ export function English({
                       ),
                     )}
                 </p>
+                {lastPage && (
+                  <aside className="story-moral">
+                    <b>A life lesson from {name}</b>
+                    <strong>{lesson}</strong>
+                    <p>{why}</p>
+                    <p>
+                      <b>Try it today</b> {advice}
+                    </p>
+                  </aside>
+                )}
                 {page === 0 && (
                   <small className="word-tip">
                     Hover over or tap a gold word for its meaning.
@@ -267,7 +279,18 @@ export function English({
                         play(false);
                         return;
                       }
-                      const voice = new SpeechSynthesisUtterance(passage);
+                      const voice = new SpeechSynthesisUtterance(
+                        lastPage
+                          ? [
+                              passage,
+                              "A life lesson from " + name + ".",
+                              lesson,
+                              why,
+                              "Try it today.",
+                              advice,
+                            ].join(" ")
+                          : passage,
+                      );
                       voice.lang = "en-IN";
                       voice.rate = 0.83;
                       voice.onend = () => play(false);
@@ -325,10 +348,7 @@ export function English({
             {step === 4 && (
               <>
                 <p className="sentence">{lesson}</p>
-                <p>
-                  Before you go, try saying a sentence of your own with{" "}
-                  <strong>{words[0][0]}</strong>.
-                </p>
+                <p className="passage">{advice}</p>
               </>
             )}
             <footer>
