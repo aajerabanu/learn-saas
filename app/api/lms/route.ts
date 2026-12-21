@@ -186,6 +186,10 @@ export async function POST(req: NextRequest) {
         );
         const current = await storage.profile();
         check(current.profile);
+        check(
+          (current.profile.progressResetAt ?? 0) === (body.progressResetAt ?? 0),
+          'Study progress was reset. Reload to restart your timer.',
+        );
         const id = autoId(date, path);
         const sessions = mergeTime(current.profile.sessions, [
           { date, path, minutes, id },

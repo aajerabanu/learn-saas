@@ -9,6 +9,7 @@ type Bucket = { path: string; date: string; ms: number };
 type Ledger = Record<string, Bucket>;
 type Props = {
   owner: string;
+  progressResetAt?: number;
   page: string;
   path: string;
   sessions: Session[];
@@ -31,7 +32,8 @@ export function StudyClock(props: Props) {
   const [paused, pause] = useState(false);
   const [offline, warn] = useState(false);
   const [open, toggle] = useState(false);
-  const key = 'cloudpath:time:' + owner;
+  // A fresh ledger keeps offline minutes from before a reset out of the new totals.
+  const key = 'cloudpath:time:' + owner + (props.progressResetAt ? ':' + props.progressResetAt : '');
   useEffect(() => {
     let ledger: Ledger = {};
     let last = performance.now(),

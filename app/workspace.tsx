@@ -646,6 +646,7 @@ export default function Workspace({
   const readingStory = story;
   const clock = ready && store && (
     <StudyClock
+      progressResetAt={profile.progressResetAt}
       owner={store.user}
       page={readingStory ? 'english' : page}
       path={readingStory ? 'general' :
@@ -667,7 +668,7 @@ export default function Workspace({
             ...profile,
             sessions: mergeTime(profile.sessions, [row]),
           });
-        const result = await request({ op: 'studyTime', ...row });
+        const result = await request({ op: 'studyTime', progressResetAt: profile.progressResetAt, ...row });
         if (!result.session) return false;
         setProfile((prev) => ({
           ...prev,

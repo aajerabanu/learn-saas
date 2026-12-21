@@ -222,6 +222,7 @@ export async function withStorage(
                     // retains any timer updates made since the form loaded.
                     profile: {
                       ...initial,
+                      progressResetAt: current?.profile.progressResetAt ?? 0,
                       sessions: mergeTime(
                         initial.sessions,
                         current?.profile.sessions || [],

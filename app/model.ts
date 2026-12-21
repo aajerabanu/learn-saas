@@ -185,6 +185,7 @@ export type StudyPlan = {
   selected?: string;
 };
 export type Profile = {
+  progressResetAt?: number;
   plan?: StudyPlan;
   name: string;
   level: string;
